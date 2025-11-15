@@ -36,11 +36,11 @@ struct AuthenticationView: View {
     
     private var headerView: some View {
         VStack(spacing: Constants.Spacing.s) {
-            Text(LocalizedStringKey(AuthenticationStrings.appName.rawValue))
+            Text("Spendlyst".localized)
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
             
-            Text(LocalizedStringKey(AuthenticationStrings.subtitle.rawValue))
+            Text("Create your account to start tracking smarter.".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .multilineTextAlignment(.center)
@@ -69,14 +69,14 @@ struct AuthenticationView: View {
     }
     
     private var dividerView: some View {
-        DividerWithText(text: LocalizedStringKey(AuthenticationStrings.dividerOr.rawValue))
+        DividerWithText(text: "or".localized)
     }
     
     private var logInButtonView: some View {
         Button(action: {
             coordinator.handleLogIn()
         }) {
-            Text(LocalizedStringKey(AuthenticationStrings.logInInstead.rawValue))
+            Text("Log In Instead".localized)
                 .font(.spendlystSubheadline)
                 .foregroundColor(.spendlystPrimary)
         }
@@ -86,7 +86,7 @@ struct AuthenticationView: View {
         Button(action: {
             coordinator.handleGuestAccess()
         }) {
-            Text(LocalizedStringKey(AuthenticationStrings.continueAsGuest.rawValue))
+            Text("Continue as Guest".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .underline()

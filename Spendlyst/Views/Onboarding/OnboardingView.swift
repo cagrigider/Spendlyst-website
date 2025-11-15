@@ -36,12 +36,12 @@ struct OnboardingView: View {
 
     private var textContentView: some View {
         VStack(spacing: .spacingM) {
-            Text(LocalizedStringKey(OnboardingStrings.headline.rawValue))
+            Text("Take Control of Your Spending.".localized)
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
                 .multilineTextAlignment(.center)
 
-            Text(LocalizedStringKey(OnboardingStrings.subtitle.rawValue))
+            Text("Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly.".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .multilineTextAlignment(.center)
@@ -58,7 +58,7 @@ struct OnboardingView: View {
             Button(action: {
                 coordinator.handleGetStarted()
             }) {
-                Text(LocalizedStringKey(OnboardingStrings.getStarted.rawValue))
+                Text("Get Started".localized)
                     .font(.spendlystHeadline)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
@@ -76,7 +76,7 @@ struct OnboardingView: View {
             Button(action: {
                 coordinator.handleLogIn()
             }) {
-                Text(LocalizedStringKey(OnboardingStrings.logIn.rawValue))
+                Text("Log In".localized)
                     .font(.spendlystSubheadline)
                     .foregroundColor(.spendlystPrimary)
             }

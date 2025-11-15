@@ -19,7 +19,7 @@ struct SocialLoginButtons: View {
                         .font(.system(size: Constants.IconSize.m, weight: .medium))
                         .foregroundColor(.spendlystTextPrimary)
                     
-                    Text(LocalizedStringKey(LoginStrings.googleSignIn.rawValue))
+                    Text("Google Sign-In".localized)
                         .font(.spendlystBody)
                         .foregroundColor(.spendlystTextPrimary)
                 }
@@ -39,7 +39,7 @@ struct SocialLoginButtons: View {
                         .font(.system(size: Constants.IconSize.m, weight: .medium))
                         .foregroundColor(.spendlystTextPrimary)
                     
-                    Text(LocalizedStringKey(LoginStrings.appleSignIn.rawValue))
+                    Text("Apple Sign-In".localized)
                         .font(.spendlystBody)
                         .foregroundColor(.spendlystTextPrimary)
                 }

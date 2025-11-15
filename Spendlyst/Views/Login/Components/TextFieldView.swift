@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct TextFieldView: View {
-    let title: LocalizedStringKey
-    let placeholder: LocalizedStringKey
+    let title: String
+    let placeholder: String
     let icon: String
     @Binding var text: String
     var isSecure: Bool = false
@@ -76,15 +76,15 @@ struct TextFieldView: View {
 #Preview {
     VStack(spacing: Constants.Spacing.l) {
         TextFieldView(
-            title: LocalizedStringKey("Email address"),
-            placeholder: LocalizedStringKey("Enter your email"),
+            title: "Email address".localized,
+            placeholder: "Enter your email".localized,
             icon: "envelope.fill",
             text: .constant("")
         )
         
         TextFieldView(
-            title: LocalizedStringKey("Password"),
-            placeholder: LocalizedStringKey("Enter your password"),
+            title: "Password".localized,
+            placeholder: "Enter your password".localized,
             icon: "lock.fill",
             text: .constant(""),
             isSecure: true,

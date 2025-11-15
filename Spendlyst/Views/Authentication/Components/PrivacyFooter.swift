@@ -19,7 +19,7 @@ struct PrivacyFooter: View {
                     .foregroundColor(.spendlystTextSecondary)
                 
                 Button(action: onTermsTapped) {
-                    Text(LocalizedStringKey(AuthenticationStrings.terms.rawValue))
+                    Text("Terms".localized)
                         .font(.spendlystCaption)
                         .foregroundColor(.spendlystPrimary)
                         .underline()
@@ -30,7 +30,7 @@ struct PrivacyFooter: View {
                     .foregroundColor(.spendlystTextSecondary)
                 
                 Button(action: onPrivacyTapped) {
-                    Text(LocalizedStringKey(AuthenticationStrings.privacyPolicy.rawValue))
+                    Text("Privacy Policy".localized)
                         .font(.spendlystCaption)
                         .foregroundColor(.spendlystPrimary)
                         .underline()
