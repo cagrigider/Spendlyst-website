@@ -35,11 +35,11 @@ struct LoginView: View {
     
     private var headerView: some View {
         VStack(spacing: Constants.Spacing.s) {
-            Text("Spendlyst".localized)
+            Text("login.appName".localized)
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
             
-            Text("Welcome back! Log in to continue tracking your spending.".localized)
+            Text("login.welcomeBack".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .multilineTextAlignment(.center)
@@ -51,16 +51,16 @@ struct LoginView: View {
     private var inputFieldsView: some View {
         VStack(spacing: Constants.Spacing.l) {
             TextFieldView(
-                title: "Email address".localized,
-                placeholder: "Enter your email".localized,
+                title: "login.field.email".localized,
+                placeholder: "login.field.emailPlaceholder".localized,
                 icon: "envelope.fill",
                 text: $viewModel.email,
                 keyboardType: .emailAddress
             )
             
             TextFieldView(
-                title: "Password".localized,
-                placeholder: "Enter your password".localized,
+                title: "login.field.password".localized,
+                placeholder: "login.field.passwordPlaceholder".localized,
                 icon: "lock.fill",
                 text: $viewModel.password,
                 isSecure: true,
@@ -72,7 +72,7 @@ struct LoginView: View {
                 Button(action: {
                     viewModel.handleForgotPassword()
                 }) {
-                    Text("Forgot Password?".localized)
+                    Text("login.button.forgotPassword".localized)
                         .font(.spendlystBody)
                         .foregroundColor(.spendlystPrimary)
                 }
@@ -87,7 +87,7 @@ struct LoginView: View {
             viewModel.handleLogin()
             coordinator.handleLoginComplete()
         }) {
-            Text("Log In".localized)
+            Text("login.button.logIn".localized)
                 .font(.spendlystHeadline)
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
@@ -106,14 +106,14 @@ struct LoginView: View {
     
     private var signUpLinkView: some View {
         HStack(spacing: 4) {
-            Text("Don't have an account? ".localized)
+            Text("login.text.noAccount".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
             
             Button(action: {
                 coordinator.handleSignUp()
             }) {
-                Text("Sign Up".localized)
+                Text("login.button.signUp".localized)
                     .font(.spendlystBody)
                     .foregroundColor(.spendlystPrimary)
             }
@@ -121,7 +121,7 @@ struct LoginView: View {
     }
     
     private var dividerView: some View {
-        DividerWithText(text: "or continue with".localized)
+        DividerWithText(text: "login.divider.orContinueWith".localized)
     }
     
     private var socialLoginView: some View {

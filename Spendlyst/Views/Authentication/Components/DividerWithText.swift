@@ -29,6 +29,6 @@ struct DividerWithText: View {
 }
 
 #Preview {
-    DividerWithText(text: "or".localized)
+    DividerWithText(text: "authentication.divider.or".localized)
 }
 

@@ -26,11 +26,11 @@ enum AuthenticationProvider {
     var title: String {
         switch self {
         case .apple:
-            return "Continue with Apple".localized
+            return "authentication.button.apple".localized
         case .google:
-            return "Continue with Google".localized
+            return "authentication.button.google".localized
         case .email:
-            return "Continue with Email".localized
+            return "authentication.button.email".localized
         }
     }
     

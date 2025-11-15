@@ -76,15 +76,15 @@ struct TextFieldView: View {
 #Preview {
     VStack(spacing: Constants.Spacing.l) {
         TextFieldView(
-            title: "Email address".localized,
-            placeholder: "Enter your email".localized,
+            title: "login.field.email".localized,
+            placeholder: "login.field.emailPlaceholder".localized,
             icon: "envelope.fill",
             text: .constant("")
         )
         
         TextFieldView(
-            title: "Password".localized,
-            placeholder: "Enter your password".localized,
+            title: "login.field.password".localized,
+            placeholder: "login.field.passwordPlaceholder".localized,
             icon: "lock.fill",
             text: .constant(""),
             isSecure: true,

@@ -6,38 +6,40 @@
 */
 
 // MARK: - Onboarding
-"Take Control of Your Spending." = "Take Control of Your Spending.";
-"Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly." = "Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly.";
-"Smart\nCategorization" = "Smart\nCategorization";
-"Insightful\nAnalytics" = "Insightful\nAnalytics";
-"Fast Expense\nTracking" = "Fast Expense\nTracking";
-"Get Started" = "Get Started";
-"Log In" = "Log In";
+"onboarding.title" = "Take Control of Your Spending.";
+"onboarding.subtitle" = "Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly.";
+"onboarding.feature.smartCategorization" = "Smart\nCategorization";
+"onboarding.feature.insightfulAnalytics" = "Insightful\nAnalytics";
+"onboarding.feature.fastTracking" = "Fast Expense\nTracking";
+"onboarding.button.getStarted" = "Get Started";
+"onboarding.button.logIn" = "Log In";
 
 // MARK: - Authentication
-"Spendlyst" = "Spendlyst";
-"Create your account to start tracking smarter." = "Create your account to start tracking smarter.";
-"Continue with Apple" = "Continue with Apple";
-"Continue with Google" = "Continue with Google";
-"Continue with Email" = "Continue with Email";
-"Log In Instead" = "Log In Instead";
-"Continue as Guest" = "Continue as Guest";
-"or" = "or";
-"By continuing, you agree to Spendlyst's Terms & Privacy Policy." = "By continuing, you agree to Spendlyst's Terms & Privacy Policy.";
-"Terms" = "Terms";
-"Privacy Policy" = "Privacy Policy";
+"authentication.appName" = "Spendlyst";
+"authentication.subtitle" = "Create your account to start tracking smarter.";
+"authentication.button.apple" = "Continue with Apple";
+"authentication.button.google" = "Continue with Google";
+"authentication.button.email" = "Continue with Email";
+"authentication.button.logInInstead" = "Log In Instead";
+"authentication.button.guest" = "Continue as Guest";
+"authentication.divider.or" = "or";
+"authentication.privacy.note" = "By continuing, you agree to Spendlyst's Terms & Privacy Policy.";
+"authentication.privacy.terms" = "Terms";
+"authentication.privacy.policy" = "Privacy Policy";
 
 // MARK: - Login
-"Welcome back! Log in to continue tracking your spending." = "Welcome back! Log in to continue tracking your spending.";
-"Email address" = "Email address";
-"Enter your email" = "Enter your email";
-"Password" = "Password";
-"Enter your password" = "Enter your password";
-"Forgot Password?" = "Forgot Password?";
-"Don't have an account? " = "Don't have an account? ";
-"Sign Up" = "Sign Up";
-"or continue with" = "or continue with";
-"Apple Sign-In" = "Apple Sign-In";
-"Google Sign-In" = "Google Sign-In";
+"login.appName" = "Spendlyst";
+"login.welcomeBack" = "Welcome back! Log in to continue tracking your spending.";
+"login.field.email" = "Email address";
+"login.field.emailPlaceholder" = "Enter your email";
+"login.field.password" = "Password";
+"login.field.passwordPlaceholder" = "Enter your password";
+"login.button.forgotPassword" = "Forgot Password?";
+"login.button.logIn" = "Log In";
+"login.button.signUp" = "Sign Up";
+"login.text.noAccount" = "Don't have an account? ";
+"login.divider.orContinueWith" = "or continue with";
+"login.social.apple" = "Apple Sign-In";
+"login.social.google" = "Google Sign-In";
 
 
