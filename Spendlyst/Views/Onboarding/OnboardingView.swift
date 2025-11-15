@@ -47,6 +47,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, .spacingL)
         }
+        .padding(.horizontal, .spacingM)
     }
 
     private var featureRowView: some View {
@@ -88,5 +89,3 @@ struct OnboardingView: View {
 #Preview {
     OnboardingView(coordinator: AppCoordinator())
 }
-
-

@@ -27,6 +27,7 @@
 		2A4C9A132EC8C00700699F66 /* Spendlyst.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spendlyst.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A4C9A222EC8C00900699F66 /* SpendlystTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpendlystTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A4C9A2C2EC8C00900699F66 /* SpendlystUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpendlystUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A9843FD2EC9211D00A62BE5 /* Spendlyst.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = Spendlyst.xctestplan; path = ../Spendlyst.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +76,7 @@
 		2A4C9A0A2EC8C00700699F66 = {
 			isa = PBXGroup;
 			children = (
+				2A9843FD2EC9211D00A62BE5 /* Spendlyst.xctestplan */,
 				2A4C9A152EC8C00700699F66 /* Spendlyst */,
 				2A4C9A252EC8C00900699F66 /* SpendlystTests */,
 				2A4C9A2F2EC8C00900699F66 /* SpendlystUITests */,

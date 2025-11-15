@@ -80,4 +80,3 @@ struct Shadow {
     let x: CGFloat
     let y: CGFloat
 }
-

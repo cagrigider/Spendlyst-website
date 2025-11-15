@@ -12,6 +12,7 @@ enum AppRoute {
     case onboarding
     case authentication
     case login
+    case forgotPassword
     case home
 }
 
@@ -45,6 +46,14 @@ class AppCoordinator: ObservableObject {
     func handleGuestAccess() {
         // Allow guest access for V1
         navigate(to: .home)
+    }
+    
+    func handleForgotPassword() {
+        navigate(to: .forgotPassword)
+    }
+    
+    func handleBackToLogin() {
+        navigate(to: .login)
     }
 }
 

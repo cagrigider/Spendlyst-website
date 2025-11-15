@@ -65,4 +65,3 @@ struct Constants {
         static let buttonY: CGFloat = 4
     }
 }
-

@@ -42,4 +42,10 @@
 "login.social.apple" = "Apple Sign-In";
 "login.social.google" = "Google Sign-In";
 
+// MARK: - Forgot Password
+"forgotPassword.title" = "Forgot Password?";
+"forgotPassword.subtitle" = "Enter your email and we'll send you a link to reset your password.";
+"forgotPassword.button.sendResetLink" = "Send Reset Link";
+"forgotPassword.button.backToLogin" = "Back to Login";
+
 

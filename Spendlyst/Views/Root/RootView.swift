@@ -19,6 +19,8 @@ struct RootView: View {
                 AuthenticationView(coordinator: coordinator)
             case .login:
                 LoginView(coordinator: coordinator)
+            case .forgotPassword:
+                ForgotPasswordView(coordinator: coordinator)
             case .home:
                 HomeView()
             }

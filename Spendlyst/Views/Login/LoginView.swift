@@ -70,7 +70,7 @@ struct LoginView: View {
             
             HStack {
                 Button(action: {
-                    viewModel.handleForgotPassword()
+                    coordinator.handleForgotPassword()
                 }) {
                     Text("login.button.forgotPassword".localized)
                         .font(.spendlystBody)
