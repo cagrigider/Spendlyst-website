@@ -1,0 +1,45 @@
+/* 
+  Localizable.strings
+  Spendlyst
+
+  Created by Gider, Cagri on 15.11.2025.
+*/
+
+// MARK: - Onboarding
+"onboarding.title" = "Take Control of Your Spending.";
+"onboarding.subtitle" = "Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly.";
+"onboarding.feature.smartCategorization" = "Smart\nCategorization";
+"onboarding.feature.insightfulAnalytics" = "Insightful\nAnalytics";
+"onboarding.feature.fastTracking" = "Fast Expense\nTracking";
+"onboarding.button.getStarted" = "Get Started";
+"onboarding.button.logIn" = "Log In";
+
+// MARK: - Authentication
+"authentication.appName" = "Spendlyst";
+"authentication.subtitle" = "Create your account to start tracking smarter.";
+"authentication.button.apple" = "Continue with Apple";
+"authentication.button.google" = "Continue with Google";
+"authentication.button.email" = "Continue with Email";
+"authentication.button.logInInstead" = "Log In Instead";
+"authentication.button.guest" = "Continue as Guest";
+"authentication.divider.or" = "or";
+"authentication.privacy.note" = "By continuing, you agree to Spendlyst's Terms & Privacy Policy.";
+"authentication.privacy.terms" = "Terms";
+"authentication.privacy.policy" = "Privacy Policy";
+
+// MARK: - Login
+"login.appName" = "Spendlyst";
+"login.welcomeBack" = "Welcome back! Log in to continue tracking your spending.";
+"login.field.email" = "Email address";
+"login.field.emailPlaceholder" = "Enter your email";
+"login.field.password" = "Password";
+"login.field.passwordPlaceholder" = "Enter your password";
+"login.button.forgotPassword" = "Forgot Password?";
+"login.button.logIn" = "Log In";
+"login.button.signUp" = "Sign Up";
+"login.text.noAccount" = "Don't have an account? ";
+"login.divider.orContinueWith" = "or continue with";
+"login.social.apple" = "Apple Sign-In";
+"login.social.google" = "Google Sign-In";
+
+

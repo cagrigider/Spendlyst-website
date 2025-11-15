@@ -10,56 +10,55 @@ import SwiftUI
 struct OnboardingView: View {
     @StateObject private var viewModel = OnboardingViewModel()
     @ObservedObject var coordinator: AppCoordinator
-    
+
     var body: some View {
         ZStack {
             Color.spendlystBackground
                 .ignoresSafeArea()
-            
+
             ScrollView {
                 VStack(spacing: .spacingXL) {
                     illustrationView
                     textContentView
                     featureRowView
                     buttonsView
-                    progressDotsView
                 }
                 .padding(.vertical, .spacingXL)
             }
         }
     }
-    
+
     // MARK: - Subviews
-    
+
     private var illustrationView: some View {
         OnboardingIllustrationView()
     }
-    
+
     private var textContentView: some View {
         VStack(spacing: .spacingM) {
-            Text("Take Control of Your Spending.")
+            Text("onboarding.title".localized)
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
                 .multilineTextAlignment(.center)
-            
-            Text("Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly.")
+
+            Text("onboarding.subtitle".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, .spacingL)
         }
     }
-    
+
     private var featureRowView: some View {
         OnboardingFeatureRowView()
     }
-    
+
     private var buttonsView: some View {
         VStack(spacing: .spacingM) {
             Button(action: {
                 coordinator.handleGetStarted()
             }) {
-                Text("Get Started")
+                Text("onboarding.button.getStarted".localized)
                     .font(.spendlystHeadline)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
@@ -73,24 +72,21 @@ struct OnboardingView: View {
                 x: 0,
                 y: 4
             )
-            
+
             Button(action: {
                 coordinator.handleLogIn()
             }) {
-                Text("Log In")
+                Text("onboarding.button.logIn".localized)
                     .font(.spendlystSubheadline)
                     .foregroundColor(.spendlystPrimary)
             }
         }
         .padding(.horizontal, .spacingL)
     }
-    
-    private var progressDotsView: some View {
-        OnboardingProgressDotsView(currentPage: viewModel.currentPage, totalPages: 3)
-    }
 }
 
 #Preview {
     OnboardingView(coordinator: AppCoordinator())
 }
+
 

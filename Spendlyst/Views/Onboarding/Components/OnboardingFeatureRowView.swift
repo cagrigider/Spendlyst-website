@@ -12,17 +12,17 @@ struct OnboardingFeatureRowView: View {
         HStack(spacing: .spacingL) {
             FeatureItem(
                 icon: "tag.fill",
-                title: "Smart\nCategorization"
+                title: "onboarding.feature.smartCategorization".localized
             )
             
             FeatureItem(
                 icon: "chart.bar.fill",
-                title: "Insightful\nAnalytics"
+                title: "onboarding.feature.insightfulAnalytics".localized
             )
             
             FeatureItem(
                 icon: "bolt.fill",
-                title: "Fast Expense\nTracking"
+                title: "onboarding.feature.fastTracking".localized
             )
         }
         .padding(.horizontal, .spacingM)

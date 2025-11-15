@@ -23,14 +23,14 @@ enum AuthenticationProvider {
         }
     }
     
-    var title: LocalizedStringKey {
+    var title: String {
         switch self {
         case .apple:
-            return LocalizedStringKey(AuthenticationStrings.continueWithApple.rawValue)
+            return "authentication.button.apple".localized
         case .google:
-            return LocalizedStringKey(AuthenticationStrings.continueWithGoogle.rawValue)
+            return "authentication.button.google".localized
         case .email:
-            return LocalizedStringKey(AuthenticationStrings.continueWithEmail.rawValue)
+            return "authentication.button.email".localized
         }
     }
     

@@ -6,10 +6,12 @@
 //
 
 import SwiftUI
+import Combine
 
 enum AppRoute {
     case onboarding
     case authentication
+    case login
     case home
 }
 
@@ -25,11 +27,19 @@ class AppCoordinator: ObservableObject {
     }
     
     func handleLogIn() {
-        navigate(to: .authentication)
+        navigate(to: .login)
     }
     
     func handleAuthenticationComplete() {
         navigate(to: .home)
+    }
+    
+    func handleLoginComplete() {
+        navigate(to: .home)
+    }
+    
+    func handleSignUp() {
+        navigate(to: .authentication)
     }
     
     func handleGuestAccess() {

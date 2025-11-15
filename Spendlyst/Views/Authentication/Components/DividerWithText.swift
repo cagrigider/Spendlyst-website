@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DividerWithText: View {
-    let text: LocalizedStringKey
+    let text: String
     
     var body: some View {
         HStack(spacing: Constants.Spacing.m) {
@@ -29,6 +29,6 @@ struct DividerWithText: View {
 }
 
 #Preview {
-    DividerWithText(text: LocalizedStringKey(AuthenticationStrings.dividerOr.rawValue))
+    DividerWithText(text: "authentication.divider.or".localized)
 }
 
