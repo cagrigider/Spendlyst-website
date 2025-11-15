@@ -17,6 +17,8 @@ struct RootView: View {
                 OnboardingView(coordinator: coordinator)
             case .authentication:
                 AuthenticationView(coordinator: coordinator)
+            case .login:
+                LoginView(coordinator: coordinator)
             case .home:
                 HomeView()
             }

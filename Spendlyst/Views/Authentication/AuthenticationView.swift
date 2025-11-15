@@ -74,7 +74,7 @@ struct AuthenticationView: View {
     
     private var logInButtonView: some View {
         Button(action: {
-            // TODO: Navigate to login screen
+            coordinator.handleLogIn()
         }) {
             Text(LocalizedStringKey(AuthenticationStrings.logInInstead.rawValue))
                 .font(.spendlystSubheadline)
