@@ -1,0 +1,42 @@
+/* 
+  Localizable.strings
+  Spendlyst
+
+  Created by Gider, Cagri on 15.11.2025.
+*/
+
+// MARK: - Onboarding
+"Take Control of Your Spending." = "Take Control of Your Spending.";
+"Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly." = "Spendlyst helps you track expenses, understand habits, and plan smarter — effortlessly.";
+"Smart\nCategorization" = "Smart\nCategorization";
+"Insightful\nAnalytics" = "Insightful\nAnalytics";
+"Fast Expense\nTracking" = "Fast Expense\nTracking";
+"Get Started" = "Get Started";
+"Log In" = "Log In";
+
+// MARK: - Authentication
+"Spendlyst" = "Spendlyst";
+"Create your account to start tracking smarter." = "Create your account to start tracking smarter.";
+"Continue with Apple" = "Continue with Apple";
+"Continue with Google" = "Continue with Google";
+"Continue with Email" = "Continue with Email";
+"Log In Instead" = "Log In Instead";
+"Continue as Guest" = "Continue as Guest";
+"or" = "or";
+"By continuing, you agree to Spendlyst's Terms & Privacy Policy." = "By continuing, you agree to Spendlyst's Terms & Privacy Policy.";
+"Terms" = "Terms";
+"Privacy Policy" = "Privacy Policy";
+
+// MARK: - Login
+"Welcome back! Log in to continue tracking your spending." = "Welcome back! Log in to continue tracking your spending.";
+"Email address" = "Email address";
+"Enter your email" = "Enter your email";
+"Password" = "Password";
+"Enter your password" = "Enter your password";
+"Forgot Password?" = "Forgot Password?";
+"Don't have an account? " = "Don't have an account? ";
+"Sign Up" = "Sign Up";
+"or continue with" = "or continue with";
+"Apple Sign-In" = "Apple Sign-In";
+"Google Sign-In" = "Google Sign-In";
+
