@@ -82,3 +82,17 @@
 "transactions.section.earlier" = "Earlier";
 "transactions.search.placeholder" = "Search transactions";
 "transactions.filter" = "Filter";
+
+// MARK: - Add Transaction
+"addTransaction.title" = "Add Transaction";
+"addTransaction.type.expense" = "Expense";
+"addTransaction.type.income" = "Income";
+"addTransaction.amount" = "Amount";
+"addTransaction.category" = "Category";
+"addTransaction.date" = "Date";
+"addTransaction.time" = "Time";
+"addTransaction.note" = "Note";
+"addTransaction.note.placeholder" = "Add a note (optional)";
+"addTransaction.save" = "Save Transaction";
+"addTransaction.cancel" = "Cancel";
+"addTransaction.save.nav" = "Save";

@@ -1,0 +1,36 @@
+{
+  "configurations" : [
+    {
+      "id" : "9FB24517-B1D4-4E3C-8DED-879C120135E4",
+      "name" : "Test Scheme Action",
+      "options" : {
+        "targetForVariableExpansion" : {
+          "containerPath" : "container:Spendlyst.xcodeproj",
+          "identifier" : "2A4C9A122EC8C00700699F66",
+          "name" : "Spendlyst"
+        }
+      }
+    }
+  ],
+  "defaultOptions" : {
+
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Spendlyst.xcodeproj",
+        "identifier" : "2A4C9A212EC8C00900699F66",
+        "name" : "SpendlystTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Spendlyst.xcodeproj",
+        "identifier" : "2A4C9A2B2EC8C00900699F66",
+        "name" : "SpendlystUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
