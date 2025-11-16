@@ -7,41 +7,24 @@
 
 import SwiftUI
 
-// MARK: - Colors
+// MARK: - Colors (from Assets)
 extension Color {
-    static let spendlystPrimary = Color(hex: "2C8AFF")
-    static let spendlystSecondary = Color(hex: "0E6FFF")
-    static let spendlystAccent = Color(hex: "1FD8A4")
-    static let spendlystBackground = Color(hex: "F5F7FA")
-    static let spendlystCardBackground = Color.white
-    static let spendlystTextPrimary = Color(hex: "0A0A0A")
-    static let spendlystTextSecondary = Color(hex: "6F7680")
-    static let spendlystIconGray = Color(hex: "AEB4BC")
-    static let spendlystDivider = Color(hex: "E6E9EF")
+    // Brand
+    static let spendlystPrimary = Color("Primary")
+    static let spendlystSecondary = Color("Secondary")
+    static let spendlystAccent = Color("Accent")
     
-    init(hex: String) {
-        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
-        var int: UInt64 = 0
-        Scanner(string: hex).scanHexInt64(&int)
-        let a, r, g, b: UInt64
-        switch hex.count {
-        case 3: // RGB (12-bit)
-            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
-        case 6: // RGB (24-bit)
-            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
-        case 8: // ARGB (32-bit)
-            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
-        default:
-            (a, r, g, b) = (255, 0, 0, 0)
-        }
-        self.init(
-            .sRGB,
-            red: Double(r) / 255,
-            green: Double(g) / 255,
-            blue: Double(b) / 255,
-            opacity: Double(a) / 255
-        )
-    }
+    // Surfaces
+    static let spendlystBackground = Color("Background")
+    static let spendlystCardBackground = Color("CardBackground")
+    
+    // Content
+    static let spendlystTextPrimary = Color("TextPrimary")
+    static let spendlystTextSecondary = Color("TextSecondary")
+    
+    // UI
+    static let spendlystIconGray = Color("IconGray")
+    static let spendlystDivider = Color("Divider")
 }
 
 // MARK: - Typography
