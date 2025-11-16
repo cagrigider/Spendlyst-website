@@ -67,6 +67,10 @@ extension CGFloat {
     static let cornerRadiusS = Constants.CornerRadius.s
     static let cornerRadiusM = Constants.CornerRadius.m
     static let cornerRadiusL = Constants.CornerRadius.l
+
+    static let buttonHeightS = Constants.ButtonHeight.small
+    static let buttonHeightM = Constants.ButtonHeight.medium
+    static let buttonHeightL = Constants.ButtonHeight.large
 }
 
 // MARK: - Shadow

@@ -73,3 +73,12 @@
 "tabs.transactions" = "Transactions";
 "tabs.analytics" = "Analytics";
 "tabs.profile" = "Profile";
+
+// MARK: - Transactions
+"transactions.title" = "Transactions";
+"transactions.subtitle" = "All your expenses and income at a glance";
+"transactions.section.today" = "Today";
+"transactions.section.yesterday" = "Yesterday";
+"transactions.section.earlier" = "Earlier";
+"transactions.search.placeholder" = "Search transactions";
+"transactions.filter" = "Filter";

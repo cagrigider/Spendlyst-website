@@ -28,7 +28,7 @@ struct MainTabView: View {
                     }
                     .tag(MainTab.dashboard)
                 
-                TransactionsPlaceholderView()
+                TransactionsListView()
                     .tabItem {
                         Image(systemName: "list.bullet.rectangle")
                         Text("tabs.transactions".localized)
@@ -57,13 +57,13 @@ struct MainTabView: View {
                     Image(systemName: "plus")
                         .font(.system(size: 28, weight: .semibold))
                         .foregroundColor(.white)
-                        .frame(width: 64, height: 64)
+                        .frame(width: .buttonHeightM, height: .buttonHeightM)
                         .background(Circle().fill(Color.spendlystPrimary))
                         .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
                                 radius: Constants.Shadow.cardRadius,
                                 x: 0, y: Constants.Shadow.cardY)
                 }
-                .padding(.bottom, 28)
+                .padding(.bottom, .spacingL)
             }
         }
         .sheet(isPresented: $showAddExpense) {
@@ -110,5 +110,3 @@ private struct ProfilePlaceholderView: View {
 #Preview {
     MainTabView()
 }
-
-
