@@ -17,9 +17,10 @@ class AddTransactionViewModel: ObservableObject {
     @Published var time: Date = Date()
     @Published var note: String = ""
     @Published var isSaving: Bool = false
+    @Published var paymentMethod: String = "Card"
     
     var isFormValid: Bool {
-        parsedAmount != nil && (category?.isEmpty == false)
+        parsedAmount != nil && (category?.isEmpty == false) && (isExpense ? !paymentMethod.isEmpty : true)
     }
     
     var parsedAmount: Money? {
@@ -40,11 +41,14 @@ class AddTransactionViewModel: ObservableObject {
         defer { isSaving = false }
         let combinedDate = combine(date: date, time: time)
         let finalAmount = isExpense ? Money(-abs(money.amount as NSDecimalNumber as Decimal)) : money
-        return TransactionItem(name: category ?? "Transaction",
-                               amount: finalAmount,
-                               date: combinedDate,
-                               kind: kind,
-                               category: category)
+        return TransactionItem(
+            name: category ?? "Transaction",
+            amount: finalAmount,
+            date: combinedDate,
+            kind: kind,
+            category: category,
+            paymentMethod: isExpense ? paymentMethod : nil
+        )
     }
     
     private func combine(date: Date, time: Date) -> Date {

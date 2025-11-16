@@ -12,6 +12,8 @@ import Combine
 class TransactionsViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var items: [TransactionItem] = []
+    @Published var selectedCategory: String? = nil
+    @Published var selectedPaymentMethod: String? = nil
     
     init() {
         seed()
@@ -20,10 +22,10 @@ class TransactionsViewModel: ObservableObject {
     func seed() {
         let now = Date()
         items = [
-            TransactionItem(name: "Groceries", amount: Money(45.20), date: now, kind: .expense, category: "Food & Drink"),
-            TransactionItem(name: "Starbucks Coffee", amount: Money(5.75), date: Calendar.current.date(byAdding: .minute, value: -90, to: now)!, kind: .expense, category: "Food & Drink"),
-            TransactionItem(name: "Netflix Subscription", amount: Money(15.49), date: Calendar.current.date(byAdding: .day, value: -1, to: now)!, kind: .expense, category: "Entertainment"),
-            TransactionItem(name: "Monthly Salary", amount: Money(3500.00), date: Calendar.current.date(byAdding: .day, value: -32, to: now)!, kind: .income, category: "Income")
+            TransactionItem(name: "Groceries", amount: Money(45.20), date: now, kind: .expense, category: "Food & Drink", paymentMethod: "Card"),
+            TransactionItem(name: "Starbucks Coffee", amount: Money(5.75), date: Calendar.current.date(byAdding: .minute, value: -90, to: now)!, kind: .expense, category: "Food & Drink", paymentMethod: "Apple Pay"),
+            TransactionItem(name: "Netflix Subscription", amount: Money(15.49), date: Calendar.current.date(byAdding: .day, value: -1, to: now)!, kind: .expense, category: "Entertainment", paymentMethod: "Card"),
+            TransactionItem(name: "Monthly Salary", amount: Money(3500.00), date: Calendar.current.date(byAdding: .day, value: -32, to: now)!, kind: .income, category: "Income", paymentMethod: nil)
         ]
     }
     
@@ -36,6 +38,14 @@ class TransactionsViewModel: ObservableObject {
             guard !searchText.isEmpty else { return true }
             return item.name.localizedCaseInsensitiveContains(searchText) ||
                    (item.category?.localizedCaseInsensitiveContains(searchText) ?? false)
+        }.filter { item in
+            if let cat = selectedCategory, !cat.isEmpty {
+                if !(item.category?.localizedCaseInsensitiveContains(cat) ?? false) { return false }
+            }
+            if let pm = selectedPaymentMethod, !pm.isEmpty {
+                if (item.paymentMethod ?? "").localizedCaseInsensitiveContains(pm) == false { return false }
+            }
+            return true
         }
         
         let todayItems = filtered.filter { calendar.isDate($0.date, inSameDayAs: today) }
@@ -48,6 +58,12 @@ class TransactionsViewModel: ObservableObject {
         if !earlierItems.isEmpty { sections.append(("transactions.section.earlier".localized, earlierItems)) }
         return sections
     }
+    
+    var availableCategories: [String] {
+        Array(Set(items.compactMap { $0.category })).sorted()
+    }
+    
+    var availablePaymentMethods: [String] {
+        Array(Set(items.compactMap { $0.paymentMethod })).sorted()
+    }
 }
-
-

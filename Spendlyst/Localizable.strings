@@ -82,6 +82,7 @@
 "transactions.section.earlier" = "Earlier";
 "transactions.search.placeholder" = "Search transactions";
 "transactions.filter" = "Filter";
+"transactions.nofilter" = "No Filter";
 
 // MARK: - Add Transaction
 "addTransaction.title" = "Add Transaction";
@@ -96,3 +97,19 @@
 "addTransaction.save" = "Save Transaction";
 "addTransaction.cancel" = "Cancel";
 "addTransaction.save.nav" = "Save";
+"addTransaction.paymentMethod" = "Payment Method";
+"addTransaction.paymentMethod.cash" = "Cash";
+"addTransaction.paymentMethod.card" = "Card";
+"addTransaction.paymentMethod.applePay" = "Apple Pay";
+"addTransaction.paymentMethod.bank" = "Bank Transfer";
+
+// MARK: - Transaction Details
+"txDetails.title" = "Transaction Details";
+"txDetails.paymentMethod" = "Payment Method";
+"txDetails.category" = "Category";
+"txDetails.dateTime" = "Date & Time";
+"txDetails.notes" = "Notes";
+"txDetails.edit" = "Edit Transaction";
+"txDetails.delete" = "Delete";
+"txDetails.share" = "Share";
+"txDetails.unknown" = "Unknown";

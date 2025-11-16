@@ -16,6 +16,5 @@ struct TransactionItem: Identifiable, Equatable {
     let date: Date
     let kind: TransactionKind
     let category: String?
+    let paymentMethod: String?
 }
-
-

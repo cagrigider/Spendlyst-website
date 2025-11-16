@@ -24,10 +24,38 @@ class DashboardHomeViewModel: ObservableObject {
     func seed() {
         let now = Date()
         transactions = [
-            TransactionItem(name: "Zara", amount: Money(75.50), date: now, kind: .expense, category: "Shopping"),
-            TransactionItem(name: "Monthly Salary", amount: Money(2500.00), date: Calendar.current.date(byAdding: .day, value: -1, to: now)!, kind: .income, category: "Income"),
-            TransactionItem(name: "Starbucks", amount: Money(6.25), date: Calendar.current.date(byAdding: .day, value: -1, to: now)!, kind: .expense, category: "Food & Drink"),
-            TransactionItem(name: "Netflix Subscription", amount: Money(15.99), date: Calendar.current.date(byAdding: .day, value: -20, to: now)!, kind: .expense, category: "Entertainment")
+            TransactionItem(
+                name: "Zara",
+                amount: Money(75.50),
+                date: now,
+                kind: .expense,
+                category: "Shopping",
+                paymentMethod: "Card"
+            ),
+            TransactionItem(
+                name: "Monthly Salary",
+                amount: Money(2500.00),
+                date: Calendar.current.date(byAdding: .day, value: -1, to: now)!,
+                kind: .income,
+                category: "Income",
+                paymentMethod: nil
+            ),
+            TransactionItem(
+                name: "Starbucks",
+                amount: Money(6.25),
+                date: Calendar.current.date(byAdding: .day, value: -1, to: now)!,
+                kind: .expense,
+                category: "Food & Drink",
+                paymentMethod: "Apple Pay"
+            ),
+            TransactionItem(
+                name: "Netflix Subscription",
+                amount: Money(15.99),
+                date: Calendar.current.date(byAdding: .day, value: -20, to: now)!,
+                kind: .expense,
+                category: "Entertainment",
+                paymentMethod: "Card"
+            )
         ]
     }
     

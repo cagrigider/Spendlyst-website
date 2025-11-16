@@ -18,6 +18,7 @@ enum MainTab: Int {
 struct MainTabView: View {
     @State private var selected: MainTab = .dashboard
     @State private var showAddExpense: Bool = false
+    @State private var isKeyboardVisible: Bool = false
     
     var body: some View {
         ZStack {
@@ -28,6 +29,14 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $showAddExpense) {
             AddTransactionView()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            isKeyboardVisible = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                isKeyboardVisible = false
+            }
         }
     }
 
@@ -98,6 +107,8 @@ struct MainTabView: View {
                             x: 0, y: Constants.Shadow.cardY)
             }
             .padding(.bottom, .spacingL)
+            .opacity(isKeyboardVisible ? 0 : 1)
+            .allowsHitTesting(!isKeyboardVisible)
         }
     }
 }

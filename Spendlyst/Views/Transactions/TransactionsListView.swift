@@ -11,14 +11,21 @@ struct TransactionsListView: View {
     @StateObject private var viewModel = TransactionsViewModel()
     
     var body: some View {
-        ZStack {
-            Color.spendlystBackground.ignoresSafeArea()
-            VStack(spacing: 0) {
-                headerView
-                listView
+        NavigationStack {
+            ZStack {
+                Color.spendlystBackground.ignoresSafeArea()
+                VStack(spacing: 0) {
+                    headerView
+                    listView
+                }
+            }
+            .searchable(text: $viewModel.searchText, prompt: "transactions.search.placeholder".localized)
+            .onReceive(NotificationCenter.default.publisher(for: .applyCategoryFilter)) { notification in
+                if let category = notification.object as? String {
+                    viewModel.selectedCategory = category
+                }
             }
         }
-        .searchable(text: $viewModel.searchText, prompt: "transactions.search.placeholder".localized)
     }
     
     private var headerView: some View {
@@ -28,12 +35,9 @@ struct TransactionsListView: View {
                     .font(.spendlystTitle)
                     .foregroundColor(.spendlystTextPrimary)
                 Spacer()
-                HStack(spacing: Constants.Spacing.m) {
-                    Button(action: {}) { Image(systemName: "line.3.horizontal.decrease.circle") }
-                    Button(action: {}) { Image(systemName: "magnifyingglass") }
-                }
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundColor(.spendlystTextPrimary)
+                Button(action: { showFilter = true }) { Image(systemName: "line.3.horizontal.decrease.circle") }
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundColor(.spendlystTextPrimary)
             }
             Text("transactions.subtitle".localized)
                 .font(.spendlystBody)
@@ -42,6 +46,8 @@ struct TransactionsListView: View {
         .padding(.horizontal, Constants.Padding.l)
         .padding(.vertical, Constants.Padding.m)
     }
+    
+    @State private var showFilter: Bool = false
     
     private var listView: some View {
         ScrollView {
@@ -52,6 +58,15 @@ struct TransactionsListView: View {
             }
             .padding(.horizontal, Constants.Padding.l)
             .padding(.bottom, Constants.Padding.xl)
+        }
+        .sheet(isPresented: $showFilter) {
+            TransactionsFilterView(
+                selectedCategory: $viewModel.selectedCategory,
+                selectedPaymentMethod: $viewModel.selectedPaymentMethod,
+                categories: viewModel.availableCategories,
+                paymentMethods: viewModel.availablePaymentMethods
+            )
+            .presentationDetents([.medium])
         }
     }
     
@@ -70,7 +85,10 @@ struct TransactionsListView: View {
     }
     
     private func rowView(_ tx: TransactionItem) -> some View {
-        HStack(spacing: Constants.Spacing.m) {
+        NavigationLink {
+            TransactionDetailsView(viewModel: TransactionDetailsViewModel(item: tx))
+        } label: {
+            HStack(spacing: Constants.Spacing.m) {
             ZStack {
                 Circle()
                     .fill((tx.kind == .income ? Color.green : Color.red).opacity(0.12))
@@ -82,6 +100,8 @@ struct TransactionsListView: View {
                 Text(tx.name)
                     .font(.spendlystSubheadline)
                     .foregroundColor(.spendlystTextPrimary)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(2)
                 Text(tx.category ?? "")
                     .font(.spendlystCaption)
                     .foregroundColor(.spendlystTextSecondary)
@@ -95,18 +115,17 @@ struct TransactionsListView: View {
                     .font(.spendlystCaption)
                     .foregroundColor(.spendlystTextSecondary)
             }
+            }
+            .padding()
+            .background(Color.spendlystCardBackground)
+            .cornerRadius(Constants.CornerRadius.l)
+            .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
+                    radius: Constants.Shadow.cardRadius,
+                    x: 0, y: Constants.Shadow.cardY)
         }
-        .padding()
-        .background(Color.spendlystCardBackground)
-        .cornerRadius(Constants.CornerRadius.l)
-        .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
-                radius: Constants.Shadow.cardRadius,
-                x: 0, y: Constants.Shadow.cardY)
     }
 }
 
 #Preview {
     TransactionsListView()
 }
-
-

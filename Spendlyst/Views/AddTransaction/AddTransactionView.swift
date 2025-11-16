@@ -11,6 +11,7 @@ struct AddTransactionView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var viewModel = AddTransactionViewModel()
     // Using Apple's default compact pickers inline (no sheets)
+    @FocusState private var isAmountFocused: Bool
     
     private struct CategoryItemUI: Identifiable {
         let id = UUID()
@@ -36,12 +37,18 @@ struct AddTransactionView: View {
                     VStack(spacing: Constants.Spacing.m) {
                         typeToggle
                         amountInput
+                        paymentMethodView
                         categoryGrid
                         dateTimeInputs
                         noteInput
                     }
                     .padding(.horizontal, Constants.Padding.l)
                     .padding(.vertical, Constants.Padding.m)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isAmountFocused = false
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
             .navigationTitle("addTransaction.title".localized)
@@ -52,7 +59,48 @@ struct AddTransactionView: View {
                     }
                     .disabled(!viewModel.isFormValid)
                 }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") {
+                        isAmountFocused = false
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
+                }
             }
+        }
+    }
+    
+    private var paymentMethodView: some View {
+        Group {
+            if viewModel.isExpense {
+                VStack(alignment: .leading, spacing: Constants.Spacing.s) {
+                    Text("addTransaction.paymentMethod".localized)
+                        .font(.spendlystSubheadline)
+                        .foregroundColor(.spendlystTextPrimary)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: Constants.Spacing.m) {
+                            paymentChip(title: "addTransaction.paymentMethod.cash".localized, value: "Cash")
+                            paymentChip(title: "addTransaction.paymentMethod.card".localized, value: "Card")
+                            paymentChip(title: "addTransaction.paymentMethod.applePay".localized, value: "Apple Pay")
+                            paymentChip(title: "addTransaction.paymentMethod.bank".localized, value: "Bank Transfer")
+                        }
+                        .padding(.vertical, Constants.Padding.xs)
+                    }
+                }
+            }
+        }
+    }
+
+    private func paymentChip(title: String, value: String) -> some View {
+        Button(action: { viewModel.paymentMethod = value }) {
+            Text(title)
+                .font(.spendlystBody)
+                .foregroundColor(viewModel.paymentMethod == value ? .white : .spendlystTextPrimary)
+                .padding(.horizontal, Constants.Padding.m)
+                .padding(.vertical, Constants.Padding.s)
+                .background(viewModel.paymentMethod == value ? Color.spendlystPrimary : Color.spendlystCardBackground)
+                .cornerRadius(Constants.CornerRadius.m)
+                .overlay(RoundedRectangle(cornerRadius: Constants.CornerRadius.m).stroke(Color.spendlystDivider, lineWidth: 1))
         }
     }
     
@@ -77,6 +125,7 @@ struct AddTransactionView: View {
                 .foregroundColor(viewModel.isExpense ? Color.red : Color.green)
                 .tint(.spendlystPrimary)
                 .padding(.vertical, Constants.Padding.s)
+                .focused($isAmountFocused)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Constants.Padding.s)
