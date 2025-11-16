@@ -18,25 +18,14 @@ enum MainTab: Int {
 struct MainTabView: View {
     @State private var selected: MainTab = .dashboard
     @State private var showAddExpense: Bool = false
-    @State private var isKeyboardVisible: Bool = false
     
     var body: some View {
-        ZStack {
-            makeTabView()
-
-            // Center add button floating above default TabView
-            makeCenterButton()
-        }
+        makeTabView()
+            .overlay(alignment: .bottom) {
+                makeCenterButton()
+            }
         .sheet(isPresented: $showAddExpense) {
             AddTransactionView()
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-            isKeyboardVisible = true
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                isKeyboardVisible = false
-            }
         }
     }
 
@@ -56,7 +45,7 @@ struct MainTabView: View {
                 }
                 .tag(MainTab.transactions)
 
-            AnalyticsPlaceholderView()
+            AnalyticsView()
                 .tabItem {
                     Image(systemName: "chart.bar.fill")
                     Text("tabs.analytics".localized)
@@ -70,32 +59,9 @@ struct MainTabView: View {
                 }
                 .tag(MainTab.profile)
         }
-        .onAppear {
-            let appearance = UITabBarAppearance()
-            appearance.configureWithOpaqueBackground()
-
-            // Use your app background instead of systemBackground
-            appearance.backgroundColor = UIColor(Color.spendlystBackground)
-
-            // Colors
-            appearance.stackedLayoutAppearance.normal.iconColor = UIColor.systemGray
-            appearance.stackedLayoutAppearance.normal.titleTextAttributes = [
-                .foregroundColor: UIColor.systemGray
-            ]
-
-            appearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color.spendlystPrimary)
-            appearance.stackedLayoutAppearance.selected.titleTextAttributes = [
-                .foregroundColor: UIColor(Color.spendlystPrimary)
-            ]
-
-            UITabBar.appearance().standardAppearance = appearance
-            UITabBar.appearance().scrollEdgeAppearance = appearance
-        }
     }
 
     private func makeCenterButton() -> some View {
-        VStack {
-            Spacer()
             Button(action: { showAddExpense = true }) {
                 Image(systemName: "plus")
                     .font(.system(size: 28, weight: .semibold))
@@ -107,31 +73,6 @@ struct MainTabView: View {
                             x: 0, y: Constants.Shadow.cardY)
             }
             .padding(.bottom, .spacingL)
-            .opacity(isKeyboardVisible ? 0 : 1)
-            .allowsHitTesting(!isKeyboardVisible)
-        }
-    }
-}
-
-private struct TransactionsPlaceholderView: View {
-    var body: some View {
-        ZStack {
-            Color.spendlystBackground.ignoresSafeArea()
-            Text("tabs.transactions".localized)
-                .font(.spendlystHeadline)
-                .foregroundColor(.spendlystTextPrimary)
-        }
-    }
-}
-
-private struct AnalyticsPlaceholderView: View {
-    var body: some View {
-        ZStack {
-            Color.spendlystBackground.ignoresSafeArea()
-            Text("tabs.analytics".localized)
-                .font(.spendlystHeadline)
-                .foregroundColor(.spendlystTextPrimary)
-        }
     }
 }
 

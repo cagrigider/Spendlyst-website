@@ -7,9 +7,14 @@
 
 import SwiftUI
 import SwiftData
+import UIKit
 
 @main
 struct SpendlystApp: App {
+    init() {
+        configureAppearance()
+    }
+    
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
@@ -28,5 +33,24 @@ struct SpendlystApp: App {
             RootView()
         }
         .modelContainer(sharedModelContainer)
+    }
+
+    // MARK: - Global UI Appearance
+    private func configureAppearance() {
+        // Search bar
+        let searchBarAppearance = UISearchBar.appearance()
+        searchBarAppearance.barTintColor = .clear
+        searchBarAppearance.searchTextField.backgroundColor = UIColor.systemGray5
+
+        // Tab bar flicker prevention and color normalization
+        let tabAppearance = UITabBarAppearance()
+        tabAppearance.configureWithOpaqueBackground()
+        tabAppearance.backgroundColor = UIColor(Color.spendlystBackground)
+        tabAppearance.stackedLayoutAppearance.normal.iconColor = UIColor.systemGray
+        tabAppearance.stackedLayoutAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.systemGray]
+        tabAppearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color.spendlystPrimary)
+        tabAppearance.stackedLayoutAppearance.selected.titleTextAttributes = [.foregroundColor: UIColor(Color.spendlystPrimary)]
+        UITabBar.appearance().standardAppearance = tabAppearance
+        UITabBar.appearance().scrollEdgeAppearance = tabAppearance
     }
 }

@@ -187,17 +187,17 @@ SpendWiseAI/
 ## Screens
 For now not implement Login- Register flow but make it disable so app can work without account for now.
 
-1. Onboarding Intro — first impression / intro slides
-2. Authentication Choice / Sign Up — select Apple, Google, or Email (Optional)
-3. Login Screen — existing users sign in (Optional)
-4. Forgot Password — reset flow (Optional)
-5. Email Sign-Up — create account manually (Optional)
-6. Welcome / Quick Tour — optional, after sign-up
-7. Dashboard / Home Screen — overview of spending, insights
-8. Add Expense / Income — manual entry screen
-9. Transactions List — all expenses and incomes
-10. Expense / Income Details — detail view of a single transaction
-11. Analytics / Insights — charts, trends, graphs
+1. Onboarding Intro — first impression / intro slides ✅
+2. Authentication Choice / Sign Up — select Apple, Google, or Email (Optional) ✅
+3. Login Screen — existing users sign in (Optional) ✅
+4. Forgot Password — reset flow (Optional) ✅
+5. Email Sign-Up — create account manually (Optional) ✅
+6. Welcome / Quick Tour — optional, after sign-up ✅
+7. Dashboard / Home Screen — overview of spending, insights ✅
+8. Add Expense / Income — manual entry screen ✅
+9. Transactions List — all expenses and incomes ✅
+10. Expense / Income Details — detail view of a single transaction ✅
+11. Analytics / Insights — charts, trends, graphs ✅
 12. Categories Management — add/edit categories
 13. Budgets Screen — set, track, and edit budgets
 14. Notifications / Alerts — spending alerts, reminders

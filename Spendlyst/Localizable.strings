@@ -113,3 +113,15 @@
 "txDetails.delete" = "Delete";
 "txDetails.share" = "Share";
 "txDetails.unknown" = "Unknown";
+
+// MARK: - Analytics
+"analytics.title" = "Analytics";
+"analytics.range.thisWeek" = "This Week";
+"analytics.range.thisMonth" = "This Month";
+"analytics.range.thisYear" = "This Year";
+"analytics.totalSpent" = "Total Spent";
+"analytics.totalIncome" = "Total Income";
+"analytics.spendingTrend" = "Spending Trend";
+"analytics.categoryBreakdown" = "Category Breakdown";
+"analytics.tips.title" = "Smart Tips";
+"analytics.tips.learnMore" = "Learn More";
