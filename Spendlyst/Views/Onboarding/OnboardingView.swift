@@ -17,13 +17,13 @@ struct OnboardingView: View {
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: .spacingXL) {
+                VStack(spacing: .spacingL) {
                     illustrationView
                     textContentView
                     featureRowView
                     buttonsView
                 }
-                .padding(.vertical, .spacingXL)
+                .padding(.vertical, .spacingL)
             }
         }
     }
@@ -32,10 +32,11 @@ struct OnboardingView: View {
 
     private var illustrationView: some View {
         OnboardingIllustrationView()
+            .scaleEffect(0.92) // slightly smaller to fit everything on small screens
     }
 
     private var textContentView: some View {
-        VStack(spacing: .spacingM) {
+        VStack(spacing: .spacingS) {
             Text("onboarding.title".localized)
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
@@ -45,13 +46,15 @@ struct OnboardingView: View {
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, .spacingL)
+                .padding(.horizontal, .spacingM)
         }
-        .padding(.horizontal, .spacingM)
+        .padding(.horizontal, .spacingS)
     }
 
     private var featureRowView: some View {
         OnboardingFeatureRowView()
+            .scaleEffect(0.95) // icons a bit smaller
+            .padding(.horizontal, .spacingS)
     }
 
     private var buttonsView: some View {
@@ -63,7 +66,7 @@ struct OnboardingView: View {
                     .font(.spendlystHeadline)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 56)
+                    .frame(height: Constants.ButtonHeight.medium)
                     .background(Color.spendlystPrimary)
                     .cornerRadius(.cornerRadiusM)
             }
@@ -80,9 +83,16 @@ struct OnboardingView: View {
                 Text("onboarding.button.logIn".localized)
                     .font(.spendlystSubheadline)
                     .foregroundColor(.spendlystPrimary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: Constants.ButtonHeight.small)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: .cornerRadiusM)
+                            .stroke(Color.spendlystPrimary, lineWidth: 1)
+                    )
+                    .cornerRadius(.cornerRadiusM)
             }
         }
-        .padding(.horizontal, .spacingL)
+        .padding(.horizontal, .spacingM)
     }
 }
 

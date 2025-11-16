@@ -13,6 +13,7 @@ enum AppRoute {
     case authentication
     case login
     case forgotPassword
+    case emailSignup
     case home
 }
 
@@ -54,6 +55,14 @@ class AppCoordinator: ObservableObject {
     
     func handleBackToLogin() {
         navigate(to: .login)
+    }
+    
+    func handleEmailSignUp() {
+        navigate(to: .emailSignup)
+    }
+    
+    func handleEmailSignupComplete() {
+        navigate(to: .home)
     }
 }
 

@@ -62,7 +62,7 @@ struct AuthenticationView: View {
             }
             
             AuthenticationButtonView(provider: .email) {
-                viewModel.handleEmailSignIn()
+                coordinator.handleEmailSignUp()
             }
         }
         .padding(.top, Constants.Padding.xl)

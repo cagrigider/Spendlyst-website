@@ -48,4 +48,13 @@
 "forgotPassword.button.sendResetLink" = "Send Reset Link";
 "forgotPassword.button.backToLogin" = "Back to Login";
 
+// MARK: - Email Signup
+"emailSignup.appName" = "Spendlyst";
+"emailSignup.subtitle" = "Create your account to start tracking smarter.";
+"emailSignup.field.confirmPassword" = "Confirm Password";
+"emailSignup.field.confirmPasswordPlaceholder" = "Re-enter your password";
+"emailSignup.button.createAccount" = "Create Account";
+"emailSignup.text.haveAccount" = "Already have an account? ";
+"emailSignup.text.agreeToTerms" = "By creating an account, you agree to Spendlyst's Terms & Privacy Policy.";
+
 

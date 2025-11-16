@@ -27,27 +27,36 @@ struct TextFieldView: View {
             HStack(spacing: Constants.Spacing.m) {
                 Image(systemName: icon)
                     .font(.system(size: Constants.IconSize.m, weight: .regular))
-                    .foregroundColor(.spendlystIconGray)
+                    .foregroundColor(.spendlystTextSecondary)
                     .frame(width: Constants.IconSize.m)
                 
                 Group {
                     if isSecure, let showPasswordBinding = showPassword {
                         if showPasswordBinding.wrappedValue {
-                            TextField(placeholder, text: $text)
+                            TextField("", text: $text)
                                 .textInputAutocapitalization(autocapitalization)
                                 .autocorrectionDisabled()
                                 .keyboardType(keyboardType)
+                                .foregroundColor(.spendlystTextPrimary)
+                                .tint(.spendlystPrimary)
+                                .placeholder(placeholder, show: text.isEmpty)
                         } else {
-                            SecureField(placeholder, text: $text)
+                            SecureField("", text: $text)
                                 .textInputAutocapitalization(autocapitalization)
                                 .autocorrectionDisabled()
                                 .keyboardType(keyboardType)
+                                .foregroundColor(.spendlystTextPrimary) // ensures dots visible in dark mode
+                                .tint(.spendlystPrimary)
+                                .placeholder(placeholder, show: text.isEmpty)
                         }
                     } else {
-                        TextField(placeholder, text: $text)
+                        TextField("", text: $text)
                             .textInputAutocapitalization(autocapitalization)
                             .autocorrectionDisabled()
                             .keyboardType(keyboardType)
+                            .foregroundColor(.spendlystTextPrimary)
+                            .tint(.spendlystPrimary)
+                            .placeholder(placeholder, show: text.isEmpty)
                     }
                 }
                 
@@ -57,7 +66,7 @@ struct TextFieldView: View {
                     }) {
                         Image(systemName: showPasswordBinding.wrappedValue ? "eye.slash.fill" : "eye.fill")
                             .font(.system(size: Constants.IconSize.s, weight: .regular))
-                            .foregroundColor(.spendlystIconGray)
+                            .foregroundColor(.spendlystTextSecondary)
                     }
                 }
             }
@@ -73,6 +82,20 @@ struct TextFieldView: View {
     }
 }
 
+#if canImport(SwiftUI)
+// MARK: - Placeholder overlay to ensure readable placeholders in dark mode
+private extension View {
+    func placeholder(_ text: String, show: Bool, alignment: Alignment = .leading) -> some View {
+        overlay(alignment: alignment) {
+            if show {
+                Text(text)
+                    .font(.spendlystBody)
+                    .foregroundColor(.spendlystTextSecondary)
+            }
+        }
+    }
+}
+#endif
 #Preview {
     VStack(spacing: Constants.Spacing.l) {
         TextFieldView(
