@@ -57,4 +57,19 @@
 "emailSignup.text.haveAccount" = "Already have an account? ";
 "emailSignup.text.agreeToTerms" = "By creating an account, you agree to Spendlyst's Terms & Privacy Policy.";
 
+// MARK: - Dashboard Home
+"dashboard.greeting" = "Welcome, %@";
+"dashboard.subtitle" = "Here’s your spending overview";
+"dashboard.card.currentBalance.title" = "Current Balance";
+"dashboard.summary.thisWeek.title" = "This Week";
+"dashboard.summary.thisMonth.title" = "This Month";
+"dashboard.summary.budget.title" = "Budget Status";
+"dashboard.transactions.title" = "Recent Transactions";
+"dashboard.transactions.seeAll" = "See All";
+"dashboard.transactions.incomePrefix" = "+";
 
+// MARK: - Tabs
+"tabs.dashboard" = "Dashboard";
+"tabs.transactions" = "Transactions";
+"tabs.analytics" = "Analytics";
+"tabs.profile" = "Profile";

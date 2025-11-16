@@ -1,0 +1,195 @@
+//
+//  DashboardHomeView.swift
+//  Spendlyst
+//
+//  Created by Gider, Cagri on 16.11.2025.
+//
+
+import SwiftUI
+
+struct DashboardHomeView: View {
+    @StateObject private var viewModel = DashboardHomeViewModel()
+    
+    var body: some View {
+        ZStack {
+            Color.spendlystBackground.ignoresSafeArea()
+            
+            ScrollView {
+                VStack(spacing: Constants.Spacing.l) {
+                    headerView
+                    balanceCard
+                    summaryCards
+                    transactionsSection
+                }
+                .padding(.horizontal, Constants.Padding.l)
+                .padding(.vertical, Constants.Padding.l)
+            }
+        }
+    }
+    
+    // MARK: - Sections
+    
+    private var headerView: some View {
+        VStack(alignment: .leading, spacing: Constants.Spacing.s) {
+            Text(String(format: "dashboard.greeting".localized, viewModel.userName))
+                .font(.spendlystTitle)
+                .foregroundColor(.spendlystTextPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            
+            Text("dashboard.subtitle".localized)
+                .font(.spendlystBody)
+                .foregroundColor(.spendlystTextSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+    
+    private var balanceCard: some View {
+        VStack(alignment: .leading, spacing: Constants.Spacing.m) {
+            Text("dashboard.card.currentBalance.title".localized)
+                .font(.spendlystSubheadline)
+                .foregroundColor(.spendlystTextSecondary)
+            
+            Text(viewModel.formattedBalance)
+                .font(.spendlystTitle)
+                .foregroundColor(.spendlystTextPrimary)
+            
+            HStack(spacing: Constants.Spacing.s) {
+                Image(systemName: viewModel.balanceDeltaPct >= 0 ? "arrow.up.right" : "arrow.down.right")
+                    .font(.system(size: Constants.IconSize.s, weight: .semibold))
+                    .foregroundColor(viewModel.balanceDeltaPct >= 0 ? .green : .red)
+                Text(viewModel.deltaText)
+                    .font(.spendlystBody)
+                    .foregroundColor(viewModel.balanceDeltaPct >= 0 ? .green : .red)
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.spendlystCardBackground)
+        .cornerRadius(Constants.CornerRadius.l)
+        .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
+                radius: Constants.Shadow.cardRadius,
+                x: 0, y: Constants.Shadow.cardY)
+    }
+    
+    private var summaryCards: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: Constants.Spacing.m) {
+                SummaryCard(icon: "rectangle.grid.1x2.fill",
+                            title: "dashboard.summary.thisWeek.title".localized,
+                            subtitle: "\(viewModel.thisWeekSpent.formatted()) Spent")
+                SummaryCard(icon: "calendar",
+                            title: "dashboard.summary.thisMonth.title".localized,
+                            subtitle: "\(viewModel.thisMonthSpent.formatted()) Spent")
+                SummaryCard(icon: "chart.donut.fill",
+                            title: "dashboard.summary.budget.title".localized,
+                            subtitle: "—")
+            }
+            .padding(.horizontal, Constants.Padding.xs)
+        }
+    }
+    
+    private var transactionsSection: some View {
+        VStack(spacing: Constants.Spacing.m) {
+            HStack {
+                Text("dashboard.transactions.title".localized)
+                    .font(.spendlystHeadline)
+                    .foregroundColor(.spendlystTextPrimary)
+                Spacer()
+                Button("dashboard.transactions.seeAll".localized) {}
+                    .font(.spendlystSubheadline)
+                    .foregroundColor(.spendlystPrimary)
+            }
+            ForEach(viewModel.transactions) { tx in
+                TransactionRow(item: tx)
+            }
+        }
+    }
+}
+
+// MARK: - Components
+
+private struct SummaryCard: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: Constants.Spacing.s) {
+            ZStack {
+                Circle()
+                    .fill(Color.spendlystPrimary.opacity(0.12))
+                    .frame(width: 48, height: 48)
+                Image(systemName: icon)
+                    .foregroundColor(.spendlystPrimary)
+            }
+            Text(title)
+                .font(.spendlystSubheadline)
+                .foregroundColor(.spendlystTextPrimary)
+            Text(subtitle)
+                .font(.spendlystCaption)
+                .foregroundColor(.spendlystTextSecondary)
+        }
+        .padding()
+        .frame(width: 220, alignment: .leading)
+        .background(Color.spendlystCardBackground)
+        .cornerRadius(Constants.CornerRadius.m)
+        .overlay(
+            RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
+                .stroke(Color.spendlystDivider, lineWidth: 1)
+        )
+    }
+}
+
+private struct TransactionRow: View {
+    let item: TransactionItem
+    
+    var amountText: String {
+        let str = item.amount.formatted()
+        return item.kind == .income ? "+\(str)" : "-\(str)"
+    }
+    
+    var amountColor: Color {
+        item.kind == .income ? .green : .red
+    }
+    
+    var body: some View {
+        HStack(spacing: Constants.Spacing.m) {
+            ZStack {
+                Circle()
+                    .fill((item.kind == .income ? Color.green : Color.red).opacity(0.12))
+                    .frame(width: 44, height: 44)
+                Image(systemName: item.kind == .income ? "arrow.down.circle.fill" : "arrow.up.circle.fill")
+                    .foregroundColor(item.kind == .income ? .green : .red)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.name)
+                    .font(.spendlystSubheadline)
+                    .foregroundColor(.spendlystTextPrimary)
+                Text(item.date, style: .date)
+                    .font(.spendlystCaption)
+                    .foregroundColor(.spendlystTextSecondary)
+            }
+            Spacer()
+            Text(amountText)
+                .font(.spendlystSubheadline)
+                .foregroundColor(amountColor)
+        }
+        .padding()
+        .background(Color.spendlystCardBackground)
+        .cornerRadius(Constants.CornerRadius.m)
+        .overlay(
+            RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
+                .stroke(Color.spendlystDivider, lineWidth: 1)
+        )
+    }
+}
+
+private extension String {
+    func prepending(_ prefix: String) -> String { prefix + self }
+}
+
+#Preview {
+    DashboardHomeView()
+}
+
+
