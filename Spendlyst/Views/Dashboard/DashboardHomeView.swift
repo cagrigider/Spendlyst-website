@@ -9,6 +9,8 @@ import SwiftUI
 
 struct DashboardHomeView: View {
     @StateObject private var viewModel = DashboardHomeViewModel()
+    @StateObject private var budgetsViewModel = BudgetsViewModel()
+    @State private var showBudgets: Bool = false
     
     var body: some View {
         ZStack {
@@ -19,11 +21,15 @@ struct DashboardHomeView: View {
                     headerView
                     balanceCard
                     summaryCards
+                    budgetStatusCard
                     transactionsSection
                 }
                 .padding(.horizontal, Constants.Padding.l)
                 .padding(.vertical, Constants.Padding.l)
             }
+        }
+        .sheet(isPresented: $showBudgets) {
+            BudgetsView()
         }
     }
     
@@ -80,12 +86,16 @@ struct DashboardHomeView: View {
                 SummaryCard(icon: "calendar",
                             title: "dashboard.summary.thisMonth.title".localized,
                             subtitle: "\(viewModel.thisMonthSpent.formatted()) Spent")
-                SummaryCard(icon: "chart.donut.fill",
-                            title: "dashboard.summary.budget.title".localized,
-                            subtitle: "—")
             }
             .padding(.horizontal, Constants.Padding.xs)
         }
+    }
+    
+    private var budgetStatusCard: some View {
+        BudgetStatusCard(
+            budgetsViewModel: budgetsViewModel,
+            action: { showBudgets = true }
+        )
     }
     
     private var transactionsSection: some View {
@@ -137,6 +147,80 @@ private struct SummaryCard: View {
             RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
                 .stroke(Color.spendlystDivider, lineWidth: 1)
         )
+    }
+}
+
+private struct BudgetStatusCard: View {
+    let budgetsViewModel: BudgetsViewModel
+    let action: () -> Void
+    
+    private var statusSummary: String {
+        let groups = budgetsViewModel.groupedBudgets
+        let onTrack = groups.first(where: { $0.status == .onTrack })?.budgets.count ?? 0
+        let approaching = groups.first(where: { $0.status == .approachingLimit })?.budgets.count ?? 0
+        let exceeded = groups.first(where: { $0.status == .exceeded })?.budgets.count ?? 0
+        
+        var parts: [String] = []
+        if onTrack > 0 {
+            parts.append("\(onTrack) " + "budgets.status.onTrack".localized)
+        }
+        if approaching > 0 {
+            parts.append("\(approaching) " + "budgets.status.approaching".localized)
+        }
+        if exceeded > 0 {
+            parts.append("\(exceeded) " + "budgets.status.exceeded".localized)
+        }
+        
+        if parts.isEmpty {
+            return "dashboard.summary.budget.noBudgets".localized
+        }
+        
+        return parts.joined(separator: ", ")
+    }
+    
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Constants.Spacing.m) {
+                ZStack {
+                    Circle()
+                        .fill(Color.spendlystPrimary.opacity(0.12))
+                        .frame(width: 48, height: 48)
+                    Image("budgetIcon")
+                        .resizable()
+                        .frame(width: 48, height: 48)
+                        .font(.system(size: Constants.IconSize.m, weight: .medium))
+                        .foregroundColor(.spendlystPrimary)
+                }
+                
+                VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
+                    Text("dashboard.summary.budget.title".localized)
+                        .font(.spendlystSubheadline)
+                        .foregroundColor(.spendlystTextPrimary)
+                    Text(statusSummary)
+                        .font(.spendlystCaption)
+                        .foregroundColor(.spendlystTextSecondary)
+                        .lineLimit(2)
+                }
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+                    .font(.system(size: Constants.IconSize.s, weight: .semibold))
+                    .foregroundColor(.spendlystIconGray)
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.spendlystCardBackground)
+            .cornerRadius(Constants.CornerRadius.m)
+            .overlay(
+                RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
+                    .stroke(Color.spendlystDivider, lineWidth: 1)
+            )
+            .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
+                    radius: Constants.Shadow.cardRadius,
+                    x: 0, y: Constants.Shadow.cardY)
+        }
+        .buttonStyle(PlainButtonStyle())
     }
 }
 

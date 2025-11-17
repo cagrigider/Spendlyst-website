@@ -25,6 +25,8 @@ struct RootView: View {
                 EmailSignupView(coordinator: coordinator)
             case .home:
                 MainTabView()
+            case .budgets:
+                BudgetsView()
             }
         }
     }

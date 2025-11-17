@@ -121,7 +121,7 @@ struct LoginView: View {
     }
     
     private var dividerView: some View {
-        DividerWithText(text: "login.divider.orContinueWith".localized)
+        DividerWithText(text: "authentication.divider.or".localized)
     }
     
     private var socialLoginView: some View {

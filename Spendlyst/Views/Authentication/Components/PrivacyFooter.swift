@@ -14,7 +14,7 @@ struct PrivacyFooter: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 0) {
-                Text("By continuing, you agree to Spendlyst's ")
+                Text("authentication.privacy.note".localized)
                     .font(.spendlystCaption)
                     .foregroundColor(.spendlystTextSecondary)
                 
@@ -42,7 +42,6 @@ struct PrivacyFooter: View {
             }
         }
         .multilineTextAlignment(.center)
-        .padding(.horizontal, Constants.Padding.l)
     }
 }
 

@@ -23,7 +23,7 @@
 "authentication.button.logInInstead" = "Log In Instead";
 "authentication.button.guest" = "Continue as Guest";
 "authentication.divider.or" = "or";
-"authentication.privacy.note" = "By continuing, you agree to Spendlyst's Terms & Privacy Policy.";
+"authentication.privacy.note" = "By continuing, you agree to Spendlyst's";
 "authentication.privacy.terms" = "Terms";
 "authentication.privacy.policy" = "Privacy Policy";
 
@@ -38,7 +38,6 @@
 "login.button.logIn" = "Log In";
 "login.button.signUp" = "Sign Up";
 "login.text.noAccount" = "Don't have an account? ";
-"login.divider.orContinueWith" = "or continue with";
 "login.social.apple" = "Apple Sign-In";
 "login.social.google" = "Google Sign-In";
 
@@ -55,7 +54,7 @@
 "emailSignup.field.confirmPasswordPlaceholder" = "Re-enter your password";
 "emailSignup.button.createAccount" = "Create Account";
 "emailSignup.text.haveAccount" = "Already have an account? ";
-"emailSignup.text.agreeToTerms" = "By creating an account, you agree to Spendlyst's Terms & Privacy Policy.";
+"emailSignup.text.agreeToTerms" = "By creating an account, you agree to Spendlyst's";
 
 // MARK: - Dashboard Home
 "dashboard.greeting" = "Welcome, %@";
@@ -64,6 +63,11 @@
 "dashboard.summary.thisWeek.title" = "This Week";
 "dashboard.summary.thisMonth.title" = "This Month";
 "dashboard.summary.budget.title" = "Budget Status";
+"dashboard.summary.budget.tapToView" = "Tap to view";
+"dashboard.summary.budget.noBudgets" = "No budgets set";
+"budgets.status.onTrack" = "on track";
+"budgets.status.approaching" = "approaching";
+"budgets.status.exceeded" = "exceeded";
 "dashboard.transactions.title" = "Recent Transactions";
 "dashboard.transactions.seeAll" = "See All";
 "dashboard.transactions.incomePrefix" = "+";
@@ -137,3 +141,22 @@
 "categories.color.label" = "Choose a Color";
 "categories.save" = "Save";
 "categories.cancel" = "Cancel";
+
+// MARK: - Budgets
+"budgets.title" = "Budgets";
+"budgets.subtitle" = "Track and manage your spending limits";
+"budgets.add.title" = "Add New Budget";
+"budgets.edit.title" = "Edit Budget";
+"budgets.add.description" = "Create a spending limit for a category.";
+"budgets.edit.description" = "Update your spending limit for this category.";
+"budgets.field.amount" = "Amount";
+"budgets.field.amountPlaceholder" = "500.00";
+"budgets.field.category" = "Category";
+"budgets.field.categoryPlaceholder" = "Select a category";
+"budgets.button.save" = "Save";
+"budgets.button.cancel" = "Cancel";
+"budgets.section.onTrack" = "On Track";
+"budgets.section.approachingLimit" = "Approaching Limit";
+"budgets.section.exceeded" = "Exceeded";
+"budgets.summary.allocatedLeft" = "Allocated: %@ | Left: %@";
+"budgets.summary.allocatedOver" = "Allocated: %@ | Over: %@";

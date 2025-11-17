@@ -15,6 +15,7 @@ enum AppRoute {
     case forgotPassword
     case emailSignup
     case home
+    case budgets
 }
 
 class AppCoordinator: ObservableObject {
