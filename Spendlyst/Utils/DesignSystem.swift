@@ -10,8 +10,8 @@ import SwiftUI
 // MARK: - Colors (from Assets)
 extension Color {
     // Brand
-    static let spendlystPrimary = Color("Primary")
-    static let spendlystSecondary = Color("Secondary")
+    static let spendlystPrimary = Color("SpendlystAppPrimary")
+    static let spendlystSecondary = Color("SpendlystAppSecondary")
     static let spendlystAccent = Color("Accent")
     
     // Surfaces
@@ -25,6 +25,15 @@ extension Color {
     // UI
     static let spendlystIconGray = Color("IconGray")
     static let spendlystDivider = Color("Divider")
+    
+    // Category palette
+    static let spendlystCategoryCoral = Color("CategoryCoral")
+    static let spendlystCategoryOrange = Color("CategoryOrange")
+    static let spendlystCategoryYellow = Color("CategoryYellow")
+    static let spendlystCategoryLime = Color("CategoryLime")
+    static let spendlystCategoryTeal = Color("CategoryTeal")
+    static let spendlystCategoryCyan = Color("CategoryCyan")
+    static let spendlystCategoryPurple = Color("CategoryPurple")
 }
 
 // MARK: - Typography

@@ -26,7 +26,7 @@ struct AddTransactionViewModelTests {
             let vm = AddTransactionViewModel()
             vm.isExpense = true
             vm.amountText = "12.50"
-            vm.category = "Food"
+            vm.selectedCategory = Category(name: "Food", iconSystemName: "fork.knife", colorToken: .coral)
             let tx = vm.save()
             #expect(tx != nil)
             #expect(tx?.kind == .expense)
@@ -39,7 +39,7 @@ struct AddTransactionViewModelTests {
             let vm = AddTransactionViewModel()
             vm.isExpense = false
             vm.amountText = "2500,00"
-            vm.category = "Income"
+            vm.selectedCategory = Category(name: "Income", iconSystemName: "arrow.down.circle.fill", colorToken: .teal)
             let tx = vm.save()
             #expect(tx != nil)
             #expect(tx?.kind == .income)

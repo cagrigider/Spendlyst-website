@@ -125,3 +125,15 @@
 "analytics.categoryBreakdown" = "Category Breakdown";
 "analytics.tips.title" = "Smart Tips";
 "analytics.tips.learnMore" = "Learn More";
+
+// MARK: - Categories Management
+"categories.title" = "Categories";
+"categories.subtitle" = "Manage your spending and income categories";
+"categories.add.title" = "Add Category";
+"categories.edit.title" = "Edit Category";
+"categories.name.label" = "Category Name";
+"categories.name.placeholder" = "e.g., Coffee";
+"categories.icon.label" = "Select an Icon";
+"categories.color.label" = "Choose a Color";
+"categories.save" = "Save";
+"categories.cancel" = "Cancel";

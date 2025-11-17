@@ -13,21 +13,6 @@ struct AddTransactionView: View {
     // Using Apple's default compact pickers inline (no sheets)
     @FocusState private var isAmountFocused: Bool
     
-    private struct CategoryItemUI: Identifiable {
-        let id = UUID()
-        let name: String
-        let systemIcon: String
-    }
-    
-    private let categories: [CategoryItemUI] = [
-        .init(name: "Food", systemIcon: "fork.knife"),
-        .init(name: "Transport", systemIcon: "bus"),
-        .init(name: "Bills", systemIcon: "doc.text"),
-        .init(name: "Shopping", systemIcon: "bag"),
-        .init(name: "Health", systemIcon: "heart"),
-        .init(name: "Entertainment", systemIcon: "film"),
-        .init(name: "Other", systemIcon: "dollarsign")
-    ]
     
     var body: some View {
         NavigationStack {
@@ -139,34 +124,48 @@ struct AddTransactionView: View {
             
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: Constants.Spacing.m) {
-                    ForEach(categories) { item in
-                        Button(action: { viewModel.category = item.name }) {
-                            VStack(spacing: Constants.Spacing.xs) {
-                                ZStack {
-                                    Circle()
-                                        .fill(viewModel.category == item.name ? Color.white.opacity(0.2) : Color.spendlystPrimary.opacity(0.12))
-                                        .frame(width: 40, height: 40)
-                                    Image(systemName: item.systemIcon.isEmpty ? "dollarsign" : item.systemIcon)
-                                        .font(.system(size: Constants.IconSize.m, weight: .semibold))
-                                        .foregroundColor(viewModel.category == item.name ? .white : .spendlystPrimary)
-                                }
-                                Text(item.name.localized)
-                                    .font(.spendlystCaption)
-                                    .foregroundColor(viewModel.category == item.name ? .white : .spendlystTextPrimary)
-                            }
-                            .padding(.horizontal, Constants.Padding.m)
-                            .padding(.vertical, Constants.Padding.s)
-                            .background(viewModel.category == item.name ? Color.spendlystPrimary : Color.spendlystCardBackground)
-                            .cornerRadius(Constants.CornerRadius.m)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
-                                    .stroke(Color.spendlystDivider, lineWidth: 1)
-                            )
-                        }
+                    ForEach(viewModel.availableCategories) { category in
+                        categoryCard(category: category)
                     }
                 }
                 .padding(.vertical, Constants.Padding.xs)
             }
+        }
+    }
+    
+    private func categoryCard(category: Category) -> some View {
+        Button(action: { viewModel.selectedCategory = category }) {
+            VStack(spacing: Constants.Spacing.xs) {
+                ZStack {
+                    Circle()
+                        .fill(viewModel.selectedCategory?.id == category.id ?
+                              category.colorToken.color.opacity(0.2) :
+                              Color.spendlystDivider.opacity(0.3))
+                        .frame(width: 40, height: 40)
+                    Image(systemName: category.iconSystemName.isEmpty ? "dollarsign" : category.iconSystemName)
+                        .font(.system(size: Constants.IconSize.m, weight: .semibold))
+                        .foregroundColor(viewModel.selectedCategory?.id == category.id ?
+                                       category.colorToken.color :
+                                       .spendlystIconGray)
+                }
+                Text(category.name)
+                    .font(.spendlystCaption)
+                    .foregroundColor(viewModel.selectedCategory?.id == category.id ?
+                                   .spendlystTextPrimary :
+                                   .spendlystTextSecondary)
+            }
+            .padding(.horizontal, Constants.Padding.m)
+            .padding(.vertical, Constants.Padding.s)
+            .background(viewModel.selectedCategory?.id == category.id ?
+                       category.colorToken.color.opacity(0.1) :
+                       Color.spendlystCardBackground)
+            .cornerRadius(Constants.CornerRadius.m)
+            .overlay(
+                RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
+                    .stroke(viewModel.selectedCategory?.id == category.id ?
+                           category.colorToken.color :
+                           Color.spendlystDivider, lineWidth: viewModel.selectedCategory?.id == category.id ? 2 : 1)
+            )
         }
     }
     

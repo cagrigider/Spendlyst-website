@@ -5,9 +5,9 @@
       "color" : {
         "color-space" : "srgb",
         "components" : {
-          "red" : "0.172",
-          "green" : "0.541",
-          "blue" : "1.000",
+          "red" : "0.106",
+          "green" : "0.745",
+          "blue" : "0.980",
           "alpha" : "1.000"
         }
       }
@@ -18,9 +18,9 @@
       "color" : {
         "color-space" : "srgb",
         "components" : {
-          "red" : "0.227",
-          "green" : "0.596",
-          "blue" : "1.000",
+          "red" : "0.247",
+          "green" : "0.800",
+          "blue" : "0.988",
           "alpha" : "1.000"
         }
       }
@@ -28,5 +28,6 @@
   ],
   "info" : { "author" : "xcode", "version" : 1 }
 }
+
 
 
