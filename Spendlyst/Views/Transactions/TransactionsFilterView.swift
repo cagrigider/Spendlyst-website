@@ -11,6 +11,7 @@ struct TransactionsFilterView: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var selectedCategory: String?
     @Binding var selectedPaymentMethod: String?
+    @Binding var selectedTransactionKind: TransactionKind?
     
     let categories: [String]
     let paymentMethods: [String]
@@ -18,6 +19,17 @@ struct TransactionsFilterView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section(header: Text("transactions.filter.type".localized)) {
+                    filterRow(title: "transactions.nofilter".localized, value: nil, isSelected: selectedTransactionKind == nil) {
+                        selectedTransactionKind = nil
+                    }
+                    filterRow(title: "transactions.filter.expense".localized, value: nil, isSelected: selectedTransactionKind == .expense) {
+                        selectedTransactionKind = .expense
+                    }
+                    filterRow(title: "transactions.filter.income".localized, value: nil, isSelected: selectedTransactionKind == .income) {
+                        selectedTransactionKind = .income
+                    }
+                }
                 if !categories.isEmpty {
                     Section(header: Text("txDetails.category".localized)) {
                         filterRow(title: "transactions.nofilter".localized, value: nil, isSelected: selectedCategory == nil) {
@@ -65,7 +77,7 @@ struct TransactionsFilterView: View {
 }
 
 #Preview {
-    TransactionsFilterView(selectedCategory: .constant(nil), selectedPaymentMethod: .constant(nil), categories: ["Food","Shopping"], paymentMethods: ["Card","Apple Pay"])
+    TransactionsFilterView(selectedCategory: .constant(nil), selectedPaymentMethod: .constant(nil), selectedTransactionKind: .constant(nil), categories: ["Food","Shopping"], paymentMethods: ["Card","Apple Pay"])
 }
 
 

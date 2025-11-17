@@ -86,6 +86,9 @@
 "transactions.section.earlier" = "Earlier";
 "transactions.search.placeholder" = "Search transactions";
 "transactions.filter" = "Filter";
+"transactions.filter.type" = "Type";
+"transactions.filter.expense" = "Expense";
+"transactions.filter.income" = "Income";
 "transactions.nofilter" = "No Filter";
 
 // MARK: - Add Transaction
@@ -160,3 +163,25 @@
 "budgets.section.exceeded" = "Exceeded";
 "budgets.summary.allocatedLeft" = "Allocated: %@ | Left: %@";
 "budgets.summary.allocatedOver" = "Allocated: %@ | Over: %@";
+
+// MARK: - Settings
+"settings.title" = "Settings";
+"settings.subtitle" = "Manage your account and app preferences";
+"settings.section.account" = "Account";
+"settings.section.app" = "App";
+"settings.section.support" = "Support";
+"settings.row.accountInfo" = "Account Info";
+"settings.row.notifications" = "Notifications";
+"settings.row.appTheme" = "App Theme";
+"settings.theme.light" = "Light";
+"settings.theme.dark" = "Dark";
+"settings.theme.system" = "System";
+"settings.row.privacySecurity" = "Privacy & Security";
+"settings.row.categories" = "Categories";
+"settings.row.budgets" = "Budgets";
+"settings.row.helpSupport" = "Help & Support";
+"settings.logout.button" = "Log Out";
+"settings.logout.title" = "Log Out";
+"settings.logout.message" = "Are you sure you want to log out?";
+"settings.logout.confirm" = "Log Out";
+"settings.logout.cancel" = "Cancel";

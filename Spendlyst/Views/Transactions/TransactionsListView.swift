@@ -63,6 +63,7 @@ struct TransactionsListView: View {
             TransactionsFilterView(
                 selectedCategory: $viewModel.selectedCategory,
                 selectedPaymentMethod: $viewModel.selectedPaymentMethod,
+                selectedTransactionKind: $viewModel.selectedTransactionKind,
                 categories: viewModel.availableCategories,
                 paymentMethods: viewModel.availablePaymentMethods
             )

@@ -50,6 +50,3 @@ enum CategoryColorToken: String, CaseIterable, Identifiable {
         }
     }
 }
-
-
-

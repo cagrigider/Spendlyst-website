@@ -9,6 +9,12 @@ import SwiftUI
 
 struct RootView: View {
     @StateObject private var coordinator = AppCoordinator()
+    @AppStorage("appTheme") private var appTheme: String = AppTheme.system.rawValue
+    
+    private var colorScheme: ColorScheme? {
+        guard let theme = AppTheme(rawValue: appTheme) else { return nil }
+        return theme.colorScheme
+    }
     
     var body: some View {
         Group {
@@ -29,6 +35,7 @@ struct RootView: View {
                 BudgetsView()
             }
         }
+        .preferredColorScheme(colorScheme)
     }
 }
 

@@ -11,6 +11,7 @@ struct DashboardHomeView: View {
     @StateObject private var viewModel = DashboardHomeViewModel()
     @StateObject private var budgetsViewModel = BudgetsViewModel()
     @State private var showBudgets: Bool = false
+    @Binding var selectedTab: MainTab
     
     var body: some View {
         ZStack {
@@ -105,7 +106,9 @@ struct DashboardHomeView: View {
                     .font(.spendlystHeadline)
                     .foregroundColor(.spendlystTextPrimary)
                 Spacer()
-                Button("dashboard.transactions.seeAll".localized) {}
+                Button("dashboard.transactions.seeAll".localized) {
+                    selectedTab = .transactions
+                }
                     .font(.spendlystSubheadline)
                     .foregroundColor(.spendlystPrimary)
             }
@@ -273,7 +276,7 @@ private extension String {
 }
 
 #Preview {
-    DashboardHomeView()
+    DashboardHomeView(selectedTab: .constant(.dashboard))
 }
 
 

@@ -141,13 +141,13 @@ struct EmailSignupView: View {
     }
     
     private var privacyFooterView: some View {
-        VStack(spacing: Constants.Spacing.s) {
+        VStack(spacing: Constants.Spacing.xs) {
             Text("emailSignup.text.agreeToTerms".localized)
                 .font(.spendlystCaption)
                 .foregroundColor(.spendlystTextSecondary)
                 .multilineTextAlignment(.center)
             
-            HStack(spacing: 4) {
+            VStack(spacing: Constants.Spacing.xs) {
                 Button(action: {
                     // TODO: Open Terms URL
                 }) {
@@ -156,10 +156,6 @@ struct EmailSignupView: View {
                         .foregroundColor(.spendlystPrimary)
                         .underline()
                 }
-                
-                Text(" & ")
-                    .font(.spendlystCaption)
-                    .foregroundColor(.spendlystTextSecondary)
                 
                 Button(action: {
                     // TODO: Open Privacy Policy URL

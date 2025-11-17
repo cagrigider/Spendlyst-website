@@ -18,11 +18,24 @@ enum MainTab: Int {
 struct MainTabView: View {
     @State private var selected: MainTab = .dashboard
     @State private var showAddExpense: Bool = false
+    @State private var isKeyboardVisible: Bool = false
     
     var body: some View {
         makeTabView()
             .overlay(alignment: .bottom) {
-                makeCenterButton()
+                if !isKeyboardVisible {
+                    makeCenterButton()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+                withAnimation {
+                    isKeyboardVisible = true
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                withAnimation {
+                    isKeyboardVisible = false
+                }
             }
         .sheet(isPresented: $showAddExpense) {
             AddTransactionView()
@@ -31,7 +44,7 @@ struct MainTabView: View {
 
     private func makeTabView() -> some View {
         TabView(selection: $selected) {
-            DashboardHomeView()
+            DashboardHomeView(selectedTab: $selected)
                 .tabItem {
                     Image(systemName: "house")
                     Text("tabs.dashboard".localized)
@@ -52,9 +65,9 @@ struct MainTabView: View {
                 }
                 .tag(MainTab.analytics)
 
-            ProfilePlaceholderView()
+            SettingsView()
                 .tabItem {
-                    Image(systemName: "person.crop.circle")
+                    Image(systemName: "gearshape.fill")
                     Text("tabs.profile".localized)
                 }
                 .tag(MainTab.profile)
@@ -76,16 +89,6 @@ struct MainTabView: View {
     }
 }
 
-private struct ProfilePlaceholderView: View {
-    var body: some View {
-        ZStack {
-            Color.spendlystBackground.ignoresSafeArea()
-            Text("tabs.profile".localized)
-                .font(.spendlystHeadline)
-                .foregroundColor(.spendlystTextPrimary)
-        }
-    }
-}
 
 #Preview {
     MainTabView()

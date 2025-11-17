@@ -14,6 +14,7 @@ class TransactionsViewModel: ObservableObject {
     @Published var items: [TransactionItem] = []
     @Published var selectedCategory: String? = nil
     @Published var selectedPaymentMethod: String? = nil
+    @Published var selectedTransactionKind: TransactionKind? = nil
     
     init() {
         seed()
@@ -39,6 +40,9 @@ class TransactionsViewModel: ObservableObject {
             return item.name.localizedCaseInsensitiveContains(searchText) ||
                    (item.category?.localizedCaseInsensitiveContains(searchText) ?? false)
         }.filter { item in
+            if let kind = selectedTransactionKind {
+                if item.kind != kind { return false }
+            }
             if let cat = selectedCategory, !cat.isEmpty {
                 if !(item.category?.localizedCaseInsensitiveContains(cat) ?? false) { return false }
             }

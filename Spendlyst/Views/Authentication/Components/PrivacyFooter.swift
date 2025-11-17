@@ -12,12 +12,13 @@ struct PrivacyFooter: View {
     let onPrivacyTapped: () -> Void
     
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                Text("authentication.privacy.note".localized)
-                    .font(.spendlystCaption)
-                    .foregroundColor(.spendlystTextSecondary)
-                
+        VStack(spacing: Constants.Spacing.xs) {
+            Text("authentication.privacy.note".localized)
+                .font(.spendlystCaption)
+                .foregroundColor(.spendlystTextSecondary)
+                .multilineTextAlignment(.center)
+            
+            VStack(spacing: Constants.Spacing.xs) {
                 Button(action: onTermsTapped) {
                     Text("authentication.privacy.terms".localized)
                         .font(.spendlystCaption)
@@ -25,20 +26,12 @@ struct PrivacyFooter: View {
                         .underline()
                 }
                 
-                Text(" & ")
-                    .font(.spendlystCaption)
-                    .foregroundColor(.spendlystTextSecondary)
-                
                 Button(action: onPrivacyTapped) {
                     Text("authentication.privacy.policy".localized)
                         .font(.spendlystCaption)
                         .foregroundColor(.spendlystPrimary)
                         .underline()
                 }
-                
-                Text(".")
-                    .font(.spendlystCaption)
-                    .foregroundColor(.spendlystTextSecondary)
             }
         }
         .multilineTextAlignment(.center)

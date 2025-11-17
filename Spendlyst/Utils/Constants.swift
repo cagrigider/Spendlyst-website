@@ -40,6 +40,7 @@ struct Constants {
     
     // MARK: - Button Heights
     struct ButtonHeight {
+        static let xSmall: CGFloat = 24
         static let small: CGFloat = 44
         static let medium: CGFloat = 50
         static let large: CGFloat = 56

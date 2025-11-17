@@ -19,12 +19,6 @@ struct CategoriesManagementView: View {
             }
             .navigationTitle("categories.title".localized)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: { dismiss() }) {
-                        Image(systemName: "chevron.left")
-                            .foregroundColor(.spendlystTextPrimary)
-                    }
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: { viewModel.startAdding() }) {
                         Image(systemName: "plus")
