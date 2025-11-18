@@ -185,3 +185,42 @@
 "settings.logout.message" = "Are you sure you want to log out?";
 "settings.logout.confirm" = "Log Out";
 "settings.logout.cancel" = "Cancel";
+
+// MARK: - Notifications
+"notifications.title" = "Notifications";
+"notifications.subtitle" = "Stay informed about your spending and budgets";
+"notifications.filter.all" = "All";
+"notifications.filter.alerts" = "Alerts";
+"notifications.filter.reminders" = "Reminders";
+"notifications.filter.tips" = "Tips";
+"notifications.date.yesterday" = "Yesterday";
+"notifications.markAsRead" = "Mark as Read";
+"notifications.delete" = "Delete";
+"notifications.budgetAlmostReached.title" = "Budget Almost Reached";
+"notifications.budgetAlmostReached.description" = "You've used 90% of your 'Dining' budget.";
+"notifications.billDueSoon.title" = "Bill Due Soon";
+"notifications.billDueSoon.description" = "Your Netflix payment is due in 3 days.";
+"notifications.savingsOpportunity.title" = "Savings Opportunity";
+"notifications.savingsOpportunity.description" = "Consider opening a high-yield savings account.";
+"notifications.unusualSpending.title" = "Unusual Spending Detected";
+"notifications.unusualSpending.description" = "A $250 purchase was made at Best Buy.";
+"notifications.rentPaymentDue.title" = "Rent Payment Due";
+"notifications.rentPaymentDue.description" = "Your monthly rent payment is due on Nov 1st.";
+
+// MARK: - Tutorial
+"tutorial.title" = "Welcome to Spendlyst";
+"tutorial.subtitle" = "Learn how to make the most of your financial tracking";
+"tutorial.button.skip" = "Skip";
+"tutorial.button.next" = "Next";
+"tutorial.button.previous" = "Previous";
+"tutorial.button.getStarted" = "Get Started";
+"tutorial.feature.dashboard.title" = "Track Your Spending";
+"tutorial.feature.dashboard.description" = "View your balance, weekly and monthly spending at a glance.";
+"tutorial.feature.transactions.title" = "Manage Transactions";
+"tutorial.feature.transactions.description" = "Add, edit, and categorize your expenses and income easily.";
+"tutorial.feature.analytics.title" = "Insights & Analytics";
+"tutorial.feature.analytics.description" = "Get detailed insights into your spending patterns and trends.";
+"tutorial.feature.budgets.title" = "Set Budgets";
+"tutorial.feature.budgets.description" = "Create budgets for categories and track your progress.";
+"tutorial.feature.categories.title" = "Organize Categories";
+"tutorial.feature.categories.description" = "Customize categories to match your spending habits.";

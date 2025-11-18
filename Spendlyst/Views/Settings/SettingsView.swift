@@ -11,6 +11,8 @@ struct SettingsView: View {
     @StateObject private var viewModel = SettingsViewModel()
     @State private var showCategories: Bool = false
     @State private var showBudgets: Bool = false
+    @State private var showNotifications: Bool = false
+    @State private var showTutorial: Bool = false
     @State private var showLogoutAlert: Bool = false
     
     var body: some View {
@@ -20,11 +22,27 @@ struct SettingsView: View {
                 settingsList
             }
             .navigationTitle("settings.title".localized)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: { showNotifications = true }) {
+                        Image(systemName: "bell.fill")
+                            .font(.system(size: Constants.IconSize.m, weight: .medium))
+                            .foregroundColor(.spendlystTextPrimary)
+                    }
+                }
+            }
             .sheet(isPresented: $showCategories) {
                 CategoriesManagementView()
             }
             .sheet(isPresented: $showBudgets) {
                 BudgetsView()
+            }
+            .sheet(isPresented: $showNotifications) {
+                NotificationsView()
+            }
+            .sheet(isPresented: $showTutorial) {
+                TutorialView()
             }
             .alert("settings.logout.title".localized, isPresented: $showLogoutAlert) {
                 Button("settings.logout.cancel".localized, role: .cancel) {}
@@ -66,7 +84,7 @@ struct SettingsView: View {
             ZStack {
                 Circle()
                     .fill(Color.spendlystIconGray.opacity(0.2))
-                    .frame(width: 64, height: 64)
+                    .frame(width: .buttonHeightXL, height: .buttonHeightXL)
                 Image(systemName: "person.fill")
                     .font(.system(size: 32, weight: .light))
                     .foregroundColor(.spendlystIconGray)
@@ -150,7 +168,7 @@ struct SettingsView: View {
             SettingsRow(
                 icon: "questionmark.circle.fill",
                 title: "settings.row.helpSupport".localized,
-                action: {}
+                action: { showTutorial = true }
             )
         }
     }

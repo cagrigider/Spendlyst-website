@@ -64,6 +64,7 @@ extension CGFloat {
     static let buttonHeightS = Constants.ButtonHeight.small
     static let buttonHeightM = Constants.ButtonHeight.medium
     static let buttonHeightL = Constants.ButtonHeight.large
+    static let buttonHeightXL = Constants.ButtonHeight.xLarge
 }
 
 // MARK: - Shadow

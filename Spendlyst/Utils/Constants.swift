@@ -44,6 +44,7 @@ struct Constants {
         static let small: CGFloat = 44
         static let medium: CGFloat = 50
         static let large: CGFloat = 56
+        static let xLarge: CGFloat = 56
     }
     
     // MARK: - Icon Sizes
