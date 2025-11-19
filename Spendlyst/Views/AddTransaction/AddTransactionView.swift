@@ -9,10 +9,16 @@ import SwiftUI
 
 struct AddTransactionView: View {
     @Environment(\.dismiss) private var dismiss
-    @StateObject private var viewModel = AddTransactionViewModel()
+    @Environment(\.modelContext) private var modelContext
+    let editingTransaction: Transaction?
+    @StateObject private var viewModel: AddTransactionViewModel
     // Using Apple's default compact pickers inline (no sheets)
     @FocusState private var isAmountFocused: Bool
     
+    init(editingTransaction: Transaction? = nil) {
+        self.editingTransaction = editingTransaction
+        _viewModel = StateObject(wrappedValue: AddTransactionViewModel(editingTransaction: editingTransaction))
+    }
     
     var body: some View {
         NavigationStack {
@@ -36,11 +42,11 @@ struct AddTransactionView: View {
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
-            .navigationTitle("addTransaction.title".localized)
+            .navigationTitle(viewModel.isEditing ? "txDetails.edit".localized : "addTransaction.title".localized)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("addTransaction.save.nav".localized) {
-                        if let _ = viewModel.save() { dismiss() }
+                        if viewModel.save() { dismiss() }
                     }
                     .disabled(!viewModel.isFormValid)
                 }
@@ -52,6 +58,14 @@ struct AddTransactionView: View {
                     }
                 }
             }
+        .onAppear {
+            // Set the modelContext from environment
+            viewModel.setModelContext(modelContext)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .categoriesDidChange)) { _ in
+            // Refresh categories when they change
+            viewModel.refreshCategories()
+        }
         }
     }
     

@@ -5,16 +5,33 @@
 //  Created by Gider, Cagri on 16.11.2025.
 //
 
+import Foundation
 import Testing
+import SwiftData
 @testable import Spendlyst
 
 @Suite("DashboardHomeViewModel Tests")
 struct DashboardHomeViewModelTests {
     
+    private func createTestModelContext() throws -> ModelContext {
+        let schema = Schema([
+            Transaction.self,
+            CategoryData.self,
+            BudgetData.self,
+        ])
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: schema, configurations: [configuration])
+        return ModelContext(container)
+    }
+    
     @Test("Initial seed creates transactions and computed properties work")
-    func testInitialSeed() async {
+    func testInitialSeed() async throws {
+        let modelContext = try createTestModelContext()
         await MainActor.run {
-            let vm = DashboardHomeViewModel()
+            let persistenceService = PersistenceService(modelContext: modelContext)
+            // Seed test data
+            try? persistenceService.seedTestData()
+            let vm = DashboardHomeViewModel(persistenceService: persistenceService)
             #expect(vm.transactions.isEmpty == false)
             #expect(vm.formattedBalance.isEmpty == false)
             #expect(vm.deltaText.contains("%"))
@@ -39,5 +56,3 @@ struct DashboardHomeViewModelTests {
         }
     }
 }
-
-

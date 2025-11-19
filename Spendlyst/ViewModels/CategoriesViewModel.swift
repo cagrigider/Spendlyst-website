@@ -8,22 +8,65 @@
 import Foundation
 import Combine
 import SwiftUI
+import SwiftData
 
+@MainActor
 final class CategoriesViewModel: ObservableObject {
-    @Published var categories: [Category]
+    @Published var categories: [Category] = []
     @Published var isPresentingEditor: Bool = false
     @Published var editingCategory: Category?
+    @Published var errorMessage: String?
     
     // Editor state
     @Published var name: String = ""
     @Published var selectedIconSystemName: String = "cart"
     @Published var selectedColorToken: CategoryColorToken = .coral
     
+    private var persistenceService: PersistenceService?
+    
     var isEditing: Bool { editingCategory != nil }
     var isFormValid: Bool { !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     
-    init(categories: [Category] = CategoriesViewModel.defaultCategories) {
-        self.categories = categories
+    init(persistenceService: PersistenceService? = nil) {
+        self.persistenceService = persistenceService
+        if persistenceService != nil {
+            loadCategories()
+        }
+    }
+    
+    func setModelContext(_ modelContext: ModelContext) {
+        if persistenceService == nil {
+            persistenceService = PersistenceService(modelContext: modelContext)
+            loadCategories()
+        }
+    }
+    
+    func loadCategories() {
+        guard let persistenceService = persistenceService else { return }
+        
+        let categoryData = persistenceService.fetchCategories()
+        categories = categoryData.map { $0.toCategory() }
+        
+        // Initialize default categories if none exist
+        if categories.isEmpty {
+            initializeDefaultCategories()
+            let categoryData = persistenceService.fetchCategories()
+            categories = categoryData.map { $0.toCategory() }
+        }
+    }
+    
+    private func initializeDefaultCategories() {
+        guard let persistenceService = persistenceService else { return }
+        let defaultCategories = CategoriesViewModel.defaultCategories
+        for category in defaultCategories {
+            let categoryData = CategoryData(
+                name: category.name,
+                iconSystemName: category.iconSystemName,
+                colorToken: category.colorToken,
+                isDefault: true
+            )
+            try? persistenceService.saveCategory(categoryData)
+        }
     }
     
     func startAdding() {
@@ -48,27 +91,89 @@ final class CategoriesViewModel: ObservableObject {
     }
     
     func saveCategory() {
+        guard let persistenceService = persistenceService else {
+            errorMessage = "Data service not initialized"
+            return
+        }
+        
         guard isFormValid else { return }
         
-        let updated = Category(
-            id: editingCategory?.id ?? UUID(),
-            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-            iconSystemName: selectedIconSystemName,
-            colorToken: selectedColorToken
-        )
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         
-        if let index = categories.firstIndex(where: { $0.id == updated.id }) {
-            categories[index] = updated
+        // Check if editing existing category
+        if let editingCategory = editingCategory {
+            // Update existing category
+            if let categoryData = persistenceService.fetchCategory(byId: editingCategory.id) {
+                categoryData.name = trimmedName
+                categoryData.iconSystemName = selectedIconSystemName
+                categoryData.colorToken = selectedColorToken.rawValue
+                do {
+                    try persistenceService.updateCategory(categoryData)
+                    loadCategories() // Reload to update UI
+                    // Notify other views that categories changed
+                    NotificationCenter.default.post(name: .categoriesDidChange, object: nil)
+                } catch {
+                    errorMessage = "Failed to update category: \(error.localizedDescription)"
+                }
+            }
         } else {
-            categories.append(updated)
+            // Create new category
+            // Check if category with same name already exists
+            if persistenceService.fetchCategory(byName: trimmedName) != nil {
+                errorMessage = "A category with this name already exists"
+                return
+            }
+            
+            let categoryData = CategoryData(
+                name: trimmedName,
+                iconSystemName: selectedIconSystemName,
+                colorToken: selectedColorToken,
+                isDefault: false
+            )
+            
+            do {
+                try persistenceService.saveCategory(categoryData)
+                loadCategories() // Reload to update UI
+                // Notify other views that categories changed
+                NotificationCenter.default.post(name: .categoriesDidChange, object: nil)
+            } catch {
+                errorMessage = "Failed to save category: \(error.localizedDescription)"
+            }
         }
         
         isPresentingEditor = false
         editingCategory = nil
+        errorMessage = nil
     }
     
     func deleteCategory(at offsets: IndexSet) {
-        categories.remove(atOffsets: offsets)
+        guard let persistenceService = persistenceService else { return }
+        
+        let categoriesToDelete = offsets.map { categories[$0] }
+        
+        for category in categoriesToDelete {
+            if let categoryData = persistenceService.fetchCategory(byId: category.id) {
+                // Don't allow deleting default categories
+                if categoryData.isDefault {
+                    errorMessage = "Cannot delete default categories"
+                    continue
+                }
+                
+                do {
+                    try persistenceService.deleteCategory(categoryData)
+                    // Notify other views that categories changed
+                    NotificationCenter.default.post(name: .categoriesDidChange, object: nil)
+                } catch {
+                    errorMessage = "Failed to delete category: \(error.localizedDescription)"
+                }
+            }
+        }
+        
+        loadCategories() // Reload to update UI
+    }
+    
+    func refresh() {
+        loadCategories()
     }
 }
 
@@ -76,6 +181,7 @@ extension CategoriesViewModel {
     static let defaultCategories: [Category] = [
         Category(name: "Groceries", iconSystemName: "cart", colorToken: .coral),
         Category(name: "Transport", iconSystemName: "tram.fill", colorToken: .orange),
-        Category(name: "Bills", iconSystemName: "doc.text.fill", colorToken: .yellow)
+        Category(name: "Bills", iconSystemName: "doc.text.fill", colorToken: .yellow),
+        Category(name: "Salary", iconSystemName: "dollarsign.circle.fill", colorToken: .lime)
     ]
 }

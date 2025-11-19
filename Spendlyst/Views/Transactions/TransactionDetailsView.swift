@@ -10,7 +10,10 @@ import SwiftUI
 struct TransactionDetailsView: View {
     @StateObject var viewModel: TransactionDetailsViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @State private var showEditSheet: Bool = false
+    @State private var showDeleteAlert: Bool = false
+    @State private var showErrorAlert: Bool = false
     
     var body: some View {
         ZStack {
@@ -27,15 +30,49 @@ struct TransactionDetailsView: View {
         }
         .navigationTitle("txDetails.title".localized)
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            viewModel.setModelContext(modelContext)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
+            // Refresh transaction data when it's updated
+            viewModel.refreshTransaction()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .categoriesDidChange)) { _ in
+            // Refresh category icon when categories change
+            viewModel.loadCategoryIcon()
+        }
+        .alert("txDetails.deleteConfirm".localized, isPresented: $showDeleteAlert) {
+            Button("txDetails.delete".localized, role: .destructive) {
+                if viewModel.deleteTransaction() {
+                    dismiss()
+                } else if let errorMessage = viewModel.errorMessage {
+                    // Show error if deletion failed
+                    viewModel.errorMessage = errorMessage
+                    showErrorAlert = true
+                }
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("txDetails.deleteMessage".localized)
+        }
+        .alert("Error", isPresented: $showErrorAlert) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+            } else {
+                Text("Failed to delete transaction")
+            }
+        }
     }
     
     private var summaryCard: some View {
         VStack(spacing: Constants.Spacing.m) {
             ZStack {
-                Circle().fill(Color.spendlystPrimary.opacity(0.12)).frame(width: 72, height: 72)
-                Image(systemName: iconName)
+                Circle().fill(viewModel.categoryColor.color.opacity(0.12)).frame(width: 72, height: 72)
+                Image(systemName: viewModel.categoryIcon)
                     .font(.system(size: 28, weight: .semibold))
-                    .foregroundColor(.spendlystPrimary)
+                    .foregroundColor(viewModel.categoryColor.color)
             }
             Text(viewModel.titleText)
                 .font(.spendlystHeadline)
@@ -92,19 +129,6 @@ struct TransactionDetailsView: View {
         }
     }
     
-    private var iconName: String {
-        // choose icon based on category/kind with sensible defaults
-        let category = (viewModel.item.category ?? "").lowercased()
-        if category.contains("food") { return "fork.knife" }
-        if category.contains("transport") { return "bus" }
-        if category.contains("bill") { return "doc.text" }
-        if category.contains("shop") { return "bag" }
-        if category.contains("health") { return "heart" }
-        if category.contains("entertain") { return "film" }
-        if viewModel.item.kind == .income { return "arrow.down.circle.fill" }
-        return "arrow.up.circle.fill"
-    }
-    
     private func detailRow(icon: String, title: String, value: String, showsChevron: Bool = false) -> some View {
         let rowContent = HStack(spacing: Constants.Spacing.m) {
             ZStack {
@@ -148,10 +172,10 @@ struct TransactionDetailsView: View {
                 .cornerRadius(Constants.CornerRadius.l)
             }
             .sheet(isPresented: $showEditSheet) {
-                AddTransactionView()
+                AddTransactionView(editingTransaction: viewModel.transaction)
             }
             HStack(spacing: Constants.Spacing.m) {
-                Button(action: {}) {
+                Button(action: { showDeleteAlert = true }) {
                     HStack { Image(systemName: "trash"); Text("txDetails.delete".localized) }
                         .font(.spendlystBody)
                         .foregroundColor(.white)

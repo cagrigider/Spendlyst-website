@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct TransactionsListView: View {
+    @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = TransactionsViewModel()
     
     var body: some View {
@@ -24,6 +25,13 @@ struct TransactionsListView: View {
                 if let category = notification.object as? String {
                     viewModel.selectedCategory = category
                 }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
+                // Refresh transactions when they change
+                viewModel.refresh()
+            }
+            .onAppear {
+                viewModel.setModelContext(modelContext)
             }
         }
     }
@@ -87,7 +95,12 @@ struct TransactionsListView: View {
     
     private func rowView(_ tx: TransactionItem) -> some View {
         NavigationLink {
-            TransactionDetailsView(viewModel: TransactionDetailsViewModel(item: tx))
+            TransactionDetailsView(
+                viewModel: TransactionDetailsViewModel(
+                    item: tx,
+                    transaction: viewModel.getTransaction(for: tx)
+                )
+            )
         } label: {
             HStack(spacing: Constants.Spacing.m) {
             ZStack {
@@ -109,10 +122,10 @@ struct TransactionsListView: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
-                Text((tx.kind == .income ? "+" : "-") + tx.amount.formatted())
+                Text(formattedAmount(for: tx))
                     .font(.spendlystSubheadline)
                     .foregroundColor(tx.kind == .income ? .green : .red)
-                Text(tx.date, style: .time)
+                Text(formattedDate(for: tx.date))
                     .font(.spendlystCaption)
                     .foregroundColor(.spendlystTextSecondary)
             }
@@ -123,6 +136,29 @@ struct TransactionsListView: View {
             .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
                     radius: Constants.Shadow.cardRadius,
                     x: 0, y: Constants.Shadow.cardY)
+        }
+    }
+    
+    private func formattedAmount(for tx: TransactionItem) -> String {
+        // For expenses, the amount might already be negative, so use absolute value
+        // For income, show with + prefix
+        if tx.kind == .income {
+            return "+\(tx.amount.formatted())"
+        } else {
+            // Use absolute value to avoid double negative
+            let absAmount = Money(abs(tx.amount.amount), currencyCode: tx.amount.currencyCode)
+            return "-\(absAmount.formatted())"
+        }
+    }
+    
+    private func formattedDate(for date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) {
+            // Show time for today's transactions
+            return date.formatted(date: .omitted, time: .shortened)
+        } else {
+            // Show date only for older transactions
+            return date.formatted(date: .abbreviated, time: .omitted)
         }
     }
 }

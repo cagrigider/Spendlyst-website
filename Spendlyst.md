@@ -200,9 +200,9 @@ For now not implement Login- Register flow but make it disable so app can work w
 11. Analytics / Insights — charts, trends, graphs ✅
 12. Categories Management — add/edit categories ✅
 13. Budgets Screen — set, track, and edit budgets ✅
-14. Notifications / Alerts — spending alerts, reminders 
+14. Notifications / Alerts — spending alerts, reminders ✅
 15. Settings / Profile — account info, preferences, logout ✅
-16. Tutorial / Help / FAQ — optional guidance for users
+16. Tutorial / Help / FAQ — optional guidance for users ✅
 
 ---
 

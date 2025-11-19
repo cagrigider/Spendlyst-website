@@ -7,20 +7,61 @@
 
 import Foundation
 import Combine
+import SwiftData
 
 @MainActor
 class AnalyticsViewModel: ObservableObject {
     enum Range { case week, month, year }
     
-    @Published var range: Range = .week
+    @Published var range: Range = .week {
+        didSet {
+            loadData()
+        }
+    }
     @Published var transactions: [TransactionItem] = []
     
-    init() {
-        seed()
+    private var persistenceService: PersistenceService?
+    
+    init(persistenceService: PersistenceService? = nil) {
+        self.persistenceService = persistenceService
+        if persistenceService != nil {
+            loadData()
+        }
     }
     
-    func seed() {
-        transactions = DemoData.transactionsLarge
+    func setModelContext(_ modelContext: ModelContext) {
+        if persistenceService == nil {
+            persistenceService = PersistenceService(modelContext: modelContext)
+            loadData()
+        }
+    }
+    
+    func loadData() {
+        guard let persistenceService = persistenceService else { return }
+        
+        let calendar = Calendar.current
+        let now = Date()
+        let startDate: Date
+        
+        switch range {
+        case .week:
+            startDate = calendar.date(byAdding: .day, value: -7, to: now) ?? now
+        case .month:
+            startDate = calendar.date(byAdding: .day, value: -30, to: now) ?? now
+        case .year:
+            startDate = calendar.date(byAdding: .year, value: -1, to: now) ?? now
+        }
+        
+        let fetchedTransactions = persistenceService.fetchTransactions(
+            startDate: startDate,
+            endDate: now
+        )
+        
+        transactions = fetchedTransactions.map { $0.toTransactionItem() }
+    }
+    
+    func refresh() {
+        loadData()
     }
     
     // MARK: - Filtering by selected range
@@ -39,7 +80,8 @@ class AnalyticsViewModel: ObservableObject {
     }
     
     private var filtered: [TransactionItem] {
-        transactions.filter { $0.date >= startDate && $0.date <= now }
+        // Transactions are already filtered by date range when loaded
+        transactions
     }
     
     // MARK: - Metrics
@@ -60,7 +102,46 @@ class AnalyticsViewModel: ObservableObject {
         }.sorted { $0.value > $1.value }
     }
     
-    // MARK: - Chart Series
+    // MARK: - Chart Data
+    struct ChartDataPoint: Identifiable, Equatable {
+        let id = UUID()
+        let date: Date
+        let label: String
+        let value: Double
+    }
+    
+    var chartData: [ChartDataPoint] {
+        let values = weeklyBuckets
+        let labels = chartLabels
+        let cal = Calendar.current
+        
+        // Generate corresponding dates for the x-axis
+        var dates: [Date] = []
+        switch range {
+        case .week:
+            dates = (0..<chartBins).map { i in
+                cal.date(byAdding: .day, value: i - (chartBins - 1), to: now) ?? now
+            }
+        case .month:
+            // Roughly weekly intervals
+            dates = (0..<chartBins).map { i in
+                cal.date(byAdding: .day, value: (i - (chartBins - 1)) * 5, to: now) ?? now
+            }
+        case .year:
+            dates = (0..<chartBins).map { i in
+                cal.date(byAdding: .month, value: i - (chartBins - 1), to: now) ?? now
+            }
+        }
+        
+        var points: [ChartDataPoint] = []
+        let count = min(values.count, labels.count, dates.count)
+        
+        for i in 0..<count {
+            points.append(ChartDataPoint(date: dates[i], label: labels[i], value: values[i]))
+        }
+        return points
+    }
+    
     var chartBins: Int {
         switch range {
         case .week: return 7   // 7 days

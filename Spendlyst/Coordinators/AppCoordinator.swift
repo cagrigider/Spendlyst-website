@@ -19,18 +19,29 @@ enum AppRoute {
 }
 
 class AppCoordinator: ObservableObject {
-    @Published var currentRoute: AppRoute = .onboarding
+    // For V1: Skip authentication, go directly to home after onboarding
+    @Published var currentRoute: AppRoute = {
+        // Check if onboarding has been completed
+        if UserDefaults.standard.bool(forKey: "hasCompletedOnboarding") {
+            return .home
+        }
+        return .onboarding
+    }()
     
     func navigate(to route: AppRoute) {
         currentRoute = route
     }
     
     func handleGetStarted() {
-        navigate(to: .authentication)
+        // V1: Skip authentication, go directly to home
+        UserDefaults.standard.set(true, forKey: "hasCompletedOnboarding")
+        navigate(to: .home)
     }
     
+    // V1: Authentication flow disabled - all these methods redirect to home
     func handleLogIn() {
-        navigate(to: .login)
+        // V1: Skip login, go to home
+        navigate(to: .home)
     }
     
     func handleAuthenticationComplete() {
@@ -42,24 +53,28 @@ class AppCoordinator: ObservableObject {
     }
     
     func handleSignUp() {
-        navigate(to: .authentication)
+        // V1: Skip signup, go to home
+        navigate(to: .home)
     }
     
     func handleGuestAccess() {
-        // Allow guest access for V1
+        // V1: Guest access is the default - go to home
         navigate(to: .home)
     }
     
     func handleForgotPassword() {
-        navigate(to: .forgotPassword)
+        // V1: Skip forgot password, go to home
+        navigate(to: .home)
     }
     
     func handleBackToLogin() {
-        navigate(to: .login)
+        // V1: Skip login, go to home
+        navigate(to: .home)
     }
     
     func handleEmailSignUp() {
-        navigate(to: .emailSignup)
+        // V1: Skip email signup, go to home
+        navigate(to: .home)
     }
     
     func handleEmailSignupComplete() {

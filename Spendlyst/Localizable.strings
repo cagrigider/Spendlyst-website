@@ -118,6 +118,8 @@
 "txDetails.notes" = "Notes";
 "txDetails.edit" = "Edit Transaction";
 "txDetails.delete" = "Delete";
+"txDetails.deleteConfirm" = "Delete Transaction";
+"txDetails.deleteMessage" = "Are you sure you want to delete this transaction? This action cannot be undone.";
 "txDetails.share" = "Share";
 "txDetails.unknown" = "Unknown";
 

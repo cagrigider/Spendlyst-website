@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CategoriesManagementView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = CategoriesViewModel()
     
     var body: some View {
@@ -33,6 +34,9 @@ struct CategoriesManagementView: View {
                 AddCategoryView(viewModel: viewModel)
                     .presentationDetents([.medium])
                     .presentationDragIndicator(.visible)
+            }
+            .onAppear {
+                viewModel.setModelContext(modelContext)
             }
         }
     }

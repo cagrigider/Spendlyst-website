@@ -7,27 +7,68 @@
 
 import Foundation
 import Combine
+import SwiftData
 
 @MainActor
 class TransactionsViewModel: ObservableObject {
-    @Published var searchText: String = ""
+    @Published var searchText: String = "" {
+        didSet { loadTransactions() }
+    }
     @Published var items: [TransactionItem] = []
-    @Published var selectedCategory: String? = nil
-    @Published var selectedPaymentMethod: String? = nil
-    @Published var selectedTransactionKind: TransactionKind? = nil
-    
-    init() {
-        seed()
+    @Published var selectedCategory: String? = nil {
+        didSet { loadTransactions() }
+    }
+    @Published var selectedPaymentMethod: String? = nil {
+        didSet { loadTransactions() }
+    }
+    @Published var selectedTransactionKind: TransactionKind? = nil {
+        didSet { loadTransactions() }
     }
     
-    func seed() {
-        let now = Date()
-        items = [
-            TransactionItem(name: "Groceries", amount: Money(45.20), date: now, kind: .expense, category: "Food & Drink", paymentMethod: "Card"),
-            TransactionItem(name: "Starbucks Coffee", amount: Money(5.75), date: Calendar.current.date(byAdding: .minute, value: -90, to: now)!, kind: .expense, category: "Food & Drink", paymentMethod: "Apple Pay"),
-            TransactionItem(name: "Netflix Subscription", amount: Money(15.49), date: Calendar.current.date(byAdding: .day, value: -1, to: now)!, kind: .expense, category: "Entertainment", paymentMethod: "Card"),
-            TransactionItem(name: "Monthly Salary", amount: Money(3500.00), date: Calendar.current.date(byAdding: .day, value: -32, to: now)!, kind: .income, category: "Income", paymentMethod: nil)
-        ]
+    private var persistenceService: PersistenceService?
+    private var transactions: [Transaction] = []
+    
+    func getTransaction(for item: TransactionItem) -> Transaction? {
+        transactions.first { $0.id == item.id }
+    }
+    
+    init(persistenceService: PersistenceService? = nil) {
+        self.persistenceService = persistenceService
+        if persistenceService != nil {
+            loadTransactions()
+        }
+    }
+    
+    func setModelContext(_ modelContext: ModelContext) {
+        if persistenceService == nil {
+            persistenceService = PersistenceService(modelContext: modelContext)
+            loadTransactions()
+        }
+    }
+    
+    func loadTransactions() {
+        guard let persistenceService = persistenceService else { return }
+        
+        var fetchedTransactions = persistenceService.fetchTransactions(
+            kind: selectedTransactionKind,
+            category: selectedCategory,
+            searchText: searchText.isEmpty ? nil : searchText
+        )
+        
+        // Filter by payment method if selected
+        if let paymentMethod = selectedPaymentMethod, !paymentMethod.isEmpty {
+            fetchedTransactions = fetchedTransactions.filter { 
+                ($0.paymentMethod ?? "").localizedCaseInsensitiveContains(paymentMethod) 
+            }
+        }
+        
+        // Store both Transaction and TransactionItem
+        self.transactions = fetchedTransactions
+        items = fetchedTransactions.map { $0.toTransactionItem() }
+    }
+    
+    func refresh() {
+        loadTransactions()
     }
     
     var groupedSections: [(title: String, items: [TransactionItem])] {

@@ -77,20 +77,21 @@ struct OnboardingView: View {
                 y: 4
             )
 
-            Button(action: {
-                coordinator.handleLogIn()
-            }) {
-                Text("onboarding.button.logIn".localized)
-                    .font(.spendlystSubheadline)
-                    .foregroundColor(.spendlystPrimary)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: Constants.ButtonHeight.small)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: .cornerRadiusM)
-                            .stroke(Color.spendlystPrimary, lineWidth: 1)
-                    )
-                    .cornerRadius(.cornerRadiusM)
-            }
+            // V1: Login/Register flow disabled - hidden for now
+            // Button(action: {
+            //     coordinator.handleLogIn()
+            // }) {
+            //     Text("onboarding.button.logIn".localized)
+            //         .font(.spendlystSubheadline)
+            //         .foregroundColor(.spendlystPrimary)
+            //         .frame(maxWidth: .infinity)
+            //         .frame(height: Constants.ButtonHeight.small)
+            //         .overlay(
+            //             RoundedRectangle(cornerRadius: .cornerRadiusM)
+            //                 .stroke(Color.spendlystPrimary, lineWidth: 1)
+            //         )
+            //         .cornerRadius(.cornerRadiusM)
+            // }
         }
         .padding(.horizontal, .spacingM)
     }

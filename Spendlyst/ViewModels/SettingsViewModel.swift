@@ -52,7 +52,9 @@ class SettingsViewModel: ObservableObject {
     }
     
     func logout() {
-        // In a real app, clear session and navigate to login
+        // V1: No login required, so logout is disabled
+        // In V2, this would clear session and navigate to login
+        // For now, just clear any local preferences if needed
     }
 }
 

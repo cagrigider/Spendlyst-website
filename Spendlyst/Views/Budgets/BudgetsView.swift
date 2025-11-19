@@ -9,6 +9,7 @@ import SwiftUI
 
 struct BudgetsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = BudgetsViewModel()
     
     var body: some View {
@@ -33,6 +34,13 @@ struct BudgetsView: View {
                 AddBudgetView(viewModel: viewModel)
                     .presentationDetents([.medium])
                     .presentationDragIndicator(.visible)
+            }
+            .onAppear {
+                viewModel.setModelContext(modelContext)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .categoriesDidChange)) { _ in
+                // Refresh categories when they change
+                viewModel.loadData()
             }
         }
     }

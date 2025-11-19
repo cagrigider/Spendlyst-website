@@ -6,8 +6,10 @@
 //
 
 import SwiftUI
+import Charts
 
 struct AnalyticsView: View {
+    @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = AnalyticsViewModel()
     
     var body: some View {
@@ -27,6 +29,13 @@ struct AnalyticsView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            viewModel.setModelContext(modelContext)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
+            // Refresh analytics data when transactions change
+            viewModel.loadData()
+        }
     }
     
     private var header: some View {
@@ -84,70 +93,64 @@ struct AnalyticsView: View {
             Text("analytics.spendingTrend".localized)
                 .font(.spendlystHeadline)
                 .foregroundColor(.spendlystTextPrimary)
-            GeometryReader { geo in
-                let height: CGFloat = 160
-                let width: CGFloat = geo.size.width
-                let values = viewModel.weeklyBuckets
-                let maxVal = max(values.max() ?? 1, 1)
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: Constants.CornerRadius.s)
-                        .fill(LinearGradient(colors: [.red.opacity(0.15), .clear], startPoint: .top, endPoint: .bottom))
-                        .frame(height: height)
-                        .overlay(
-                            // Y grid lines
-                            VStack {
-                                Spacer()
-                                Divider().background(Color.spendlystDivider)
-                                Spacer()
-                                Divider().background(Color.spendlystDivider)
-                                Spacer()
-                                Divider().background(Color.spendlystDivider)
-                            }
-                        )
-                    Path { path in
-                        let step = width / CGFloat(max(values.count - 1, 1))
-                        for (idx, val) in values.enumerated() {
-                            let x = CGFloat(idx) * step
-                            let y = height - (CGFloat(val) / CGFloat(maxVal)) * (height - 20) - 10
-                            if idx == 0 {
-                                path.move(to: CGPoint(x: x, y: y))
-                            } else {
-                                path.addLine(to: CGPoint(x: x, y: y))
-                            }
+            
+            let data = viewModel.chartData
+            let currentVal = data.last?.value ?? 0
+            
+            VStack(alignment: .leading, spacing: 0) {
+                Text(Money(currentVal).formatted())
+                    .font(.spendlystTitle)
+                    .foregroundColor(.spendlystTextPrimary)
+                Text("Current")
+                    .font(.spendlystCaption)
+                    .foregroundColor(.spendlystTextSecondary)
+            }
+            .padding(.bottom, Constants.Padding.s)
+            
+            Chart(data) { point in
+                LineMark(
+                    x: .value("Date", point.label),
+                    y: .value("Amount", point.value)
+                )
+                .foregroundStyle(Color.red)
+                .interpolationMethod(.catmullRom)
+                .symbol {
+                    Circle()
+                        .fill(Color.red)
+                        .frame(width: 6, height: 6)
+                }
+                
+                AreaMark(
+                    x: .value("Date", point.label),
+                    y: .value("Amount", point.value)
+                )
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [Color.red.opacity(0.2), Color.red.opacity(0.0)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                .interpolationMethod(.catmullRom)
+            }
+            .chartYAxis {
+                AxisMarks(position: .leading) { value in
+                    AxisGridLine()
+                    AxisValueLabel() {
+                        if let doubleValue = value.as(Double.self) {
+                            Text("\(Int(doubleValue))")
+                                .font(.caption2)
                         }
                     }
-                    .stroke(Color.red, lineWidth: 2)
-                    
-                    // Y-axis labels (0, mid, max)
-                    VStack {
-                        Text("\(Int(maxVal))")
-                            .font(.spendlystCaption)
-                            .foregroundColor(.spendlystTextSecondary)
-                            .padding(.leading, Constants.Padding.s)
-                        Spacer()
-                        Text("\(Int(maxVal/2))")
-                            .font(.spendlystCaption)
-                            .foregroundColor(.spendlystTextSecondary)
-                            .padding(.leading, Constants.Padding.s)
-                        Spacer()
-                        Text("0")
-                            .font(.spendlystCaption)
-                            .foregroundColor(.spendlystTextSecondary)
-                            .padding(.leading, Constants.Padding.s)
-                    }
                 }
             }
-            .frame(height: 160)
-            // X-axis labels (W1..Wn)
-            HStack {
-                let labels = viewModel.chartLabels
-                ForEach(labels.indices, id: \.self) { i in
-                    Text(labels[i])
-                        .font(.spendlystCaption)
-                        .foregroundColor(.spendlystTextSecondary)
-                        .frame(maxWidth: .infinity)
+            .chartXAxis {
+                AxisMarks(position: .bottom) { _ in
+                    AxisValueLabel()
+                        .font(.caption2)
                 }
             }
+            .frame(height: 200)
         }
         .padding()
         .background(Color.spendlystCardBackground)

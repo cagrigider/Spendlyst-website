@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct DashboardHomeView: View {
+    @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = DashboardHomeViewModel()
     @StateObject private var budgetsViewModel = BudgetsViewModel()
     @State private var showBudgets: Bool = false
@@ -31,6 +32,13 @@ struct DashboardHomeView: View {
         }
         .sheet(isPresented: $showBudgets) {
             BudgetsView()
+        }
+        .onAppear {
+            viewModel.setModelContext(modelContext)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
+            // Refresh dashboard data when transactions change
+            viewModel.loadData()
         }
     }
     
@@ -231,8 +239,15 @@ private struct TransactionRow: View {
     let item: TransactionItem
     
     var amountText: String {
-        let str = item.amount.formatted()
-        return item.kind == .income ? "+\(str)" : "-\(str)"
+        // For expenses, the amount might already be negative, so use absolute value
+        // For income, show with + prefix
+        if item.kind == .income {
+            return "+\(item.amount.formatted())"
+        } else {
+            // Use absolute value to avoid double negative
+            let absAmount = Money(abs(item.amount.amount), currencyCode: item.amount.currencyCode)
+            return "-\(absAmount.formatted())"
+        }
     }
     
     var amountColor: Color {

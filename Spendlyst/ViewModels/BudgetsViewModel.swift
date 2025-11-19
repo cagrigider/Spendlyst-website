@@ -7,68 +7,70 @@
 
 import Foundation
 import Combine
+import SwiftData
 
 @MainActor
 class BudgetsViewModel: ObservableObject {
     @Published var budgets: [Budget] = []
     @Published var isPresentingEditor: Bool = false
     @Published var editingBudget: Budget?
+    @Published var errorMessage: String?
     
     // Editor state
     @Published var amountText: String = ""
     @Published var selectedCategory: Category?
     
-    private var transactions: [TransactionItem] = []
+    private var persistenceService: PersistenceService?
+    private var categories: [CategoryData] = []
     
     var availableCategories: [Category] {
-        CategoriesViewModel.defaultCategories
+        categories.map { $0.toCategory() }
     }
     
-    init(budgets: [Budget] = []) {
-        self.budgets = budgets.isEmpty ? [] : budgets
-        loadTransactions()
-        if budgets.isEmpty {
-            seed()
+    init(persistenceService: PersistenceService? = nil) {
+        self.persistenceService = persistenceService
+        if persistenceService != nil {
+            loadData()
         }
     }
     
-    private func loadTransactions() {
-        // In a real app, this would come from a service/repository
-        // For now, use demo data
-        transactions = DemoData.transactionsLarge
+    func setModelContext(_ modelContext: ModelContext) {
+        if persistenceService == nil {
+            persistenceService = PersistenceService(modelContext: modelContext)
+            loadData()
+        }
     }
     
-    func seed() {
-        budgets = [
-            Budget(categoryName: "Groceries", amount: Money(500.0)),
-            Budget(categoryName: "Dining Out", amount: Money(300.0)),
-            Budget(categoryName: "Shopping", amount: Money(500.0)),
-            Budget(categoryName: "Transport", amount: Money(200.0))
-        ]
+    func loadData() {
+        guard let persistenceService = persistenceService else { return }
+        
+        // Load budgets
+        let budgetData = persistenceService.fetchBudgets()
+        budgets = budgetData.map { $0.toBudget() }
+        
+        // Load categories
+        categories = persistenceService.fetchCategories()
+        if selectedCategory == nil {
+            selectedCategory = availableCategories.first
+        }
     }
     
     // MARK: - Budget Status Calculation
     
     func spentAmount(for budget: Budget) -> Money {
-        let expenses = transactions.filter { transaction in
-            transaction.kind == .expense &&
-            transaction.category == budget.categoryName &&
-            isDateInBudgetPeriod(transaction.date, budget: budget)
-        }
+        guard let persistenceService = persistenceService else { return Money(Decimal(0)) }
         
-        let total = expenses.reduce(0.0) { sum, tx in
-            sum + abs(Double(truncating: tx.amount.amount as NSDecimalNumber))
-        }
-        
-        return Money(total)
-    }
-    
-    private func isDateInBudgetPeriod(_ date: Date, budget: Budget) -> Bool {
         let calendar = Calendar.current
-        let startOfMonth = calendar.dateInterval(of: .month, for: Date())?.start ?? Date()
+        let now = Date()
+        let startOfMonth = calendar.dateInterval(of: .month, for: now)?.start ?? now
         
-        // For now, budgets are monthly (current month)
-        return date >= startOfMonth && date <= Date()
+        let spent = persistenceService.getSpentForBudget(
+            BudgetData(from: budget),
+            startDate: startOfMonth,
+            endDate: now
+        )
+        
+        return Money(spent)
     }
     
     func status(for budget: Budget) -> BudgetStatus {
@@ -177,28 +179,64 @@ class BudgetsViewModel: ObservableObject {
     }
     
     func saveBudget() {
+        guard let persistenceService = persistenceService else {
+            errorMessage = "Data service not initialized"
+            return
+        }
+        
         guard isFormValid, let amount = parsedAmount, let category = selectedCategory else { return }
         
-        let budget = Budget(
-            id: editingBudget?.id ?? UUID(),
-            categoryName: category.name,
-            amount: amount,
-            startDate: editingBudget?.startDate ?? Date(),
-            endDate: editingBudget?.endDate
-        )
-        
-        if let index = budgets.firstIndex(where: { $0.id == budget.id }) {
-            budgets[index] = budget
+        if let editingBudget = editingBudget {
+            // Update existing budget
+            if let budgetData = persistenceService.fetchBudget(byId: editingBudget.id) {
+                budgetData.categoryName = category.name
+                budgetData.amount = amount.amount
+                budgetData.currencyCode = amount.currencyCode
+                do {
+                    try persistenceService.updateBudget(budgetData)
+                    loadData() // Reload to update UI
+                } catch {
+                    errorMessage = "Failed to update budget: \(error.localizedDescription)"
+                }
+            }
         } else {
-            budgets.append(budget)
+            // Create new budget
+            let budgetData = BudgetData(
+                categoryName: category.name,
+                amount: amount.amount,
+                currencyCode: amount.currencyCode,
+                startDate: Date(),
+                endDate: nil
+            )
+            
+            do {
+                try persistenceService.saveBudget(budgetData)
+                loadData() // Reload to update UI
+            } catch {
+                errorMessage = "Failed to save budget: \(error.localizedDescription)"
+            }
         }
         
         isPresentingEditor = false
         editingBudget = nil
+        errorMessage = nil
     }
     
     func deleteBudget(_ budget: Budget) {
-        budgets.removeAll { $0.id == budget.id }
+        guard let persistenceService = persistenceService else { return }
+        
+        if let budgetData = persistenceService.fetchBudget(byId: budget.id) {
+            do {
+                try persistenceService.deleteBudget(budgetData)
+                loadData() // Reload to update UI
+            } catch {
+                errorMessage = "Failed to delete budget: \(error.localizedDescription)"
+            }
+        }
+    }
+    
+    func refresh() {
+        loadData()
     }
 }
 
