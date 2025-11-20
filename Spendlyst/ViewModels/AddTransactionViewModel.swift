@@ -8,16 +8,19 @@
 import Foundation
 import Combine
 import SwiftData
+import UIKit
 
 @MainActor
 class AddTransactionViewModel: ObservableObject {
     @Published var isExpense: Bool = true
     @Published var amountText: String = ""
+    @Published var name: String = "" // Added Name field
     @Published var selectedCategory: Category?
     @Published var date: Date = Date()
     @Published var time: Date = Date()
     @Published var note: String = ""
     @Published var isSaving: Bool = false
+    @Published var isScanning: Bool = false
     @Published var paymentMethod: String = "Card"
     @Published var errorMessage: String?
     
@@ -25,8 +28,16 @@ class AddTransactionViewModel: ObservableObject {
     private var categories: [CategoryData] = []
     private var editingTransaction: Transaction?
     
+    // Filter categories based on transaction type
     var availableCategories: [Category] {
-        categories.map { $0.toCategory() }
+        let allCats = categories.map { $0.toCategory() }
+        if isExpense {
+            // Exclude Income-specific categories
+            return allCats.filter { $0.name != "Salary" && $0.name != "Extra Payment" }
+        } else {
+            // Only show Income categories
+            return allCats.filter { $0.name == "Salary" || $0.name == "Extra Payment" }
+        }
     }
     
     var isEditing: Bool {
@@ -57,6 +68,7 @@ class AddTransactionViewModel: ObservableObject {
     private func loadTransactionDataBasic(_ transaction: Transaction) {
         isExpense = transaction.transactionKind == .expense
         amountText = abs(transaction.amount).formatted(.number.precision(.fractionLength(2)))
+        name = transaction.name // Load name
         date = transaction.date
         time = transaction.date
         note = transaction.note ?? ""
@@ -107,9 +119,15 @@ class AddTransactionViewModel: ObservableObject {
             setCategoryFromTransaction(transaction)
         } else {
             // Only set default category if not editing
-            if selectedCategory == nil {
-                selectedCategory = availableCategories.first
-            }
+            // Ensure selection is valid for current type
+            validateSelectedCategory()
+        }
+    }
+    
+    // Validate selection when switching types
+    func validateSelectedCategory() {
+        if selectedCategory == nil || !availableCategories.contains(where: { $0.id == selectedCategory!.id }) {
+            selectedCategory = availableCategories.first
         }
     }
     
@@ -127,8 +145,51 @@ class AddTransactionViewModel: ObservableObject {
         }
     }
     
+    // MARK: - OCR Scanning
+    
+    func scanReceipt(image: UIImage) async {
+        isScanning = true
+        errorMessage = nil
+        
+        do {
+            let result = try await VisionOCRService.shared.scanImage(image)
+            
+            // DEBUG: Print OCR Results
+            print("--- OCR DEBUG START ---")
+            print("Full Text: \(result.ocrText)")
+            print("Detected Amount: \(String(describing: result.detectedAmount))")
+            print("Detected Date: \(String(describing: result.detectedDate))")
+            print("Merchant Candidate: \(String(describing: result.merchantCandidate))")
+            print("--- OCR DEBUG END ---")
+            
+            // Update UI with detected values
+            if let amount = result.detectedAmount {
+                self.amountText = amount.formattedNoSymbol()
+            }
+            
+            if let detectedDate = result.detectedDate {
+                self.date = detectedDate
+            }
+            
+            if let merchant = result.merchantCandidate {
+                // Set merchant as the Name
+                self.name = merchant
+            } else {
+                // If no merchant found, maybe clear name or leave it?
+                // Leaving it allows user to type manually without being overwritten by empty
+            }
+            
+            // Note is separate now
+            
+        } catch {
+            self.errorMessage = error.localizedDescription
+        }
+        
+        isScanning = false
+    }
+    
     var isFormValid: Bool {
-        parsedAmount != nil && selectedCategory != nil && (isExpense ? !paymentMethod.isEmpty : true)
+        parsedAmount != nil && selectedCategory != nil && (isExpense ? !paymentMethod.isEmpty : true) && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     
     var parsedAmount: Money? {
@@ -141,6 +202,7 @@ class AddTransactionViewModel: ObservableObject {
     
     func toggleType(toExpense: Bool) {
         isExpense = toExpense
+        validateSelectedCategory() // Update category selection when type changes
     }
     
     func save() -> Bool {
@@ -163,9 +225,7 @@ class AddTransactionViewModel: ObservableObject {
         
         if let existingTransaction = editingTransaction {
             // Update existing transaction
-            // Preserve the original name if it was different from category, otherwise use category name
-            // (For now, we don't have a name field in the UI, so we'll use category name)
-            existingTransaction.name = category.name
+            existingTransaction.name = name // Use the explicit name
             existingTransaction.amount = amount
             existingTransaction.currencyCode = money.currencyCode
             existingTransaction.date = combinedDate
@@ -176,7 +236,6 @@ class AddTransactionViewModel: ObservableObject {
             
             do {
                 try persistenceService.updateTransaction(existingTransaction)
-                // Notify other views that transactions changed
                 NotificationCenter.default.post(name: .transactionsDidChange, object: nil)
                 return true
             } catch {
@@ -186,7 +245,7 @@ class AddTransactionViewModel: ObservableObject {
         } else {
             // Create new transaction
             let transaction = Transaction(
-                name: category.name,
+                name: name, // Use the explicit name
                 amount: amount,
                 currencyCode: money.currencyCode,
                 date: combinedDate,
@@ -194,13 +253,12 @@ class AddTransactionViewModel: ObservableObject {
                 category: category.name,
                 paymentMethod: isExpense ? paymentMethod : nil,
                 note: note.isEmpty ? nil : note,
-                merchant: nil,
+                merchant: nil, // Could optionally save merchant separately too if model supports
                 tags: []
             )
             
             do {
                 try persistenceService.saveTransaction(transaction)
-                // Notify other views that transactions changed
                 NotificationCenter.default.post(name: .transactionsDidChange, object: nil)
                 return true
             } catch {
@@ -224,5 +282,3 @@ class AddTransactionViewModel: ObservableObject {
         return cal.date(from: comp) ?? date
     }
 }
-
-

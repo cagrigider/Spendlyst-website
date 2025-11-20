@@ -46,7 +46,9 @@ struct DashboardHomeView: View {
     
     private var headerView: some View {
         VStack(alignment: .leading, spacing: Constants.Spacing.s) {
-            Text(String(format: "dashboard.greeting".localized, viewModel.userName))
+            // Hide user name since there's no login yet
+            // Text(String(format: "dashboard.greeting".localized, viewModel.userName))
+            Text("Welcome Back")
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)

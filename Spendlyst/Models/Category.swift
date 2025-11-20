@@ -35,7 +35,8 @@ enum CategoryColorToken: String, CaseIterable, Identifiable {
     case teal
     case cyan
     case purple
-    
+    case green
+
     var id: String { rawValue }
     
     var color: Color {
@@ -47,6 +48,7 @@ enum CategoryColorToken: String, CaseIterable, Identifiable {
         case .teal: return .spendlystCategoryTeal
         case .cyan: return .spendlystCategoryCyan
         case .purple: return .spendlystCategoryPurple
+        case .green: return .spendlystCategoryGreen
         }
     }
 }

@@ -34,6 +34,7 @@ extension Color {
     static let spendlystCategoryTeal = Color("CategoryTeal")
     static let spendlystCategoryCyan = Color("CategoryCyan")
     static let spendlystCategoryPurple = Color("CategoryPurple")
+    static let spendlystCategoryGreen = Color("CategoryGreen")
 }
 
 // MARK: - Typography

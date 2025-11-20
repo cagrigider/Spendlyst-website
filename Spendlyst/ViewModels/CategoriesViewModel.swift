@@ -179,9 +179,19 @@ final class CategoriesViewModel: ObservableObject {
 
 extension CategoriesViewModel {
     static let defaultCategories: [Category] = [
-        Category(name: "Groceries", iconSystemName: "cart", colorToken: .coral),
+        // Income Categories
+        Category(name: "Salary", iconSystemName: "dollarsign.circle.fill", colorToken: .lime),
+        Category(name: "Extra Payment", iconSystemName: "plus.circle.fill", colorToken: .green),
+        
+        // Expense Categories
+        Category(name: "Groceries", iconSystemName: "cart.fill", colorToken: .coral),
         Category(name: "Transport", iconSystemName: "tram.fill", colorToken: .orange),
         Category(name: "Bills", iconSystemName: "doc.text.fill", colorToken: .yellow),
-        Category(name: "Salary", iconSystemName: "dollarsign.circle.fill", colorToken: .lime)
+        Category(name: "Food & Dining", iconSystemName: "fork.knife", colorToken: .teal),
+        Category(name: "Shopping", iconSystemName: "bag.fill", colorToken: .purple),
+        Category(name: "Entertainment", iconSystemName: "popcorn.fill", colorToken: .cyan),
+        Category(name: "Health", iconSystemName: "heart.fill", colorToken: .coral),
+        Category(name: "Education", iconSystemName: "book.fill", colorToken: .orange),
+        Category(name: "Other", iconSystemName: "square.grid.2x2.fill", colorToken: .cyan)
     ]
 }

@@ -59,11 +59,11 @@ struct SettingsView: View {
         ScrollView {
             VStack(spacing: Constants.Spacing.l) {
                 headerSection
-                profileCard
-                accountSection
+                // profileCard // Hidden for now
+                // accountSection // Hidden for now
                 appSection
                 supportSection
-                logoutButton
+                // logoutButton // Hidden for now
             }
             .padding(.horizontal, Constants.Padding.l)
             .padding(.vertical, Constants.Padding.m)

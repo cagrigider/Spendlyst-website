@@ -15,6 +15,12 @@ struct AddTransactionView: View {
     // Using Apple's default compact pickers inline (no sheets)
     @FocusState private var isAmountFocused: Bool
     
+    // State for image picker
+    @State private var showImagePicker = false
+    @State private var showActionSheet = false
+    @State private var sourceType: UIImagePickerController.SourceType = .camera
+    @State private var selectedImage: UIImage?
+    
     init(editingTransaction: Transaction? = nil) {
         self.editingTransaction = editingTransaction
         _viewModel = StateObject(wrappedValue: AddTransactionViewModel(editingTransaction: editingTransaction))
@@ -27,7 +33,17 @@ struct AddTransactionView: View {
                 ScrollView {
                     VStack(spacing: Constants.Spacing.m) {
                         typeToggle
+                        
+                        // Only show scan button when adding new transaction
+                        if !viewModel.isEditing {
+                            scanButton
+                        }
+                        
                         amountInput
+                        
+                        // New Name Input Field
+                        nameInput
+                        
                         paymentMethodView
                         categoryGrid
                         dateTimeInputs
@@ -40,6 +56,10 @@ struct AddTransactionView: View {
                 .onTapGesture {
                     isAmountFocused = false
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+                
+                if viewModel.isScanning {
+                    loadingOverlay
                 }
             }
             .navigationTitle(viewModel.isEditing ? "txDetails.edit".localized : "addTransaction.title".localized)
@@ -58,14 +78,87 @@ struct AddTransactionView: View {
                     }
                 }
             }
-        .onAppear {
-            // Set the modelContext from environment
-            viewModel.setModelContext(modelContext)
+            .alert("Error", isPresented: Binding<Bool>(
+                get: { viewModel.errorMessage != nil },
+                set: { _ in viewModel.errorMessage = nil }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(viewModel.errorMessage ?? "")
+            }
+            .confirmationDialog("Scan Receipt", isPresented: $showActionSheet) {
+                Button("Camera") {
+                    sourceType = .camera
+                    showImagePicker = true
+                }
+                Button("Photo Library") {
+                    sourceType = .photoLibrary
+                    showImagePicker = true
+                }
+                Button("Cancel", role: .cancel) {}
+            }
+            .sheet(isPresented: $showImagePicker) {
+                ImagePicker(image: $selectedImage, sourceType: sourceType)
+                    .ignoresSafeArea()
+            }
+            .onChange(of: selectedImage) { newImage in
+                if let image = newImage {
+                    Task {
+                        await viewModel.scanReceipt(image: image)
+                        selectedImage = nil // Reset
+                    }
+                }
+            }
+            .onAppear {
+                // Set the modelContext from environment
+                viewModel.setModelContext(modelContext)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .categoriesDidChange)) { _ in
+                // Refresh categories when they change
+                viewModel.refreshCategories()
+            }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .categoriesDidChange)) { _ in
-            // Refresh categories when they change
-            viewModel.refreshCategories()
+    }
+    
+    private var scanButton: some View {
+        Button(action: {
+            showActionSheet = true
+        }) {
+            HStack(spacing: 8) {
+                Image(systemName: "text.viewfinder")
+                    .font(.system(size: 16, weight: .medium))
+                Text("Scan Receipt")
+                    .font(.spendlystSubheadline)
+            }
+            .foregroundColor(.spendlystPrimary)
+            .padding(.vertical, 8)
+            .padding(.horizontal, 16)
+            .background(Color.spendlystPrimary.opacity(0.1))
+            .cornerRadius(20)
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(Color.spendlystPrimary.opacity(0.3), lineWidth: 1)
+            )
         }
+        .padding(.top, -4) // Pull up slightly closer to toggle
+    }
+    
+    private var loadingOverlay: some View {
+        ZStack {
+            Color.black.opacity(0.4)
+                .ignoresSafeArea()
+            
+            VStack(spacing: 16) {
+                ProgressView()
+                    .scaleEffect(1.5)
+                    .tint(.white)
+                Text("Scanning Receipt...")
+                    .font(.spendlystHeadline)
+                    .foregroundColor(.white)
+            }
+            .padding(32)
+            .background(Color.black.opacity(0.7))
+            .cornerRadius(16)
         }
     }
     
@@ -110,6 +203,9 @@ struct AddTransactionView: View {
         }
         .pickerStyle(.segmented)
         .padding(.horizontal, Constants.Padding.s)
+        .onChange(of: viewModel.isExpense) { isExpense in
+            viewModel.toggleType(toExpense: isExpense)
+        }
     }
     
     private var amountInput: some View {
@@ -128,6 +224,24 @@ struct AddTransactionView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Constants.Padding.s)
+    }
+    
+    private var nameInput: some View {
+        VStack(alignment: .leading, spacing: Constants.Spacing.s) {
+            Text("Name") // Could be localized later
+                .font(.spendlystSubheadline)
+                .foregroundColor(.spendlystTextPrimary)
+            
+            TextField("Merchant or Title", text: $viewModel.name)
+                .font(.spendlystBody)
+                .padding()
+                .background(Color.spendlystCardBackground)
+                .cornerRadius(Constants.CornerRadius.m)
+                .overlay(
+                    RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
+                        .stroke(Color.spendlystDivider, lineWidth: 1)
+                )
+        }
     }
     
     private var categoryGrid: some View {
