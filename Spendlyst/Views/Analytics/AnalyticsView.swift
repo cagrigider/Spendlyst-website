@@ -11,6 +11,7 @@ import Charts
 struct AnalyticsView: View {
     @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = AnalyticsViewModel()
+    @State private var showTrendInfo = false
     
     var body: some View {
         ZStack {
@@ -20,6 +21,7 @@ struct AnalyticsView: View {
                     header
                     rangeChips
                     summaryCards
+                    heatmapCard // Added Heatmap
                     trendCard
                     breakdownCard
                     tipsCard
@@ -35,6 +37,11 @@ struct AnalyticsView: View {
         .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
             // Refresh analytics data when transactions change
             viewModel.loadData()
+        }
+        .alert("About Spending Trend", isPresented: $showTrendInfo) {
+            Button("Got it", role: .cancel) { }
+        } message: {
+            Text("This chart visualizes your spending pattern over time.\n\nThe large number shows your spending for the most recent period (e.g., today, this week, or this month) within your selected range.\n\nThe line helps you spot spikes or drops in your expenses.")
         }
     }
     
@@ -88,16 +95,31 @@ struct AnalyticsView: View {
         .shadow(color: .black.opacity(Constants.Shadow.cardOpacity), radius: Constants.Shadow.cardRadius, x: 0, y: Constants.Shadow.cardY)
     }
     
+    private var heatmapCard: some View {
+        HeatmapCalendarView(data: viewModel.dailySpending)
+    }
+    
     private var trendCard: some View {
         VStack(alignment: .leading, spacing: Constants.Spacing.m) {
-            Text("analytics.spendingTrend".localized)
-                .font(.spendlystHeadline)
-                .foregroundColor(.spendlystTextPrimary)
+            HStack {
+                Text("analytics.spendingTrend".localized)
+                    .font(.spendlystHeadline)
+                    .foregroundColor(.spendlystTextPrimary)
+                
+                Spacer()
+                
+                Button(action: { showTrendInfo = true }) {
+                    Image(systemName: "questionmark.circle")
+                        .font(.system(size: Constants.IconSize.s))
+                        .foregroundColor(.spendlystTextSecondary)
+                }
+            }
             
             let data = viewModel.chartData
             let currentVal = data.last?.value ?? 0
             
             VStack(alignment: .leading, spacing: 0) {
+                // Display current value as positive
                 Text(Money(currentVal).formatted())
                     .font(.spendlystTitle)
                     .foregroundColor(.spendlystTextPrimary)
@@ -113,12 +135,9 @@ struct AnalyticsView: View {
                     y: .value("Amount", point.value)
                 )
                 .foregroundStyle(Color.red)
-                .interpolationMethod(.catmullRom)
-                .symbol {
-                    Circle()
-                        .fill(Color.red)
-                        .frame(width: 6, height: 6)
-                }
+                // Use monotone for smoother curves without overshooting
+                .interpolationMethod(.monotone)
+                // Removed symbols for cleaner look
                 
                 AreaMark(
                     x: .value("Date", point.label),
@@ -131,14 +150,15 @@ struct AnalyticsView: View {
                         endPoint: .bottom
                     )
                 )
-                .interpolationMethod(.catmullRom)
+                .interpolationMethod(.monotone)
             }
             .chartYAxis {
                 AxisMarks(position: .leading) { value in
                     AxisGridLine()
                     AxisValueLabel() {
                         if let doubleValue = value.as(Double.self) {
-                            Text("\(Int(doubleValue))")
+                            // Ensure no negative labels just in case
+                            Text("\(Int(abs(doubleValue)))")
                                 .font(.caption2)
                         }
                     }
@@ -150,6 +170,8 @@ struct AnalyticsView: View {
                         .font(.caption2)
                 }
             }
+            // Ensure chart starts at 0
+            .chartYScale(domain: .automatic(includesZero: true))
             .frame(height: 200)
         }
         .padding()
@@ -168,15 +190,20 @@ struct AnalyticsView: View {
                 ZStack {
                     Circle().stroke(Color.spendlystDivider, lineWidth: 12).frame(width: 160, height: 160)
                     let data = viewModel.categoryBreakdown
-                    let total = max(data.map { $0.value }.reduce(0, +), 1)
-                    ForEach(0..<data.count, id: \.self) { idx in
+                    let total = max(data.map { $0.value }.reduce(0, +), 1) // Avoid divide by zero
+                    
+                    ForEach(Array(data.enumerated()), id: \.offset) { idx, item in
                         let startFrac = data.prefix(idx).map { $0.value }.reduce(0, +) / total
-                        let endFrac = startFrac + (data[idx].value / total)
-                        Circle()
-                            .trim(from: CGFloat(startFrac), to: CGFloat(endFrac))
-                            .stroke(colorForIndex(idx), lineWidth: 12)
-                            .frame(width: 160, height: 160)
-                            .rotationEffect(.degrees(-90))
+                        let endFrac = startFrac + (item.value / total)
+                        
+                        // Ensure fractions are valid (0-1)
+                        if total > 0 && item.value > 0 {
+                            Circle()
+                                .trim(from: CGFloat(startFrac), to: CGFloat(endFrac))
+                                .stroke(colorForIndex(idx), style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                                .frame(width: 160, height: 160)
+                                .rotationEffect(.degrees(-90))
+                        }
                     }
                     VStack {
                         Text("Total").font(.spendlystCaption).foregroundColor(.spendlystTextSecondary)
@@ -233,5 +260,3 @@ struct AnalyticsView: View {
 #Preview {
     AnalyticsView()
 }
-
-

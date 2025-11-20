@@ -37,6 +37,9 @@ class SettingsViewModel: ObservableObject {
     @Published var userEmail: String = "alex.thompson@example.com"
     @Published var notificationsEnabled: Bool = true
     @Published var selectedTheme: AppTheme = .system
+    @Published var isAppLockEnabled: Bool = false
+    
+    private var biometricService = BiometricService.shared
     
     init() {
         // Load saved theme preference
@@ -44,11 +47,23 @@ class SettingsViewModel: ObservableObject {
            let theme = AppTheme(rawValue: savedTheme) {
             selectedTheme = theme
         }
+        
+        // Load lock preference
+        isAppLockEnabled = biometricService.isAppLockEnabled
     }
     
     func setTheme(_ theme: AppTheme) {
         selectedTheme = theme
         UserDefaults.standard.set(theme.rawValue, forKey: "appTheme")
+    }
+    
+    func toggleAppLock(_ enabled: Bool) {
+        isAppLockEnabled = enabled
+        biometricService.isAppLockEnabled = enabled
+        if enabled {
+            // Optionally authenticate immediately to confirm ownership before enabling
+            // For simplicity, we just enable it for next launch
+        }
     }
     
     func logout() {
@@ -57,4 +72,3 @@ class SettingsViewModel: ObservableObject {
         // For now, just clear any local preferences if needed
     }
 }
-

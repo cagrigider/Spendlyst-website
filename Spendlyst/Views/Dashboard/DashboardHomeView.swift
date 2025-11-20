@@ -14,6 +14,9 @@ struct DashboardHomeView: View {
     @State private var showBudgets: Bool = false
     @Binding var selectedTab: MainTab
     
+    @State private var subscriptionCandidates: [SubscriptionCandidate] = []
+    @State private var showSubscriptions = false
+    
     var body: some View {
         ZStack {
             Color.spendlystBackground.ignoresSafeArea()
@@ -21,6 +24,12 @@ struct DashboardHomeView: View {
             ScrollView {
                 VStack(spacing: Constants.Spacing.l) {
                     headerView
+                    
+                    // Subscription Alert
+                    if !subscriptionCandidates.isEmpty {
+                        subscriptionAlertCard
+                    }
+                    
                     balanceCard
                     summaryCards
                     budgetStatusCard
@@ -33,12 +42,64 @@ struct DashboardHomeView: View {
         .sheet(isPresented: $showBudgets) {
             BudgetsView()
         }
+        .sheet(isPresented: $showSubscriptions) {
+            SubscriptionsView(candidates: subscriptionCandidates, onConfirm: { candidate in
+                confirmSubscription(candidate)
+            }, onIgnore: { candidate in
+                ignoreSubscription(candidate)
+            })
+        }
         .onAppear {
             viewModel.setModelContext(modelContext)
+            checkForSubscriptions()
         }
         .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
             // Refresh dashboard data when transactions change
             viewModel.loadData()
+            checkForSubscriptions()
+        }
+    }
+    
+    private func checkForSubscriptions() {
+        // This runs on main thread but the service logic is light enough for now
+        // Ideally move to background task
+        Task {
+            let candidates = SubscriptionService.shared.detectSubscriptions(from: viewModel.transactions.map { Transaction(from: $0) }) // Converting items back to model briefly or fetch full models
+            // Note: The viewModel currently has TransactionItems which are lightweight structs.
+            // Ideally we should fetch full transactions or update detectSubscriptions to work with Items.
+            // For simplicity here, let's assume we can use the PersistenceService to get full objects or just use the items if we updated TransactionItem.
+            // Since I updated Transaction model but not Item, let's fetch fresh.
+            
+            if let persistenceService = viewModel.persistenceService {
+                let allTransactions = persistenceService.fetchTransactions() // Fetch all for analysis
+                let detected = SubscriptionService.shared.detectSubscriptions(from: allTransactions)
+                await MainActor.run {
+                    self.subscriptionCandidates = detected
+                }
+            }
+        }
+    }
+    
+    private func confirmSubscription(_ candidate: SubscriptionCandidate) {
+        // Mark transactions as recurring
+        guard let persistenceService = viewModel.persistenceService else { return }
+        
+        for tx in candidate.relatedTransactions {
+            tx.isRecurring = true
+            try? persistenceService.updateTransaction(tx)
+        }
+        
+        // Refresh list
+        checkForSubscriptions()
+        showSubscriptions = false
+    }
+    
+    private func ignoreSubscription(_ candidate: SubscriptionCandidate) {
+        // Could mark as ignored in a separate preferences store
+        // For now just remove from local list
+        subscriptionCandidates.removeAll { $0.id == candidate.id }
+        if subscriptionCandidates.isEmpty {
+            showSubscriptions = false
         }
     }
     
@@ -57,6 +118,43 @@ struct DashboardHomeView: View {
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+    
+    private var subscriptionAlertCard: some View {
+        Button(action: { showSubscriptions = true }) {
+            HStack(spacing: Constants.Spacing.m) {
+                ZStack {
+                    Circle()
+                        .fill(Color.spendlystPrimary.opacity(0.15))
+                        .frame(width: 48, height: 48)
+                    Image(systemName: "sparkles")
+                        .foregroundColor(.spendlystPrimary)
+                        .font(.system(size: 24))
+                }
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Ghost Subscriptions Detected")
+                        .font(.spendlystSubheadline)
+                        .foregroundColor(.spendlystTextPrimary)
+                    Text("We found \(subscriptionCandidates.count) potential recurring payments.")
+                        .font(.spendlystCaption)
+                        .foregroundColor(.spendlystTextSecondary)
+                }
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+                    .foregroundColor(.spendlystIconGray)
+            }
+            .padding()
+            .background(Color.spendlystCardBackground)
+            .cornerRadius(Constants.CornerRadius.l)
+            .overlay(
+                RoundedRectangle(cornerRadius: Constants.CornerRadius.l)
+                    .stroke(Color.spendlystPrimary.opacity(0.3), lineWidth: 1)
+            )
+            .shadow(color: .spendlystPrimary.opacity(0.1), radius: 8, x: 0, y: 4)
         }
     }
     
@@ -295,5 +393,3 @@ private extension String {
 #Preview {
     DashboardHomeView(selectedTab: .constant(.dashboard))
 }
-
-

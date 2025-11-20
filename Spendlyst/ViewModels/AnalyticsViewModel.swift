@@ -20,6 +20,9 @@ class AnalyticsViewModel: ObservableObject {
     }
     @Published var transactions: [TransactionItem] = []
     
+    // Separate array for Heatmap to ensure it always shows "This Month"
+    @Published var heatmapTransactions: [TransactionItem] = []
+    
     private var persistenceService: PersistenceService?
     
     init(persistenceService: PersistenceService? = nil) {
@@ -43,6 +46,7 @@ class AnalyticsViewModel: ObservableObject {
         let now = Date()
         let startDate: Date
         
+        // 1. Load specific range data for charts/metrics
         switch range {
         case .week:
             startDate = calendar.date(byAdding: .day, value: -7, to: now) ?? now
@@ -58,6 +62,15 @@ class AnalyticsViewModel: ObservableObject {
         )
         
         transactions = fetchedTransactions.map { $0.toTransactionItem() }
+        
+        // 2. Load current month data specifically for Heatmap
+        if let monthStart = calendar.dateInterval(of: .month, for: now)?.start {
+            let heatmapData = persistenceService.fetchTransactions(
+                startDate: monthStart,
+                endDate: now
+            )
+            heatmapTransactions = heatmapData.map { $0.toTransactionItem() }
+        }
     }
     
     func refresh() {
@@ -86,20 +99,37 @@ class AnalyticsViewModel: ObservableObject {
     
     // MARK: - Metrics
     var totalSpent: Money {
-        Money(filtered.filter { $0.kind == .expense }.reduce(0.0) { $0 + Double(truncating: $1.amount.amount as NSDecimalNumber) })
+        // Use abs() to ensure positive value
+        Money(filtered.filter { $0.kind == .expense }.reduce(0.0) { $0 + abs(Double(truncating: $1.amount.amount as NSDecimalNumber)) })
     }
     
     var totalIncome: Money {
-        Money(filtered.filter { $0.kind == .income }.reduce(0.0) { $0 + Double(truncating: $1.amount.amount as NSDecimalNumber) })
+        // Use abs() for income too, just in case
+        Money(filtered.filter { $0.kind == .income }.reduce(0.0) { $0 + abs(Double(truncating: $1.amount.amount as NSDecimalNumber)) })
     }
     
     var categoryBreakdown: [(name: String, value: Double)] {
         let expenses = filtered.filter { $0.kind == .expense }
         let byCat = Dictionary(grouping: expenses, by: { $0.category ?? "Other" })
         return byCat.map { key, items in
-            let sum = items.reduce(0.0) { $0 + Double(truncating: $1.amount.amount as NSDecimalNumber) }
+            // Use abs() for positive segment values
+            let sum = items.reduce(0.0) { $0 + abs(Double(truncating: $1.amount.amount as NSDecimalNumber)) }
             return (key, sum)
         }.sorted { $0.value > $1.value }
+    }
+    
+    // MARK: - Heatmap Data
+    var dailySpending: [Date: Decimal] {
+        let calendar = Calendar.current
+        // Use heatmapTransactions (This Month) instead of filtered (Selected Range)
+        let expenses = heatmapTransactions.filter { $0.kind == .expense }
+        
+        var map: [Date: Decimal] = [:]
+        for tx in expenses {
+            let startOfDay = calendar.startOfDay(for: tx.date)
+            map[startOfDay, default: 0] += abs(tx.amount.amount)
+        }
+        return map
     }
     
     // MARK: - Chart Data
@@ -181,10 +211,9 @@ class AnalyticsViewModel: ObservableObject {
             var idx = Int(progress * Double(chartBins))
             if idx >= chartBins { idx = chartBins - 1 }
             if idx < 0 { idx = 0 }
-            buckets[idx] += Double(truncating: tx.amount.amount as NSDecimalNumber)
+            // Use abs() here as well
+            buckets[idx] += abs(Double(truncating: tx.amount.amount as NSDecimalNumber))
         }
         return buckets
     }
 }
-
-

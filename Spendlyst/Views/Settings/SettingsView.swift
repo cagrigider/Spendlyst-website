@@ -142,8 +142,15 @@ struct SettingsView: View {
                 .background(Color.spendlystDivider)
             SettingsRow(
                 icon: "lock.shield.fill",
-                title: "settings.row.privacySecurity".localized,
-                action: {}
+                title: "App Lock", // Localize later
+                action: {},
+                trailing: {
+                    Toggle("", isOn: Binding(
+                        get: { viewModel.isAppLockEnabled },
+                        set: { viewModel.toggleAppLock($0) }
+                    ))
+                    .labelsHidden()
+                }
             )
             Divider()
                 .background(Color.spendlystDivider)
@@ -230,4 +237,3 @@ struct SettingsView: View {
 #Preview {
     SettingsView()
 }
-

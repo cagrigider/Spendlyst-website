@@ -18,7 +18,7 @@ class DashboardHomeViewModel: ObservableObject {
     @Published var thisMonthSpent: Money = Money(Decimal(0))
     @Published var transactions: [TransactionItem] = []
     
-    private var persistenceService: PersistenceService?
+    var persistenceService: PersistenceService?
     
     init(persistenceService: PersistenceService? = nil) {
         self.persistenceService = persistenceService

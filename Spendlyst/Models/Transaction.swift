@@ -23,6 +23,7 @@ final class Transaction {
     var note: String?
     var merchant: String?
     var tags: [String]
+    var isRecurring: Bool // New property for subscriptions
     var createdAt: Date
     
     init(
@@ -36,7 +37,8 @@ final class Transaction {
         paymentMethod: String? = nil,
         note: String? = nil,
         merchant: String? = nil,
-        tags: [String] = []
+        tags: [String] = [],
+        isRecurring: Bool = false
     ) {
         self.id = id
         self.name = name
@@ -49,6 +51,7 @@ final class Transaction {
         self.note = note
         self.merchant = merchant
         self.tags = tags
+        self.isRecurring = isRecurring
         self.createdAt = Date()
     }
     
@@ -91,4 +94,3 @@ extension Transaction {
         )
     }
 }
-
