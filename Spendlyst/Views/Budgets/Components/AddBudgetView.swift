@@ -69,7 +69,7 @@ struct AddBudgetView: View {
                 .font(.spendlystSubheadline)
                 .foregroundColor(.spendlystTextPrimary)
             HStack {
-                Text("$")
+                Text(Locale.current.currencySymbol ?? "$") // Dynamic Currency
                     .font(.spendlystBody)
                     .foregroundColor(.spendlystTextSecondary)
                 TextField("budgets.field.amountPlaceholder".localized, text: $viewModel.amountText)
@@ -139,4 +139,3 @@ struct AddBudgetView: View {
 #Preview {
     AddBudgetView(viewModel: BudgetsViewModel())
 }
-

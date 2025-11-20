@@ -39,7 +39,7 @@ struct AnalyticsView: View {
             viewModel.loadData()
         }
         .alert("About Spending Trend", isPresented: $showTrendInfo) {
-            Button("Got it", role: .cancel) { }
+            Button("general.ok".localized, role: .cancel) { }
         } message: {
             Text("This chart visualizes your spending pattern over time.\n\nThe large number shows your spending for the most recent period (e.g., today, this week, or this month) within your selected range.\n\nThe line helps you spot spikes or drops in your expenses.")
         }
@@ -123,7 +123,7 @@ struct AnalyticsView: View {
                 Text(Money(currentVal).formatted())
                     .font(.spendlystTitle)
                     .foregroundColor(.spendlystTextPrimary)
-                Text("Current")
+                Text("analytics.trend.current".localized)
                     .font(.spendlystCaption)
                     .foregroundColor(.spendlystTextSecondary)
             }
@@ -206,7 +206,7 @@ struct AnalyticsView: View {
                         }
                     }
                     VStack {
-                        Text("Total").font(.spendlystCaption).foregroundColor(.spendlystTextSecondary)
+                        Text("analytics.chart.total".localized).font(.spendlystCaption).foregroundColor(.spendlystTextSecondary)
                         Text(viewModel.totalSpent.formatted()).font(.spendlystHeadline)
                     }
                 }

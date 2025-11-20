@@ -109,7 +109,7 @@ struct DashboardHomeView: View {
         VStack(alignment: .leading, spacing: Constants.Spacing.s) {
             // Hide user name since there's no login yet
             // Text(String(format: "dashboard.greeting".localized, viewModel.userName))
-            Text("Welcome Back")
+            Text("dashboard.greeting.guest".localized)
                 .font(.spendlystTitle)
                 .foregroundColor(.spendlystTextPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -134,10 +134,10 @@ struct DashboardHomeView: View {
                 }
                 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Ghost Subscriptions Detected")
+                    Text("dashboard.subscriptions.title".localized)
                         .font(.spendlystSubheadline)
                         .foregroundColor(.spendlystTextPrimary)
-                    Text("We found \(subscriptionCandidates.count) potential recurring payments.")
+                    Text(String(format: "dashboard.subscriptions.subtitle".localized, subscriptionCandidates.count))
                         .font(.spendlystCaption)
                         .foregroundColor(.spendlystTextSecondary)
                 }

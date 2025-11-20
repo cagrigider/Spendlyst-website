@@ -78,24 +78,24 @@ struct AddTransactionView: View {
                     }
                 }
             }
-            .alert("Error", isPresented: Binding<Bool>(
+            .alert("general.error".localized, isPresented: Binding<Bool>(
                 get: { viewModel.errorMessage != nil },
                 set: { _ in viewModel.errorMessage = nil }
             )) {
-                Button("OK", role: .cancel) {}
+                Button("general.ok".localized, role: .cancel) {}
             } message: {
                 Text(viewModel.errorMessage ?? "")
             }
-            .confirmationDialog("Scan Receipt", isPresented: $showActionSheet) {
-                Button("Camera") {
+            .confirmationDialog("addTransaction.actionSheet.title".localized, isPresented: $showActionSheet) {
+                Button("addTransaction.actionSheet.camera".localized) {
                     sourceType = .camera
                     showImagePicker = true
                 }
-                Button("Photo Library") {
+                Button("addTransaction.actionSheet.library".localized) {
                     sourceType = .photoLibrary
                     showImagePicker = true
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("general.cancel".localized, role: .cancel) {}
             }
             .sheet(isPresented: $showImagePicker) {
                 ImagePicker(image: $selectedImage, sourceType: sourceType)
@@ -127,7 +127,7 @@ struct AddTransactionView: View {
             HStack(spacing: 8) {
                 Image(systemName: "text.viewfinder")
                     .font(.system(size: 16, weight: .medium))
-                Text("Scan Receipt")
+                Text("addTransaction.button.scan".localized)
                     .font(.spendlystSubheadline)
             }
             .foregroundColor(.spendlystPrimary)
@@ -152,7 +152,7 @@ struct AddTransactionView: View {
                 ProgressView()
                     .scaleEffect(1.5)
                     .tint(.white)
-                Text("Scanning Receipt...")
+                Text("addTransaction.loading.scan".localized)
                     .font(.spendlystHeadline)
                     .foregroundColor(.white)
             }
@@ -228,11 +228,11 @@ struct AddTransactionView: View {
     
     private var nameInput: some View {
         VStack(alignment: .leading, spacing: Constants.Spacing.s) {
-            Text("Name") // Could be localized later
+            Text("addTransaction.field.name".localized)
                 .font(.spendlystSubheadline)
                 .foregroundColor(.spendlystTextPrimary)
             
-            TextField("Merchant or Title", text: $viewModel.name)
+            TextField("addTransaction.placeholder.merchant".localized, text: $viewModel.name)
                 .font(.spendlystBody)
                 .padding()
                 .background(Color.spendlystCardBackground)

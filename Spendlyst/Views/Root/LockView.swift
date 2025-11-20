@@ -19,18 +19,18 @@ struct LockView: View {
                     .font(.system(size: 80))
                     .foregroundColor(.spendlystPrimary)
                 
-                Text("Spendlyst Locked")
+                Text("lock.title".localized)
                     .font(.spendlystTitle)
                     .foregroundColor(.spendlystTextPrimary)
                 
-                Text("Please unlock to view your finances.")
+                Text("lock.subtitle".localized)
                     .font(.spendlystBody)
                     .foregroundColor(.spendlystTextSecondary)
                 
                 Button(action: {
                     biometricService.authenticate()
                 }) {
-                    Label("Unlock", systemImage: "faceid")
+                    Label("lock.button".localized, systemImage: "faceid")
                         .font(.spendlystSubheadline)
                         .padding()
                         .frame(maxWidth: 200)
@@ -48,4 +48,3 @@ struct LockView: View {
 #Preview {
     LockView()
 }
-

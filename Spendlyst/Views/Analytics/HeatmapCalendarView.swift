@@ -13,11 +13,17 @@ struct HeatmapCalendarView: View {
     // Calendar configuration
     private let calendar = Calendar.current
     private let columns = Array(repeating: GridItem(.flexible()), count: 7)
-    private let daysOfWeek = ["S", "M", "T", "W", "T", "F", "S"]
+    // We can keep S/M/T... static or localize them if strictly required, but usually these are standard.
+    // Let's use localized weekday symbols if possible, or stick to English if acceptable.
+    // For full localization we should use Calendar.current.shortWeekdaySymbols
+    private var daysOfWeek: [String] {
+        let symbols = Calendar.current.veryShortWeekdaySymbols
+        return symbols // e.g., ["S", "M", "T", "W", "T", "F", "S"] depending on locale
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.Spacing.m) {
-            Text("Spending Heatmap")
+            Text("analytics.heatmap.title".localized)
                 .font(.spendlystHeadline)
                 .foregroundColor(.spendlystTextPrimary)
             
@@ -109,4 +115,3 @@ struct HeatmapCalendarView: View {
         }
     }
 }
-

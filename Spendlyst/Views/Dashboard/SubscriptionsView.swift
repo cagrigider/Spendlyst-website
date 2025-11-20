@@ -31,17 +31,17 @@ struct SubscriptionsView: View {
                     .padding()
                 }
             }
-            .navigationTitle("Subscriptions")
+            .navigationTitle("subscriptions.title".localized)
             .navigationBarTitleDisplayMode(.inline)
         }
     }
     
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Ghost Subscriptions")
+            Text("subscriptions.header".localized)
                 .font(.spendlystHeadline)
                 .foregroundColor(.spendlystTextPrimary)
-            Text("We found these potential recurring payments. Review them to track your subscriptions.")
+            Text("subscriptions.description".localized)
                 .font(.spendlystBody)
                 .foregroundColor(.spendlystTextSecondary)
         }
@@ -53,7 +53,7 @@ struct SubscriptionsView: View {
             Image(systemName: "checkmark.shield.fill")
                 .font(.system(size: 48))
                 .foregroundColor(.green)
-            Text("No ghosts detected!")
+            Text("subscriptions.empty.title".localized)
                 .font(.spendlystSubheadline)
                 .foregroundColor(.spendlystTextPrimary)
         }
@@ -81,7 +81,7 @@ struct SubscriptionsView: View {
             Divider()
             
             HStack {
-                Button("Ignore") {
+                Button("subscriptions.action.ignore".localized) {
                     onIgnore(candidate)
                 }
                 .foregroundColor(.spendlystTextSecondary)
@@ -89,7 +89,7 @@ struct SubscriptionsView: View {
                 
                 Spacer()
                 
-                Button("Confirm Subscription") {
+                Button("subscriptions.action.confirm".localized) {
                     onConfirm(candidate)
                 }
                 .foregroundColor(.spendlystPrimary)
@@ -102,4 +102,3 @@ struct SubscriptionsView: View {
         .shadow(color: .black.opacity(Constants.Shadow.cardOpacity), radius: Constants.Shadow.cardRadius, x: 0, y: Constants.Shadow.cardY)
     }
 }
-

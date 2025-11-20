@@ -27,8 +27,8 @@ struct SettingsView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: { showNotifications = true }) {
                         Image(systemName: "bell.fill")
-                            .font(.system(size: Constants.IconSize.m, weight: .medium))
-                            .foregroundColor(.spendlystTextPrimary)
+                        .font(.system(size: Constants.IconSize.m, weight: .medium))
+                        .foregroundColor(.spendlystTextPrimary)
                     }
                 }
             }
@@ -142,7 +142,7 @@ struct SettingsView: View {
                 .background(Color.spendlystDivider)
             SettingsRow(
                 icon: "lock.shield.fill",
-                title: "App Lock", // Localize later
+                title: "settings.row.appLock".localized,
                 action: {},
                 trailing: {
                     Toggle("", isOn: Binding(

@@ -56,8 +56,14 @@
 "emailSignup.text.haveAccount" = "Already have an account? ";
 "emailSignup.text.agreeToTerms" = "By creating an account, you agree to Spendlyst's";
 
+// MARK: - General
+"general.error" = "Error";
+"general.ok" = "OK";
+"general.cancel" = "Cancel";
+
 // MARK: - Dashboard Home
 "dashboard.greeting" = "Welcome, %@";
+"dashboard.greeting.guest" = "Welcome Back";
 "dashboard.subtitle" = "Here’s your spending overview";
 "dashboard.card.currentBalance.title" = "Current Balance";
 "dashboard.summary.thisWeek.title" = "This Week";
@@ -71,6 +77,16 @@
 "dashboard.transactions.title" = "Recent Transactions";
 "dashboard.transactions.seeAll" = "See All";
 "dashboard.transactions.incomePrefix" = "+";
+"dashboard.subscriptions.title" = "Ghost Subscriptions Detected";
+"dashboard.subscriptions.subtitle" = "We found %d potential recurring payments.";
+
+// MARK: - Subscriptions
+"subscriptions.title" = "Subscriptions";
+"subscriptions.header" = "Ghost Subscriptions";
+"subscriptions.description" = "We found these potential recurring payments. Review them to track your subscriptions.";
+"subscriptions.empty.title" = "No ghosts detected!";
+"subscriptions.action.ignore" = "Ignore";
+"subscriptions.action.confirm" = "Confirm Subscription";
 
 // MARK: - Tabs
 "tabs.dashboard" = "Dashboard";
@@ -96,6 +112,8 @@
 "addTransaction.type.expense" = "Expense";
 "addTransaction.type.income" = "Income";
 "addTransaction.amount" = "Amount";
+"addTransaction.field.name" = "Name";
+"addTransaction.placeholder.merchant" = "Merchant or Title";
 "addTransaction.category" = "Category";
 "addTransaction.date" = "Date";
 "addTransaction.time" = "Time";
@@ -109,6 +127,11 @@
 "addTransaction.paymentMethod.card" = "Card";
 "addTransaction.paymentMethod.applePay" = "Apple Pay";
 "addTransaction.paymentMethod.bank" = "Bank Transfer";
+"addTransaction.button.scan" = "Scan Receipt";
+"addTransaction.loading.scan" = "Scanning Receipt...";
+"addTransaction.actionSheet.title" = "Scan Receipt";
+"addTransaction.actionSheet.camera" = "Camera";
+"addTransaction.actionSheet.library" = "Photo Library";
 
 // MARK: - Transaction Details
 "txDetails.title" = "Transaction Details";
@@ -134,6 +157,9 @@
 "analytics.categoryBreakdown" = "Category Breakdown";
 "analytics.tips.title" = "Smart Tips";
 "analytics.tips.learnMore" = "Learn More";
+"analytics.heatmap.title" = "Spending Heatmap";
+"analytics.trend.current" = "Current";
+"analytics.chart.total" = "Total";
 
 // MARK: - Categories Management
 "categories.title" = "Categories";
@@ -178,6 +204,7 @@
 "settings.theme.light" = "Light";
 "settings.theme.dark" = "Dark";
 "settings.theme.system" = "System";
+"settings.row.appLock" = "App Lock";
 "settings.row.privacySecurity" = "Privacy & Security";
 "settings.row.categories" = "Categories";
 "settings.row.budgets" = "Budgets";
@@ -187,6 +214,11 @@
 "settings.logout.message" = "Are you sure you want to log out?";
 "settings.logout.confirm" = "Log Out";
 "settings.logout.cancel" = "Cancel";
+
+// MARK: - Lock Screen
+"lock.title" = "Spendlyst Locked";
+"lock.subtitle" = "Please unlock to view your finances.";
+"lock.button" = "Unlock";
 
 // MARK: - Notifications
 "notifications.title" = "Notifications";

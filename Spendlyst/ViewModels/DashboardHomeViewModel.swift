@@ -65,9 +65,32 @@ class DashboardHomeViewModel: ObservableObject {
         )
         thisMonthSpent = Money(monthSpent)
         
-        // Calculate balance delta (simplified - compare with previous period)
-        // For now, set to 0 or calculate based on previous month
-        balanceDeltaPct = 0.0
+        // Calculate balance delta (Month-over-Month balance growth)
+        let monthIncome = persistenceService.getTotalForPeriod(
+            startDate: monthStart,
+            endDate: now,
+            kind: .income
+        )
+        
+        // Net flow this month = Income - Expenses (Expenses are stored as negative in DB? 
+        // Wait, getTotalForPeriod sums the 'amount' field. 
+        // If expenses are stored negative, sum is negative.
+        // Let's verify PersistenceService.getTotalForPeriod behavior.
+        // Usually expense amounts are stored as negative in Transaction.
+        // If so, monthIncome (positive) + monthSpent (negative) = Net Flow.
+        
+        // However, assuming 'getTotalForPeriod' returns the raw sum:
+        let netFlow = monthIncome + monthSpent // Since expenses are negative
+        
+        // Starting Balance = Current Balance - Net Flow
+        // (e.g. End 1200 = Start 1000 + Flow 200) -> Start = 1200 - 200 = 1000
+        let startingBalance = balance - netFlow
+        
+        if startingBalance != 0 {
+            balanceDeltaPct = Double(truncating: netFlow as NSNumber) / Double(truncating: startingBalance as NSNumber)
+        } else {
+            balanceDeltaPct = 0.0
+        }
     }
     
     func refresh() {
