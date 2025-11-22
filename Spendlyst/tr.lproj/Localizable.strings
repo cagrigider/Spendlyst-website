@@ -1,0 +1,406 @@
+/* 
+  Localizable.strings
+  Spendlyst
+  
+  Created by Gider, Cagri on 15.11.2025.
+*/
+
+// MARK: - Onboarding
+"onboarding.title" = "Harcamalarınızın Kontrolünü Alın.";
+"onboarding.subtitle" = "Spendlyst, harcamalarınızı takip etmenize, alışkanlıklarınızı anlamanıza ve daha akıllı planlamanıza yardımcı olur — zahmetsizce.";
+"onboarding.feature.smartCategorization" = "Akıllı\nKategorilendirme";
+"onboarding.feature.insightfulAnalytics" = "İçgörülü\nAnalitik";
+"onboarding.feature.fastTracking" = "Hızlı Harcama\nTakibi";
+"onboarding.button.getStarted" = "Başlayın";
+"onboarding.button.logIn" = "Giriş Yap";
+
+// MARK: - Authentication
+"authentication.appName" = "Spendlyst";
+"authentication.subtitle" = "Daha akıllı takip için hesabınızı oluşturun.";
+"authentication.button.apple" = "Apple ile Devam Et";
+"authentication.button.google" = "Google ile Devam Et";
+"authentication.button.email" = "E-posta ile Devam Et";
+"authentication.button.logInInstead" = "Giriş Yap";
+"authentication.button.guest" = "Misafir Olarak Devam Et";
+"authentication.divider.or" = "veya";
+"authentication.privacy.note" = "Devam ederek, Spendlyst'in";
+"authentication.privacy.terms" = "Şartlarını";
+"authentication.privacy.policy" = "Gizlilik Politikasını";
+
+// MARK: - Login
+"login.appName" = "Spendlyst";
+"login.welcomeBack" = "Tekrar hoş geldiniz! Harcamalarınızı takip etmeye devam etmek için giriş yapın.";
+"login.field.email" = "E-posta adresi";
+"login.field.emailPlaceholder" = "E-postanızı girin";
+"login.field.password" = "Şifre";
+"login.field.passwordPlaceholder" = "Şifrenizi girin";
+"login.button.forgotPassword" = "Şifremi Unuttum?";
+"login.button.logIn" = "Giriş Yap";
+"login.button.signUp" = "Kayıt Ol";
+"login.text.noAccount" = "Hesabınız yok mu? ";
+"login.social.apple" = "Apple ile Giriş";
+"login.social.google" = "Google ile Giriş";
+
+// MARK: - Forgot Password
+"forgotPassword.title" = "Şifremi Unuttum?";
+"forgotPassword.subtitle" = "E-postanızı girin, size şifre sıfırlama bağlantısı gönderelim.";
+"forgotPassword.button.sendResetLink" = "Sıfırlama Bağlantısı Gönder";
+"forgotPassword.button.backToLogin" = "Girişe Dön";
+
+// MARK: - Email Signup
+"emailSignup.appName" = "Spendlyst";
+"emailSignup.subtitle" = "Daha akıllı takip için hesabınızı oluşturun.";
+"emailSignup.field.confirmPassword" = "Şifreyi Onayla";
+"emailSignup.field.confirmPasswordPlaceholder" = "Şifrenizi tekrar girin";
+"emailSignup.button.createAccount" = "Hesap Oluştur";
+"emailSignup.text.haveAccount" = "Zaten hesabınız var mı? ";
+"emailSignup.text.agreeToTerms" = "Hesap oluşturarak, Spendlyst'in";
+
+// MARK: - General
+"general.error" = "Hata";
+"general.ok" = "Tamam";
+"general.cancel" = "İptal";
+
+// MARK: - Dashboard Home
+"dashboard.greeting" = "Hoş geldiniz, %@";
+"dashboard.greeting.guest" = "Hoş geldiniz";
+"dashboard.subtitle" = "Harcama özetiniz";
+"dashboard.card.currentBalance.title" = "Mevcut Bakiye";
+"dashboard.summary.thisWeek.title" = "Bu Hafta";
+"dashboard.summary.thisMonth.title" = "Bu Ay";
+"dashboard.summary.budget.title" = "Bütçe Durumu";
+"dashboard.summary.budget.tapToView" = "Görüntülemek için dokunun";
+"dashboard.summary.budget.noBudgets" = "Bütçe ayarlanmamış";
+"budgets.status.onTrack" = "yolunda";
+"budgets.status.approaching" = "yaklaşıyor";
+"budgets.status.exceeded" = "aşıldı";
+"dashboard.transactions.title" = "Son İşlemler";
+"dashboard.transactions.seeAll" = "Tümünü Gör";
+"dashboard.transactions.incomePrefix" = "+";
+"dashboard.subscriptions.title" = "Hayalet Abonelikler Tespit Edildi";
+"dashboard.subscriptions.subtitle" = "%d potansiyel tekrarlayan ödeme bulundu.";
+
+// MARK: - Subscriptions
+"subscriptions.title" = "Abonelikler";
+"subscriptions.header" = "Hayalet Abonelikler";
+"subscriptions.description" = "Bu potansiyel tekrarlayan ödemeleri bulduk. Aboneliklerinizi takip etmek için gözden geçirin.";
+"subscriptions.empty.title" = "Hayalet tespit edilmedi!";
+"subscriptions.action.ignore" = "Yok Say";
+"subscriptions.action.confirm" = "Aboneliği Onayla";
+
+// MARK: - Tabs
+"tabs.dashboard" = "Pano";
+"tabs.transactions" = "İşlemler";
+"tabs.analytics" = "Analitik";
+"tabs.profile" = "Profil";
+
+// MARK: - Transactions
+"transactions.title" = "İşlemler";
+"transactions.subtitle" = "Tüm harcamalarınız ve gelirleriniz bir bakışta";
+"transactions.section.today" = "Bugün";
+"transactions.section.yesterday" = "Dün";
+"transactions.section.earlier" = "Önceki";
+"transactions.search.placeholder" = "İşlem ara";
+"transactions.filter" = "Filtre";
+"transactions.filter.type" = "Tür";
+"transactions.filter.expense" = "Harcama";
+"transactions.filter.income" = "Gelir";
+"transactions.nofilter" = "Filtre Yok";
+
+// MARK: - Add Transaction
+"addTransaction.title" = "İşlem Ekle";
+"addTransaction.type.expense" = "Harcama";
+"addTransaction.type.income" = "Gelir";
+"addTransaction.amount" = "Tutar";
+"addTransaction.field.name" = "İsim";
+"addTransaction.placeholder.merchant" = "Satıcı veya Başlık";
+"addTransaction.category" = "Kategori";
+"addTransaction.date" = "Tarih";
+"addTransaction.time" = "Saat";
+"addTransaction.note" = "Not";
+"addTransaction.note.placeholder" = "Not ekleyin (isteğe bağlı)";
+"addTransaction.save" = "İşlemi Kaydet";
+"addTransaction.cancel" = "İptal";
+"addTransaction.save.nav" = "Kaydet";
+"addTransaction.paymentMethod" = "Ödeme Yöntemi";
+"addTransaction.paymentMethod.cash" = "Nakit";
+"addTransaction.paymentMethod.card" = "Kart";
+"addTransaction.paymentMethod.applePay" = "Apple Pay";
+"addTransaction.paymentMethod.bank" = "Banka Havalesi";
+"addTransaction.button.scan" = "Fiş Tara";
+"addTransaction.loading.scan" = "Fiş Taranıyor...";
+"addTransaction.actionSheet.title" = "Fiş Tara";
+"addTransaction.actionSheet.camera" = "Kamera";
+"addTransaction.actionSheet.library" = "Fotoğraf Kütüphanesi";
+
+// MARK: - Transaction Details
+"txDetails.title" = "İşlem Detayları";
+"txDetails.paymentMethod" = "Ödeme Yöntemi";
+"txDetails.category" = "Kategori";
+"txDetails.dateTime" = "Tarih ve Saat";
+"txDetails.notes" = "Notlar";
+"txDetails.edit" = "İşlemi Düzenle";
+"txDetails.delete" = "Sil";
+"txDetails.deleteConfirm" = "İşlemi Sil";
+"txDetails.deleteMessage" = "Bu işlemi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.";
+"txDetails.share" = "Paylaş";
+"txDetails.unknown" = "Bilinmiyor";
+
+// MARK: - Analytics
+"analytics.title" = "Analitik";
+"analytics.range.thisWeek" = "Bu Hafta";
+"analytics.range.thisMonth" = "Bu Ay";
+"analytics.range.thisYear" = "Bu Yıl";
+"analytics.totalSpent" = "Toplam Harcama";
+"analytics.totalIncome" = "Toplam Gelir";
+"analytics.spendingTrend" = "Harcama Trendi";
+"analytics.categoryBreakdown" = "Kategori Dağılımı";
+"analytics.tips.title" = "Akıllı İpuçları";
+"analytics.tips.learnMore" = "Daha Fazla Bilgi";
+"analytics.heatmap.title" = "Harcama Haritası";
+"analytics.trend.current" = "Mevcut";
+"analytics.chart.total" = "Toplam";
+
+// MARK: - Categories Management
+"categories.title" = "Kategoriler";
+"categories.subtitle" = "Harcama ve gelir kategorilerinizi yönetin";
+"categories.add.title" = "Kategori Ekle";
+"categories.edit.title" = "Kategoriyi Düzenle";
+"categories.name.label" = "Kategori Adı";
+"categories.name.placeholder" = "örn. Kahve";
+"categories.icon.label" = "Bir İkon Seçin";
+"categories.color.label" = "Bir Renk Seçin";
+"categories.save" = "Kaydet";
+"categories.cancel" = "İptal";
+
+// MARK: - Budgets
+"budgets.title" = "Bütçeler";
+"budgets.subtitle" = "Harcama limitlerinizi takip edin ve yönetin";
+"budgets.add.title" = "Yeni Bütçe Ekle";
+"budgets.edit.title" = "Bütçeyi Düzenle";
+"budgets.add.description" = "Bir kategori için harcama limiti oluşturun.";
+"budgets.edit.description" = "Bu kategori için harcama limitinizi güncelleyin.";
+"budgets.field.amount" = "Tutar";
+"budgets.field.amountPlaceholder" = "500.00";
+"budgets.field.category" = "Kategori";
+"budgets.field.categoryPlaceholder" = "Bir kategori seçin";
+"budgets.button.save" = "Kaydet";
+"budgets.button.cancel" = "İptal";
+"budgets.section.onTrack" = "Yolunda";
+"budgets.section.approachingLimit" = "Limite Yaklaşıyor";
+"budgets.section.exceeded" = "Aşıldı";
+"budgets.summary.allocatedLeft" = "Ayrılan: %@ | Kalan: %@";
+"budgets.summary.allocatedOver" = "Ayrılan: %@ | Aşım: %@";
+
+// MARK: - Settings
+"settings.title" = "Ayarlar";
+"settings.subtitle" = "Hesabınızı ve uygulama tercihlerinizi yönetin";
+"settings.pro.title" = "Pro'ya Yükselt";
+"settings.pro.subtitle" = "Tüm premium özelliklerin kilidini açın";
+"settings.section.account" = "Hesap";
+"settings.section.app" = "Uygulama";
+"settings.section.support" = "Destek";
+"settings.row.accountInfo" = "Hesap Bilgileri";
+"settings.row.notifications" = "Bildirimler";
+"settings.row.appTheme" = "Uygulama Teması";
+"settings.theme.light" = "Açık";
+"settings.theme.dark" = "Koyu";
+"settings.theme.system" = "Sistem";
+"settings.row.appLock" = "Uygulama Kilidi";
+"settings.row.privacySecurity" = "Gizlilik ve Güvenlik";
+"settings.row.categories" = "Kategoriler";
+"settings.row.budgets" = "Bütçeler";
+"settings.row.helpSupport" = "Yardım ve Destek";
+"settings.logout.button" = "Çıkış Yap";
+"settings.logout.title" = "Çıkış Yap";
+"settings.logout.message" = "Çıkış yapmak istediğinizden emin misiniz?";
+"settings.logout.confirm" = "Çıkış Yap";
+"settings.logout.cancel" = "İptal";
+
+// MARK: - Lock Screen
+"lock.title" = "Spendlyst Kilitli";
+"lock.subtitle" = "Finanslarınızı görüntülemek için kilidi açın.";
+"lock.button" = "Kilidi Aç";
+"lock.reason" = "Finanslarınıza erişmek için Spendlyst'i açın.";
+
+// MARK: - Notifications
+"notifications.title" = "Bildirimler";
+"notifications.subtitle" = "Harcamalarınız ve bütçeleriniz hakkında bilgi alın";
+"notifications.filter.all" = "Tümü";
+"notifications.filter.alerts" = "Uyarılar";
+"notifications.filter.reminders" = "Hatırlatıcılar";
+"notifications.filter.tips" = "İpuçları";
+"notifications.date.yesterday" = "Dün";
+"notifications.markAsRead" = "Okundu İşaretle";
+"notifications.delete" = "Sil";
+"notifications.budgetAlmostReached.title" = "Bütçe Neredeyse Dolu";
+"notifications.budgetAlmostReached.description" = "'Yemek' bütçenizin %%90'ını kullandınız.";
+"notifications.billDueSoon.title" = "Fatura Yakında";
+"notifications.billDueSoon.description" = "Netflix ödemeniz 3 gün içinde vadesi doluyor.";
+"notifications.savingsOpportunity.title" = "Tasarruf Fırsatı";
+"notifications.savingsOpportunity.description" = "Yüksek faizli bir tasarruf hesabı açmayı düşünün.";
+"notifications.unusualSpending.title" = "Olağandışı Harcama Tespit Edildi";
+"notifications.unusualSpending.description" = "Best Buy'da 250$ tutarında bir alışveriş yapıldı.";
+"notifications.rentPaymentDue.title" = "Kira Ödemesi Vadesi";
+"notifications.rentPaymentDue.description" = "Aylık kira ödemeniz 1 Kasım'da vadesi doluyor.";
+
+// MARK: - Tutorial
+"tutorial.title" = "Spendlyst'e Hoş Geldiniz";
+"tutorial.subtitle" = "Finansal takibinizden en iyi şekilde yararlanmayı öğrenin";
+"tutorial.button.skip" = "Atla";
+"tutorial.button.next" = "İleri";
+"tutorial.button.previous" = "Geri";
+"tutorial.button.getStarted" = "Başlayın";
+"tutorial.feature.dashboard.title" = "Harcamalarınızı Takip Edin";
+"tutorial.feature.dashboard.description" = "Bakiyenizi, haftalık ve aylık harcamalarınızı bir bakışta görüntüleyin.";
+"tutorial.feature.transactions.title" = "İşlemleri Yönetin";
+"tutorial.feature.transactions.description" = "Harcamalarınızı ve gelirlerinizi kolayca ekleyin, düzenleyin ve kategorilendirin.";
+"tutorial.feature.analytics.title" = "İçgörüler ve Analitik";
+"tutorial.feature.analytics.description" = "Harcama kalıplarınız ve trendleriniz hakkında detaylı içgörüler edinin.";
+"tutorial.feature.budgets.title" = "Bütçe Belirleyin";
+"tutorial.feature.budgets.description" = "Kategoriler için bütçe oluşturun ve ilerlemenizi takip edin.";
+"tutorial.feature.categories.title" = "Kategorileri Düzenleyin";
+"tutorial.feature.categories.description" = "Harcama alışkanlıklarınıza uygun kategorileri özelleştirin.";
+
+// MARK: - Empty States
+"emptyState.dashboard.title" = "Henüz İşlem Yok";
+"emptyState.dashboard.message" = "İlk işleminizi ekleyerek harcama takibine başlayın.";
+"emptyState.dashboard.action" = "İşlem Ekle";
+"emptyState.transactions.title" = "İşlem Bulunamadı";
+"emptyState.transactions.message" = "Henüz hiç işlem eklemediniz. Başlamak için + butonuna dokunun.";
+"emptyState.transactions.action" = "İlk İşleminizi Ekleyin";
+"emptyState.analytics.title" = "Analiz Edilecek Veri Yok";
+"emptyState.analytics.message" = "Harcama kalıplarınız hakkında içgörüler görmek için işlem eklemeye başlayın.";
+"emptyState.analytics.action" = "Panele Git";
+"emptyState.categories.title" = "Henüz Kategori Yok";
+"emptyState.categories.message" = "İşlemlerinizi düzenlemek için ilk kategorinizi oluşturun.";
+"emptyState.categories.action" = "Kategori Ekle";
+
+// MARK: - Validation Errors
+"validation.error.emptyAmount" = "Lütfen bir tutar girin";
+"validation.error.invalidAmount" = "Lütfen geçerli bir tutar girin";
+"validation.error.negativeAmount" = "Tutar sıfırdan büyük olmalıdır";
+"validation.error.amountTooLarge" = "Tutar çok büyük";
+"validation.error.emptyName" = "Lütfen bir isim girin";
+"validation.error.nameTooLong" = "İsim çok uzun (maksimum 100 karakter)";
+"validation.error.invalidDate" = "Geçersiz tarih";
+"validation.error.futureDate" = "Tarih gelecekte olamaz";
+"validation.error.dateTooOld" = "Tarih çok eski (maksimum 10 yıl önce)";
+"validation.error.emptyCategory" = "Lütfen bir kategori seçin";
+"validation.error.invalidEmail" = "Lütfen geçerli bir e-posta adresi girin";
+"validation.error.weakPassword" = "Şifre en az 6 karakter olmalıdır";
+"validation.error.passwordMismatch" = "Şifreler eşleşmiyor";
+
+// MARK: - Network Errors
+"network.error.noConnection" = "İnternet bağlantısı yok";
+"network.error.timeout" = "İstek zaman aşımına uğradı";
+"network.error.serverError" = "Sunucu hatası oluştu";
+"network.error.unknown" = "Bilinmeyen bir hata oluştu";
+"network.retry" = "Yeniden Dene";
+
+// MARK: - Widgets
+"widget.balance.title" = "Bakiye";
+"widget.balance.inline" = "Bakiye";
+"widget.todaySpent" = "Bugün";
+"widget.todaySpent.full" = "Bugün Harcanan";
+"widget.config.displayName" = "Spendlyst Bakiye";
+"widget.config.description" = "Mevcut bakiyenizi ve bugünkü harcamalarınızı bir bakışta görüntüleyin.";
+
+// MARK: - Store / Pro Upgrade
+"store.title" = "Pro'ya Yükselt";
+"store.header.title" = "Pro Özelliklerin Kilidini Açın";
+"store.header.subtitle" = "Tüm premium özelliklere sınırsız erişim elde edin";
+"store.features.title" = "Neler Dahil";
+"store.product.monthly.title" = "Aylık Abonelik";
+"store.product.monthly.description" = "Aylık faturalama ile tüm Pro özellikleri";
+"store.product.lifetime.title" = "Ömür Boyu Erişim";
+"store.product.lifetime.description" = "Bir kez öde, sonsuza kadar sahip ol";
+"store.badge.bestValue" = "EN İYİ DEĞER";
+"store.trial.info" = "7 günlük ücretsiz deneme dahil";
+"store.trial.period" = "/ deneme sonrası ay";
+"store.feature.unlimitedScans" = "Sınırsız fiş tarama";
+"store.feature.advancedAnalytics" = "Gelişmiş analitik ve içgörüler";
+"store.feature.csvExport" = "CSV dışa aktarma";
+"store.feature.pdfExport" = "PDF raporları";
+"store.feature.customCategories" = "Özel kategoriler";
+"store.feature.unlimitedBudgets" = "Sınırsız bütçe";
+"store.feature.prioritySupport" = "Öncelikli destek";
+"store.restore" = "Satın Alımları Geri Yükle";
+"store.legal.info" = "Otomatik yenilenen abonelik. İstediğiniz zaman iptal edin.";
+"store.legal.terms" = "Hizmet Şartları";
+"store.legal.privacy" = "Gizlilik Politikası";
+"store.success.title" = "Pro'ya Hoş Geldiniz!";
+"store.success.message" = "Yükselttiğiniz için teşekkürler. Tüm Pro özellikleri artık açık.";
+"store.error.pending" = "Satın alma onay bekliyor";
+"store.error.unknown" = "Bilinmeyen bir hata oluştu";
+"store.error.verificationFailed" = "İşlem doğrulaması başarısız";
+"store.error.purchaseFailed" = "Satın alma başarısız";
+"store.error.restoreFailed" = "Satın alımlar geri yüklenemedi";
+"store.limit.ocrScans" = "Aylık %d ücretsiz tarama limitinize ulaştınız. Sınırsız tarama için Pro'ya yükseltin.";
+"store.limit.export" = "Veri dışa aktarma bir Pro özelliğidir. Kilidini açmak için yükseltin.";
+"store.limit.analytics" = "Gelişmiş analitik bir Pro özelliğidir. Kilidini açmak için yükseltin.";
+"store.limit.customCategories" = "Özel kategoriler bir Pro özelliğidir. Kilidini açmak için yükseltin.";
+"store.product.annual.title" = "Yıllık Abonelik";
+"store.product.annual.description" = "En iyi değer - Aylık abonelikle karşılaştırıldığında %%37 tasarruf";
+"settings.row.exportData" = "Veri Dışa Aktar";
+
+// MARK: - Export
+"export.title" = "Veri Dışa Aktar";
+"export.exporting" = "Dışa aktarılıyor...";
+"export.format" = "Dışa Aktarma Formatı";
+"export.dateRange" = "Tarih Aralığı";
+"export.button" = "Dışa Aktar";
+"export.range.all" = "Tüm Zaman";
+"export.range.thisMonth" = "Bu Ay";
+"export.range.lastMonth" = "Geçen Ay";
+"export.range.custom" = "Özel Aralık";
+"export.error.saveFailed" = "Dosya kaydedilemedi: %@";
+"export.error.serviceUnavailable" = "Veri hizmeti kullanılamıyor";
+"export.error.exportFailed" = "Dışa aktarma başarısız: %@";
+
+// MARK: - Widget
+"widget.appName" = "Spendlyst";
+"widget.budgets" = "Bütçeler";
+"widget.budgets.more" = "+ %d tane daha";
+"widget.status.onTrack" = "Yolunda";
+"widget.status.approachingLimit" = "Yaklaşıyor";
+"widget.status.exceeded" = "Aşıldı";
+"widget.today.prefix" = "Bugün: ";
+
+// MARK: - Analytics Pro
+"analytics.pro.title" = "Gelişmiş Analitik";
+"analytics.pro.message" = "Harcama haritası ve kişiselleştirilmiş içgörüler dahil gelişmiş analitiği açmak için Pro'ya yükseltin.";
+"analytics.pro.upgrade" = "Pro'ya Yükselt";
+
+// MARK: - Insights
+"insights.title" = "Akıllı İçgörüler";
+"insights.empty.message" = "Harcama kalıplarınız hakkında kişiselleştirilmiş içgörüler almak için daha fazla işlem ekleyin.";
+"insights.budget.exceeded.title" = "Bütçe Aşıldı";
+"insights.budget.exceeded.description" = "%@ bütçeniz %@ kadar aşıldı.";
+"insights.budget.almostReached.title" = "Bütçe Neredeyse Dolu";
+"insights.budget.almostReached.description" = "%@ bütçenizin %.0f%%'ini kullandınız. %@ kaldı.";
+"insights.spending.increased.title" = "Harcama Arttı";
+"insights.spending.decreased.title" = "Harcama Azaldı";
+"insights.spending.weekChange.description" = "Bu haftaki harcamanız geçen haftaya göre %.0f%% %@ (%@ %@).";
+"insights.spending.monthUp.title" = "Aylık Harcama Arttı";
+"insights.spending.monthDown.title" = "Aylık Harcama Azaldı";
+"insights.spending.monthChange.description" = "Bu ayki harcamanız geçen aya göre %.0f%% %@ (%@ %@).";
+"insights.unusual.title" = "Olağandışı Harcama Tespit Edildi";
+"insights.unusual.description" = "%@ tutarında bir alışveriş %@'de yapıldı.";
+"insights.category.top.title" = "En Çok Harcama Yapılan Kategori";
+"insights.category.top.description" = "%@ bu ayki harcamalarınızın %.0f%%'ini oluşturuyor (%@).";
+"insights.savings.recurring.title" = "Tekrarlayan Giderler";
+"insights.savings.recurring.description" = "Ayda toplam %@ tutan %d tekrarlayan aboneliğiniz var. Potansiyel tasarrufları bulmak için gözden geçirin.";
+"insights.savings.opportunity.title" = "Tasarruf Fırsatı";
+"insights.savings.opportunity.description" = "Harcama kalıplarınızı gözden geçirmeyi düşünün. Bu ay %@ harcadınız.";
+"insights.comparison.higher" = "daha yüksek";
+"insights.comparison.lower" = "daha düşük";
+"insights.comparison.more" = "daha fazla";
+"insights.comparison.less" = "daha az";
+
+// MARK: - Notifications (Dynamic)
+"notifications.bill.dueToday.title" = "Fatura Bugün Vadesi";
+"notifications.bill.dueToday.description" = "%@ ödemeniz %@ bugün vadesi doluyor.";
+"notifications.bill.dueSoon.title" = "Fatura Yakında";
+"notifications.bill.dueSoon.description" = "%@ ödemeniz %@ %d gün%@ içinde vadesi doluyor.";
+

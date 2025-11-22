@@ -190,7 +190,9 @@ struct ProUpgradeView: View {
             
             HStack(spacing: Constants.Spacing.m) {
                 Button("store.legal.terms".localized) {
-                    // Open terms of service
+                    if let url = URL(string: Constants.WebsiteURLs.terms) {
+                        UIApplication.shared.open(url)
+                    }
                 }
                 .font(.spendlystCaption)
                 .foregroundColor(.spendlystPrimary)
@@ -199,7 +201,9 @@ struct ProUpgradeView: View {
                     .foregroundColor(.spendlystTextSecondary)
                 
                 Button("store.legal.privacy".localized) {
-                    // Open privacy policy
+                    if let url = URL(string: Constants.WebsiteURLs.privacy) {
+                        UIApplication.shared.open(url)
+                    }
                 }
                 .font(.spendlystCaption)
                 .foregroundColor(.spendlystPrimary)

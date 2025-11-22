@@ -96,10 +96,14 @@ struct AuthenticationView: View {
     private var privacyFooterView: some View {
         PrivacyFooter(
             onTermsTapped: {
-                // TODO: Open Terms URL
+                if let url = URL(string: Constants.WebsiteURLs.terms) {
+                    UIApplication.shared.open(url)
+                }
             },
             onPrivacyTapped: {
-                // TODO: Open Privacy Policy URL
+                if let url = URL(string: Constants.WebsiteURLs.privacy) {
+                    UIApplication.shared.open(url)
+                }
             }
         )
         .padding(.bottom, Constants.Padding.m)

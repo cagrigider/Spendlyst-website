@@ -147,8 +147,15 @@ struct AnalyticsView: View {
     
     private func summaryCard(title: String, value: String, color: Color) -> some View {
         VStack(alignment: .leading, spacing: Constants.Spacing.s) {
-            Text(title).font(.spendlystSubheadline).foregroundColor(.spendlystTextSecondary)
-            Text(value).font(.spendlystHeadline).foregroundColor(color)
+            Text(title)
+                .font(.spendlystSubheadline)
+                .foregroundColor(.spendlystTextSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Text(value)
+                .font(.spendlystHeadline)
+                .foregroundColor(color)
+                .lineLimit(1)
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)

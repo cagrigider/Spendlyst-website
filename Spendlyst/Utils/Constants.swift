@@ -66,4 +66,12 @@ struct Constants {
         static let buttonOpacity: Double = 0.1
         static let buttonY: CGFloat = 4
     }
+    
+    // MARK: - Website URLs
+    struct WebsiteURLs {
+        static let base = "https://cagrigider.github.io/Spendlyst-website"
+        static let terms = "\(base)/terms.html"
+        static let privacy = "\(base)/privacy.html"
+        static let support = "\(base)/support.html"
+    }
 }

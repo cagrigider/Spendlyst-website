@@ -149,7 +149,9 @@ struct EmailSignupView: View {
             
             VStack(spacing: Constants.Spacing.xs) {
                 Button(action: {
-                    // TODO: Open Terms URL
+                    if let url = URL(string: Constants.WebsiteURLs.terms) {
+                        UIApplication.shared.open(url)
+                    }
                 }) {
                     Text("authentication.privacy.terms".localized)
                         .font(.spendlystCaption)
@@ -158,7 +160,9 @@ struct EmailSignupView: View {
                 }
                 
                 Button(action: {
-                    // TODO: Open Privacy Policy URL
+                    if let url = URL(string: Constants.WebsiteURLs.privacy) {
+                        UIApplication.shared.open(url)
+                    }
                 }) {
                     Text("authentication.privacy.policy".localized)
                         .font(.spendlystCaption)
