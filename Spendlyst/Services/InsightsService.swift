@@ -86,8 +86,8 @@ class InsightsService {
             if percentage >= 1.0 {
                 let overAmount = Money(max(Decimal(0), spent.amount - budgetModel.amount.amount))
                 insights.append(SpendingInsight(
-                    title: "Budget Exceeded",
-                    description: "Your \(budget.categoryName) budget has been exceeded by \(overAmount.formatted()).",
+                    title: "insights.budget.exceeded.title".localized,
+                    description: String(format: "insights.budget.exceeded.description".localized, budget.categoryName, overAmount.formatted()),
                     type: .budgetAlert,
                     priority: .high,
                     relatedData: ["category": budget.categoryName, "budget": budgetModel.id.uuidString]
@@ -96,10 +96,10 @@ class InsightsService {
             // Budget approaching limit (80-99%)
             else if percentage >= 0.8 {
                 let remaining = Money(max(Decimal(0), budgetModel.amount.amount - spent.amount))
-                let pct = Int(percentage * 100)
+                let pct = percentage * 100
                 insights.append(SpendingInsight(
-                    title: "Budget Almost Reached",
-                    description: "You've used \(pct)% of your \(budget.categoryName) budget. \(remaining.formatted()) remaining.",
+                    title: "insights.budget.almostReached.title".localized,
+                    description: String(format: "insights.budget.almostReached.description".localized, pct, budget.categoryName, remaining.formatted()),
                     type: .budgetAlert,
                     priority: .medium,
                     relatedData: ["category": budget.categoryName, "budget": budgetModel.id.uuidString, "percentage": pct]
@@ -146,11 +146,13 @@ class InsightsService {
             if abs(changePercent) >= 20 { // Significant change (20% or more)
                 let isIncrease = changePercent > 0
                 let changeAmount = Money(abs(change))
-                let pct = abs(changePercent)
+                let pct = Double(truncating: abs(changePercent) as NSDecimalNumber)
+                let direction = isIncrease ? "insights.comparison.higher".localized : "insights.comparison.lower".localized
+                let moreLess = isIncrease ? "insights.comparison.more".localized : "insights.comparison.less".localized
 
                 insights.append(SpendingInsight(
-                    title: isIncrease ? "Spending Increased" : "Spending Decreased",
-                    description: "Your spending this week is \(pct)% \(isIncrease ? "higher" : "lower") than last week (\(changeAmount.formatted()) \(isIncrease ? "more" : "less")).",
+                    title: isIncrease ? "insights.spending.increased.title".localized : "insights.spending.decreased.title".localized,
+                    description: String(format: "insights.spending.weekChange.description".localized, pct, direction, changeAmount.formatted(), moreLess),
                     type: .spendingTrend,
                     priority: isIncrease ? .medium : .low,
                     relatedData: ["changePercent": pct, "isIncrease": isIncrease]
@@ -184,11 +186,13 @@ class InsightsService {
             if abs(changePercent) >= 15 { // Significant change (15% or more)
                 let isIncrease = changePercent > 0
                 let changeAmount = Money(abs(change))
-                let pct = abs(changePercent)
+                let pct = Double(truncating: abs(changePercent) as NSDecimalNumber)
+                let direction = isIncrease ? "insights.comparison.higher".localized : "insights.comparison.lower".localized
+                let moreLess = isIncrease ? "insights.comparison.more".localized : "insights.comparison.less".localized
                 
                 insights.append(SpendingInsight(
-                    title: isIncrease ? "Monthly Spending Up" : "Monthly Spending Down",
-                    description: "Your spending this month is \(pct)% \(isIncrease ? "higher" : "lower") than last month (\(changeAmount.formatted()) \(isIncrease ? "more" : "less")).",
+                    title: isIncrease ? "insights.spending.monthUp.title".localized : "insights.spending.monthDown.title".localized,
+                    description: String(format: "insights.spending.monthChange.description".localized, pct, direction, changeAmount.formatted(), moreLess),
                     type: .spendingTrend,
                     priority: .medium,
                     relatedData: ["changePercent": pct, "isIncrease": isIncrease, "period": "month"]
@@ -229,8 +233,8 @@ class InsightsService {
             let merchant = transaction.merchant ?? transaction.name
             
             insights.append(SpendingInsight(
-                title: "Unusual Spending Detected",
-                description: "A \(amount.formatted()) purchase was made at \(merchant).",
+                title: "insights.unusual.title".localized,
+                description: String(format: "insights.unusual.description".localized, amount.formatted(), merchant),
                 type: .unusualPattern,
                 priority: .medium,
                 relatedData: ["transactionId": transaction.id.uuidString, "amount": transaction.amount]
@@ -268,10 +272,10 @@ class InsightsService {
             let categoryAmount = Money(topCategory.value)
             
             if percentage >= 30 { // Category is 30% or more of total spending
-                let pct = percentage
+                let pct = Double(truncating: percentage as NSDecimalNumber)
                 insights.append(SpendingInsight(
-                    title: "Top Spending Category",
-                    description: "\(topCategory.key) accounts for \(pct)% of your spending this month (\(categoryAmount.formatted())).",
+                    title: "insights.category.top.title".localized,
+                    description: String(format: "insights.category.top.description".localized, topCategory.key, pct, categoryAmount.formatted()),
                     type: .categoryAnalysis,
                     priority: .low,
                     relatedData: ["category": topCategory.key, "percentage": pct]
@@ -300,8 +304,8 @@ class InsightsService {
             let monthlyRecurring = Money(totalRecurring)
             
             insights.append(SpendingInsight(
-                title: "Recurring Expenses",
-                description: "You have \(recurringTransactions.count) recurring subscriptions totaling \(monthlyRecurring.formatted()) per month. Review them to find potential savings.",
+                title: "insights.savings.recurring.title".localized,
+                description: String(format: "insights.savings.recurring.description".localized, recurringTransactions.count, monthlyRecurring.formatted()),
                 type: .savingsOpportunity,
                 priority: .low,
                 relatedData: ["count": recurringTransactions.count, "total": totalRecurring]
@@ -323,8 +327,8 @@ class InsightsService {
         if thisMonthSpent > 2000 {
             let monthlySpent = Money(thisMonthSpent)
             insights.append(SpendingInsight(
-                title: "Savings Opportunity",
-                description: "Consider reviewing your spending patterns. You've spent \(monthlySpent.formatted()) this month.",
+                title: "insights.savings.opportunity.title".localized,
+                description: String(format: "insights.savings.opportunity.description".localized, monthlySpent.formatted()),
                 type: .savingsOpportunity,
                 priority: .low,
                 relatedData: ["monthlySpent": thisMonthSpent]

@@ -301,7 +301,7 @@ struct AnalyticsView: View {
             }
             
             if insights.isEmpty {
-                Text("Add more transactions to get personalized insights about your spending patterns.")
+                Text("insights.empty.message".localized)
                     .font(.spendlystBody)
                     .foregroundColor(.spendlystTextSecondary)
             } else {

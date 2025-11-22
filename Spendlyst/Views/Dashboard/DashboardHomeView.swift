@@ -243,7 +243,7 @@ struct DashboardHomeView: View {
             HStack {
                 Image(systemName: "sparkles")
                     .foregroundColor(.spendlystAccent)
-                Text("Smart Insights")
+                Text("insights.title".localized)
                     .font(.spendlystHeadline)
                     .foregroundColor(.spendlystTextPrimary)
             }

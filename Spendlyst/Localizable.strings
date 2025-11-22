@@ -371,3 +371,35 @@
 "analytics.pro.title" = "Advanced Analytics";
 "analytics.pro.message" = "Upgrade to Pro to unlock advanced analytics including spending heatmap and personalized insights.";
 "analytics.pro.upgrade" = "Upgrade to Pro";
+
+// MARK: - Insights
+"insights.title" = "Smart Insights";
+"insights.empty.message" = "Add more transactions to get personalized insights about your spending patterns.";
+"insights.budget.exceeded.title" = "Budget Exceeded";
+"insights.budget.exceeded.description" = "Your %@ budget has been exceeded by %@.";
+"insights.budget.almostReached.title" = "Budget Almost Reached";
+"insights.budget.almostReached.description" = "You've used %.0f%% of your %@ budget. %@ remaining.";
+"insights.spending.increased.title" = "Spending Increased";
+"insights.spending.decreased.title" = "Spending Decreased";
+"insights.spending.weekChange.description" = "Your spending this week is %.0f%% %@ than last week (%@ %@).";
+"insights.spending.monthUp.title" = "Monthly Spending Up";
+"insights.spending.monthDown.title" = "Monthly Spending Down";
+"insights.spending.monthChange.description" = "Your spending this month is %.0f%% %@ than last month (%@ %@).";
+"insights.unusual.title" = "Unusual Spending Detected";
+"insights.unusual.description" = "A %@ purchase was made at %@.";
+"insights.category.top.title" = "Top Spending Category";
+"insights.category.top.description" = "%@ accounts for %.0f%% of your spending this month (%@).";
+"insights.savings.recurring.title" = "Recurring Expenses";
+"insights.savings.recurring.description" = "You have %d recurring subscriptions totaling %@ per month. Review them to find potential savings.";
+"insights.savings.opportunity.title" = "Savings Opportunity";
+"insights.savings.opportunity.description" = "Consider reviewing your spending patterns. You've spent %@ this month.";
+"insights.comparison.higher" = "higher";
+"insights.comparison.lower" = "lower";
+"insights.comparison.more" = "more";
+"insights.comparison.less" = "less";
+
+// MARK: - Notifications (Dynamic)
+"notifications.bill.dueToday.title" = "Bill Due Today";
+"notifications.bill.dueToday.description" = "Your %@ payment of %@ is due today.";
+"notifications.bill.dueSoon.title" = "Bill Due Soon";
+"notifications.bill.dueSoon.description" = "Your %@ payment of %@ is due in %d day%@.";

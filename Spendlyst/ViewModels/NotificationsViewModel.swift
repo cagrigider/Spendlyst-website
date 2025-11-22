@@ -142,16 +142,17 @@ class NotificationsViewModel: ObservableObject {
                 
                 if daysUntilDue == 0 {
                     reminders.append(NotificationItem(
-                        title: "Bill Due Today",
-                        description: "Your \(name) payment of \(amount.formatted()) is due today.",
+                        title: "notifications.bill.dueToday.title".localized,
+                        description: String(format: "notifications.bill.dueToday.description".localized, name, amount.formatted()),
                         type: .reminder,
                         date: calendar.date(byAdding: .hour, value: -2, to: now) ?? now,
                         isRead: false
                     ))
                 } else if daysUntilDue <= 3 {
+                    let daySuffix = daysUntilDue == 1 ? "" : "s"
                     reminders.append(NotificationItem(
-                        title: "Bill Due Soon",
-                        description: "Your \(name) payment of \(amount.formatted()) is due in \(daysUntilDue) day\(daysUntilDue == 1 ? "" : "s").",
+                        title: "notifications.bill.dueSoon.title".localized,
+                        description: String(format: "notifications.bill.dueSoon.description".localized, name, amount.formatted(), daysUntilDue, daySuffix),
                         type: .reminder,
                         date: calendar.date(byAdding: .hour, value: -1, to: now) ?? now,
                         isRead: false
