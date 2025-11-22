@@ -14,6 +14,7 @@ struct AnalyticsView: View {
     @StateObject private var storeService = StoreKitService.shared
     @State private var showTrendInfo = false
     @State private var showProUpgrade = false
+    @State private var insights: [SpendingInsight] = []
     @Binding var selectedTab: MainTab
     
     var body: some View {
@@ -52,10 +53,15 @@ struct AnalyticsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             viewModel.setModelContext(modelContext)
+            loadInsights()
         }
         .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
             // Refresh analytics data when transactions change
             viewModel.loadData()
+            loadInsights()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .budgetsDidChange)) { _ in
+            loadInsights()
         }
         .alert("About Spending Trend", isPresented: $showTrendInfo) {
             Button("general.ok".localized, role: .cancel) { }
@@ -285,26 +291,66 @@ struct AnalyticsView: View {
     }
     
     private var tipsCard: some View {
-        VStack(alignment: .leading, spacing: Constants.Spacing.s) {
-            Text("analytics.tips.title".localized)
-                .font(.spendlystHeadline)
-                .foregroundColor(.spendlystTextPrimary)
-            Text("You've spent 20% less on dining out this month! Keep it up.".localized)
-                .font(.spendlystBody)
-                .foregroundColor(.spendlystTextSecondary)
+        VStack(alignment: .leading, spacing: Constants.Spacing.m) {
             HStack {
-                Spacer()
-                Button("analytics.tips.learnMore".localized) {}
-                    .font(.spendlystSubheadline)
-                    .foregroundColor(.spendlystPrimary)
-                    .lineLimit(1)
-                    .fixedSize()
+                Image(systemName: "lightbulb.fill")
+                    .foregroundColor(.spendlystAccent)
+                Text("analytics.tips.title".localized)
+                    .font(.spendlystHeadline)
+                    .foregroundColor(.spendlystTextPrimary)
+            }
+            
+            if insights.isEmpty {
+                Text("Add more transactions to get personalized insights about your spending patterns.")
+                    .font(.spendlystBody)
+                    .foregroundColor(.spendlystTextSecondary)
+            } else {
+                VStack(alignment: .leading, spacing: Constants.Spacing.s) {
+                    ForEach(insights.prefix(3)) { insight in
+                        HStack(alignment: .top, spacing: Constants.Spacing.s) {
+                            Circle()
+                                .fill(insightColor(for: insight.type))
+                                .frame(width: 6, height: 6)
+                                .padding(.top, 6)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(insight.title)
+                                    .font(.spendlystSubheadline)
+                                    .foregroundColor(.spendlystTextPrimary)
+                                Text(insight.description)
+                                    .font(.spendlystCaption)
+                                    .foregroundColor(.spendlystTextSecondary)
+                                    .lineLimit(2)
+                            }
+                        }
+                    }
+                }
             }
         }
         .padding()
         .background(Color.spendlystCardBackground)
         .cornerRadius(Constants.CornerRadius.l)
         .shadow(color: .black.opacity(Constants.Shadow.cardOpacity), radius: Constants.Shadow.cardRadius, x: 0, y: Constants.Shadow.cardY)
+    }
+    
+    private func loadInsights() {
+        guard let persistenceService = viewModel.persistenceService else { return }
+        let transactions = persistenceService.fetchTransactions()
+        let budgets = persistenceService.fetchBudgets()
+        insights = InsightsService.shared.generateInsights(
+            transactions: transactions,
+            budgets: budgets,
+            persistenceService: persistenceService
+        )
+    }
+    
+    private func insightColor(for type: SpendingInsight.InsightType) -> Color {
+        switch type {
+        case .budgetAlert: return .spendlystCategoryCoral
+        case .spendingTrend: return .spendlystPrimary
+        case .unusualPattern: return .spendlystCategoryYellow
+        case .categoryAnalysis: return .spendlystAccent
+        case .savingsOpportunity: return .green
+        }
     }
     
     private func colorForIndex(_ index: Int) -> Color {

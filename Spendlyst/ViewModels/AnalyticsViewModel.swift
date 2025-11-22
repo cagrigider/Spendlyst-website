@@ -23,7 +23,7 @@ class AnalyticsViewModel: ObservableObject {
     // Separate array for Heatmap to ensure it always shows "This Month"
     @Published var heatmapTransactions: [TransactionItem] = []
     
-    private var persistenceService: PersistenceService?
+    var persistenceService: PersistenceService?
     
     init(persistenceService: PersistenceService? = nil) {
         self.persistenceService = persistenceService

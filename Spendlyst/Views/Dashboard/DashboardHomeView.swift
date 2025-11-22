@@ -18,6 +18,7 @@ struct DashboardHomeView: View {
     
     @State private var subscriptionCandidates: [SubscriptionCandidate] = []
     @State private var showSubscriptions = false
+    @State private var insights: [SpendingInsight] = []
     
     var body: some View {
         ZStack {
@@ -45,6 +46,9 @@ struct DashboardHomeView: View {
                         balanceCard
                         summaryCards
                         budgetStatusCard
+                        if !insights.isEmpty {
+                            insightsCard
+                        }
                         transactionsSection
                     }
                     .padding(.horizontal, Constants.Padding.l)
@@ -69,18 +73,21 @@ struct DashboardHomeView: View {
             viewModel.setModelContext(modelContext)
             budgetsViewModel.setModelContext(modelContext)
             checkForSubscriptions()
+            loadInsights()
         }
         .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
             // Refresh dashboard data when transactions change
             viewModel.loadData()
             budgetsViewModel.loadData()
             checkForSubscriptions()
+            loadInsights()
             // Reload widget timeline
             WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
         }
         .onReceive(NotificationCenter.default.publisher(for: .budgetsDidChange)) { _ in
             // Refresh budgets when they change
             budgetsViewModel.loadData()
+            loadInsights()
         }
     }
     
@@ -229,6 +236,65 @@ struct DashboardHomeView: View {
             budgetsViewModel: budgetsViewModel,
             action: { showBudgets = true }
         )
+    }
+    
+    private var insightsCard: some View {
+        VStack(alignment: .leading, spacing: Constants.Spacing.m) {
+            HStack {
+                Image(systemName: "sparkles")
+                    .foregroundColor(.spendlystAccent)
+                Text("Smart Insights")
+                    .font(.spendlystHeadline)
+                    .foregroundColor(.spendlystTextPrimary)
+            }
+            
+            VStack(alignment: .leading, spacing: Constants.Spacing.s) {
+                ForEach(insights.prefix(2)) { insight in
+                    HStack(alignment: .top, spacing: Constants.Spacing.s) {
+                        Circle()
+                            .fill(insightColor(for: insight.type))
+                            .frame(width: 6, height: 6)
+                            .padding(.top, 6)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(insight.title)
+                                .font(.spendlystSubheadline)
+                                .foregroundColor(.spendlystTextPrimary)
+                            Text(insight.description)
+                                .font(.spendlystCaption)
+                                .foregroundColor(.spendlystTextSecondary)
+                                .lineLimit(2)
+                        }
+                    }
+                }
+            }
+        }
+        .padding()
+        .background(Color.spendlystCardBackground)
+        .cornerRadius(Constants.CornerRadius.l)
+        .shadow(color: .black.opacity(Constants.Shadow.cardOpacity),
+                radius: Constants.Shadow.cardRadius,
+                x: 0, y: Constants.Shadow.cardY)
+    }
+    
+    private func loadInsights() {
+        guard let persistenceService = viewModel.persistenceService else { return }
+        let transactions = persistenceService.fetchTransactions()
+        let budgets = persistenceService.fetchBudgets()
+        insights = InsightsService.shared.generateInsights(
+            transactions: transactions,
+            budgets: budgets,
+            persistenceService: persistenceService
+        )
+    }
+    
+    private func insightColor(for type: SpendingInsight.InsightType) -> Color {
+        switch type {
+        case .budgetAlert: return .spendlystCategoryCoral
+        case .spendingTrend: return .spendlystPrimary
+        case .unusualPattern: return .spendlystCategoryYellow
+        case .categoryAnalysis: return .spendlystAccent
+        case .savingsOpportunity: return .green
+        }
     }
     
     private var transactionsSection: some View {

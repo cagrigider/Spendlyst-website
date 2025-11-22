@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import SwiftData
 
 enum NotificationFilter: String, CaseIterable {
     case all = "all"
@@ -29,51 +30,137 @@ class NotificationsViewModel: ObservableObject {
     @Published var notifications: [NotificationItem] = []
     @Published var selectedFilter: NotificationFilter = .all
     
-    init() {
-        seed()
+    var persistenceService: PersistenceService?
+    private let insightsService = InsightsService.shared
+    
+    init(persistenceService: PersistenceService? = nil) {
+        self.persistenceService = persistenceService
+        if persistenceService != nil {
+            loadNotifications()
+        }
     }
     
-    func seed() {
+    func setModelContext(_ modelContext: ModelContext) {
+        if persistenceService == nil {
+            persistenceService = PersistenceService(modelContext: modelContext)
+            loadNotifications()
+        }
+    }
+    
+    func loadNotifications() {
+        guard let persistenceService = persistenceService else { return }
+        
+        var generatedNotifications: [NotificationItem] = []
+        let calendar = Calendar.current
         let now = Date()
+        
+        // Load real data
+        let transactions = persistenceService.fetchTransactions()
+        let budgets = persistenceService.fetchBudgets()
+        
+        // Generate insights
+        let insights = insightsService.generateInsights(
+            transactions: transactions,
+            budgets: budgets,
+            persistenceService: persistenceService
+        )
+        
+        // Convert insights to notifications
+        for (index, insight) in insights.enumerated() {
+            let notificationType: NotificationType
+            switch insight.type {
+            case .budgetAlert, .unusualPattern:
+                notificationType = .alert
+            case .spendingTrend, .categoryAnalysis:
+                notificationType = .tip
+            case .savingsOpportunity:
+                notificationType = .tip
+            }
+            
+            // Set date based on priority and index (most recent for high priority)
+            let minutesAgo: Int
+            switch insight.priority {
+            case .high:
+                minutesAgo = 5 + (index * 2) // Very recent
+            case .medium:
+                minutesAgo = 60 + (index * 30) // Within last few hours
+            case .low:
+                minutesAgo = 1440 + (index * 60) // Within last few days
+            }
+            
+            let notificationDate = calendar.date(byAdding: .minute, value: -minutesAgo, to: now) ?? now
+            
+            generatedNotifications.append(NotificationItem(
+                title: insight.title,
+                description: insight.description,
+                type: notificationType,
+                date: notificationDate,
+                isRead: insight.priority == .low // Low priority insights start as read
+            ))
+        }
+        
+        // Generate recurring bill reminders
+        let recurringBills = generateRecurringBillReminders(transactions: transactions, now: now)
+        generatedNotifications.append(contentsOf: recurringBills)
+        
+        // Sort by date (most recent first)
+        notifications = generatedNotifications.sorted { $0.date > $1.date }
+    }
+    
+    private func generateRecurringBillReminders(transactions: [Transaction], now: Date) -> [NotificationItem] {
+        var reminders: [NotificationItem] = []
         let calendar = Calendar.current
         
-        notifications = [
-            NotificationItem(
-                title: "notifications.budgetAlmostReached.title".localized,
-                description: "notifications.budgetAlmostReached.description".localized,
-                type: .alert,
-                date: calendar.date(byAdding: .minute, value: -5, to: now)!,
-                isRead: false
-            ),
-            NotificationItem(
-                title: "notifications.billDueSoon.title".localized,
-                description: "notifications.billDueSoon.description".localized,
-                type: .reminder,
-                date: calendar.date(byAdding: .day, value: -1, to: now)!,
-                isRead: true
-            ),
-            NotificationItem(
-                title: "notifications.savingsOpportunity.title".localized,
-                description: "notifications.savingsOpportunity.description".localized,
-                type: .tip,
-                date: calendar.date(byAdding: .day, value: -2, to: now)!,
-                isRead: false
-            ),
-            NotificationItem(
-                title: "notifications.unusualSpending.title".localized,
-                description: "notifications.unusualSpending.description".localized,
-                type: .alert,
-                date: calendar.date(byAdding: .day, value: -10, to: now)!,
-                isRead: true
-            ),
-            NotificationItem(
-                title: "notifications.rentPaymentDue.title".localized,
-                description: "notifications.rentPaymentDue.description".localized,
-                type: .reminder,
-                date: calendar.date(byAdding: .day, value: -11, to: now)!,
-                isRead: true
-            )
-        ]
+        // Group recurring transactions by name
+        let recurringTransactions = transactions.filter { $0.isRecurring && $0.transactionKind == .expense }
+        let grouped = Dictionary(grouping: recurringTransactions) { $0.name }
+        
+        for (name, transactions) in grouped {
+            guard transactions.count >= 2 else { continue }
+            
+            // Sort by date
+            let sorted = transactions.sorted { $0.date < $1.date }
+            
+            // Calculate average interval
+            var intervals: [TimeInterval] = []
+            for i in 0..<(sorted.count - 1) {
+                let interval = sorted[i+1].date.timeIntervalSince(sorted[i].date)
+                intervals.append(interval)
+            }
+            
+            guard let avgInterval = intervals.first else { continue }
+            let avgDays = avgInterval / 86400.0
+            
+            // Find last transaction
+            guard let lastTransaction = sorted.last else { continue }
+            let daysSinceLast = calendar.dateComponents([.day], from: lastTransaction.date, to: now).day ?? 0
+            
+            // If it's close to due date (within 3 days of average interval)
+            if daysSinceLast >= Int(avgDays) - 3 && daysSinceLast <= Int(avgDays) + 1 {
+                let daysUntilDue = max(0, Int(avgDays) - daysSinceLast)
+                let amount = Money(abs(lastTransaction.amount))
+                
+                if daysUntilDue == 0 {
+                    reminders.append(NotificationItem(
+                        title: "Bill Due Today",
+                        description: "Your \(name) payment of \(amount.formatted()) is due today.",
+                        type: .reminder,
+                        date: calendar.date(byAdding: .hour, value: -2, to: now) ?? now,
+                        isRead: false
+                    ))
+                } else if daysUntilDue <= 3 {
+                    reminders.append(NotificationItem(
+                        title: "Bill Due Soon",
+                        description: "Your \(name) payment of \(amount.formatted()) is due in \(daysUntilDue) day\(daysUntilDue == 1 ? "" : "s").",
+                        type: .reminder,
+                        date: calendar.date(byAdding: .hour, value: -1, to: now) ?? now,
+                        isRead: false
+                    ))
+                }
+            }
+        }
+        
+        return reminders
     }
     
     var filteredNotifications: [NotificationItem] {
@@ -97,6 +184,10 @@ class NotificationsViewModel: ObservableObject {
     
     func delete(_ notification: NotificationItem) {
         notifications.removeAll { $0.id == notification.id }
+    }
+    
+    func refresh() {
+        loadNotifications()
     }
 }
 

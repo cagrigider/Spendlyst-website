@@ -10,6 +10,7 @@ import SwiftUI
 struct NotificationsView: View {
     @StateObject private var viewModel = NotificationsViewModel()
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     
     var body: some View {
         NavigationStack {
@@ -23,6 +24,15 @@ struct NotificationsView: View {
             }
             .navigationTitle("notifications.title".localized)
             .navigationBarTitleDisplayMode(.large)
+            .onAppear {
+                viewModel.setModelContext(modelContext)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
+                viewModel.refresh()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .budgetsDidChange)) { _ in
+                viewModel.refresh()
+            }
         }
     }
     
