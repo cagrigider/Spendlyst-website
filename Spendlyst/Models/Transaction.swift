@@ -30,7 +30,7 @@ final class Transaction {
         id: UUID = UUID(),
         name: String,
         amount: Decimal,
-        currencyCode: String = Locale.current.currency?.identifier ?? "USD",
+        currencyCode: String = LocaleManager.shared.preferredCurrencyCode,
         date: Date = Date(),
         kind: TransactionKind,
         category: String? = nil,

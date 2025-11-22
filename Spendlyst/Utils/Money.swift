@@ -13,16 +13,16 @@ struct Money: Equatable, Hashable {
     let locale: Locale
     
     init(_ amount: Decimal,
-         currencyCode: String = Locale.current.currency?.identifier ?? "USD",
-         locale: Locale = .current) {
+         currencyCode: String = LocaleManager.shared.preferredCurrencyCode,
+         locale: Locale = LocaleManager.shared.preferredLocale) {
         self.amount = amount
         self.currencyCode = currencyCode
         self.locale = locale
     }
     
     init(_ amount: Double,
-         currencyCode: String = Locale.current.currency?.identifier ?? "USD",
-         locale: Locale = .current) {
+         currencyCode: String = LocaleManager.shared.preferredCurrencyCode,
+         locale: Locale = LocaleManager.shared.preferredLocale) {
         self.init(Decimal(amount), currencyCode: currencyCode, locale: locale)
     }
     

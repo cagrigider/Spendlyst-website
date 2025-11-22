@@ -11,6 +11,7 @@ extension Notification.Name {
     static let applyCategoryFilter = Notification.Name("ApplyCategoryFilter")
     static let categoriesDidChange = Notification.Name("CategoriesDidChange")
     static let transactionsDidChange = Notification.Name("TransactionsDidChange")
+    static let budgetsDidChange = Notification.Name("BudgetsDidChange")
 }
 
 

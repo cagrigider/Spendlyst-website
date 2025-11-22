@@ -46,7 +46,7 @@ struct RootView: View {
             }
         }
         .preferredColorScheme(colorScheme)
-        .onChange(of: scenePhase) { newPhase in
+        .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .inactive || newPhase == .background {
                 // Lock the app when leaving
                 biometricService.lockApp()

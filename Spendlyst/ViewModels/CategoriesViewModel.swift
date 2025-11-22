@@ -74,6 +74,7 @@ final class CategoriesViewModel: ObservableObject {
         name = ""
         selectedIconSystemName = "cup.and.saucer"
         selectedColorToken = .coral
+        errorMessage = nil
         isPresentingEditor = true
     }
     
@@ -82,6 +83,7 @@ final class CategoriesViewModel: ObservableObject {
         name = category.name
         selectedIconSystemName = category.iconSystemName
         selectedColorToken = category.colorToken
+        errorMessage = nil
         isPresentingEditor = true
     }
     
@@ -104,6 +106,17 @@ final class CategoriesViewModel: ObservableObject {
         if let editingCategory = editingCategory {
             // Update existing category
             if let categoryData = persistenceService.fetchCategory(byId: editingCategory.id) {
+                // Check if name is being changed and if the new name already exists (case-insensitive)
+                let nameChanged = categoryData.name.caseInsensitiveCompare(trimmedName) != .orderedSame
+                if nameChanged {
+                    // Check if another category with this name exists
+                    if let existingCategory = persistenceService.fetchCategory(byName: trimmedName),
+                       existingCategory.id != editingCategory.id {
+                        errorMessage = "A category with this name already exists"
+                        return
+                    }
+                }
+                
                 categoryData.name = trimmedName
                 categoryData.iconSystemName = selectedIconSystemName
                 categoryData.colorToken = selectedColorToken.rawValue
@@ -117,9 +130,17 @@ final class CategoriesViewModel: ObservableObject {
                 }
             }
         } else {
-            // Create new category
-            // Check if category with same name already exists
-            if persistenceService.fetchCategory(byName: trimmedName) != nil {
+            // Create new category - Check Pro access
+            if !StoreKitService.shared.canCreateCustomCategories() {
+                errorMessage = "store.limit.customCategories".localized
+                return
+            }
+            
+            // Check if category with same name already exists (case-insensitive check)
+            let categoryExists = categories.contains { categoryData in
+                categoryData.name.caseInsensitiveCompare(trimmedName) == .orderedSame
+            }
+            if categoryExists {
                 errorMessage = "A category with this name already exists"
                 return
             }

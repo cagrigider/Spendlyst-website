@@ -58,7 +58,7 @@ struct MainTabView: View {
                 }
                 .tag(MainTab.transactions)
 
-            AnalyticsView()
+            AnalyticsView(selectedTab: $selected)
                 .tabItem {
                     Image(systemName: "chart.bar.fill")
                     Text("tabs.analytics".localized)

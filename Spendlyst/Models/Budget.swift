@@ -8,10 +8,25 @@
 import Foundation
 import SwiftUI
 
+enum BudgetPeriod: String, Codable, CaseIterable, Identifiable {
+    case monthly = "Monthly"
+    case custom = "Custom"
+    
+    var id: String { rawValue }
+    
+    var localizedName: String {
+        switch self {
+        case .monthly: return "Monthly" // TODO: Localize
+        case .custom: return "Custom Period"
+        }
+    }
+}
+
 struct Budget: Identifiable, Equatable {
     let id: UUID
     var categoryName: String
     var amount: Money
+    var period: BudgetPeriod
     var startDate: Date
     var endDate: Date?
     
@@ -19,18 +34,20 @@ struct Budget: Identifiable, Equatable {
         id: UUID = UUID(),
         categoryName: String,
         amount: Money,
+        period: BudgetPeriod = .monthly,
         startDate: Date = Date(),
         endDate: Date? = nil
     ) {
         self.id = id
         self.categoryName = categoryName
         self.amount = amount
+        self.period = period
         self.startDate = startDate
         self.endDate = endDate
     }
 }
 
-enum BudgetStatus {
+enum BudgetStatus: String {
     case onTrack
     case approachingLimit
     case exceeded
@@ -57,4 +74,3 @@ enum BudgetStatus {
         }
     }
 }
-

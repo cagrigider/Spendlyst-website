@@ -10,14 +10,27 @@ import SwiftUI
 struct TransactionsListView: View {
     @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = TransactionsViewModel()
+    @State private var showAddTransaction: Bool = false
     
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.spendlystBackground.ignoresSafeArea()
-                VStack(spacing: 0) {
-                    headerView
-                    listView
+                
+                if viewModel.items.isEmpty && viewModel.searchText.isEmpty {
+                    // Show empty state only when no transactions and no search
+                    EmptyStateView(
+                        icon: "doc.text.fill",
+                        title: "emptyState.transactions.title".localized,
+                        message: "emptyState.transactions.message".localized,
+                        actionTitle: "emptyState.transactions.action".localized,
+                        action: { showAddTransaction = true }
+                    )
+                } else {
+                    VStack(spacing: 0) {
+                        headerView
+                        listView
+                    }
                 }
             }
             .searchable(text: $viewModel.searchText, prompt: "transactions.search.placeholder".localized)
@@ -29,6 +42,9 @@ struct TransactionsListView: View {
             .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
                 // Refresh transactions when they change
                 viewModel.refresh()
+            }
+            .sheet(isPresented: $showAddTransaction) {
+                AddTransactionView()
             }
             .onAppear {
                 viewModel.setModelContext(modelContext)

@@ -11,17 +11,43 @@ struct CategoriesManagementView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = CategoriesViewModel()
+    @StateObject private var storeService = StoreKitService.shared
+    @State private var showProUpgrade = false
     
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.spendlystBackground.ignoresSafeArea()
-                categoriesList
+                
+                if viewModel.categories.isEmpty {
+                    // Show empty state
+                    EmptyStateView(
+                        icon: "folder.fill",
+                        title: "emptyState.categories.title".localized,
+                        message: "emptyState.categories.message".localized,
+                        actionTitle: "emptyState.categories.action".localized,
+                        action: { 
+                            if storeService.canCreateCustomCategories() {
+                                viewModel.startAdding()
+                            } else {
+                                showProUpgrade = true
+                            }
+                        }
+                    )
+                } else {
+                    categoriesList
+                }
             }
             .navigationTitle("categories.title".localized)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: { viewModel.startAdding() }) {
+                    Button(action: { 
+                        if storeService.canCreateCustomCategories() {
+                            viewModel.startAdding()
+                        } else {
+                            showProUpgrade = true
+                        }
+                    }) {
                         Image(systemName: "plus")
                             .font(.system(size: 18, weight: .semibold))
                             .foregroundColor(.white)
@@ -29,6 +55,9 @@ struct CategoriesManagementView: View {
                             .background(Circle().fill(Color.spendlystPrimary))
                     }
                 }
+            }
+            .sheet(isPresented: $showProUpgrade) {
+                ProUpgradeView()
             }
             .sheet(isPresented: $viewModel.isPresentingEditor) {
                 AddCategoryView(viewModel: viewModel)

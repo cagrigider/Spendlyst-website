@@ -14,6 +14,7 @@ final class BudgetData {
     var categoryName: String
     var amount: Decimal
     var currencyCode: String
+    var period: String // Raw value of BudgetPeriod
     var startDate: Date
     var endDate: Date?
     var createdAt: Date
@@ -22,7 +23,8 @@ final class BudgetData {
         id: UUID = UUID(),
         categoryName: String,
         amount: Decimal,
-        currencyCode: String = Locale.current.currency?.identifier ?? "USD",
+        currencyCode: String = LocaleManager.shared.preferredCurrencyCode,
+        period: BudgetPeriod = .monthly,
         startDate: Date = Date(),
         endDate: Date? = nil
     ) {
@@ -30,6 +32,7 @@ final class BudgetData {
         self.categoryName = categoryName
         self.amount = amount
         self.currencyCode = currencyCode
+        self.period = period.rawValue
         self.startDate = startDate
         self.endDate = endDate
         self.createdAt = Date()
@@ -40,6 +43,11 @@ final class BudgetData {
         Money(amount, currencyCode: currencyCode)
     }
     
+    // Computed property for BudgetPeriod
+    var budgetPeriod: BudgetPeriod {
+        BudgetPeriod(rawValue: period) ?? .monthly
+    }
+    
     // Convenience initializer from Budget (for migration)
     convenience init(from budget: Budget) {
         self.init(
@@ -47,6 +55,7 @@ final class BudgetData {
             categoryName: budget.categoryName,
             amount: budget.amount.amount,
             currencyCode: budget.amount.currencyCode,
+            period: budget.period,
             startDate: budget.startDate,
             endDate: budget.endDate
         )
@@ -60,6 +69,7 @@ extension BudgetData {
             id: id,
             categoryName: categoryName,
             amount: money,
+            period: budgetPeriod,
             startDate: startDate,
             endDate: endDate
         )

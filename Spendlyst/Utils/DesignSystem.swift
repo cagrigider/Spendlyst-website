@@ -44,6 +44,7 @@ extension Font {
     static let spendlystBody = Font.system(size: 16, weight: .regular, design: .default)
     static let spendlystSubheadline = Font.system(size: 18, weight: .semibold, design: .default)
     static let spendlystCaption = Font.system(size: 14, weight: .regular, design: .default)
+    static let spendlystCaption2 = Font.system(size: 12, weight: .regular, design: .default)
 }
 
 // MARK: - Spacing & Corner Radius (Convenience extensions using Constants)

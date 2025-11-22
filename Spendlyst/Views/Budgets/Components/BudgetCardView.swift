@@ -19,7 +19,10 @@ struct BudgetCardView: View {
         VStack(spacing: Constants.Spacing.m) {
             HStack(spacing: Constants.Spacing.m) {
                 categoryIcon(category: category, status: status)
-                categoryName
+                VStack(alignment: .leading, spacing: 2) {
+                    categoryName
+                    periodInfo
+                }
                 Spacer()
                 amountText(spent: spent, budget: budget, status: status)
             }
@@ -34,6 +37,9 @@ struct BudgetCardView: View {
             x: 0,
             y: Constants.Shadow.cardY
         )
+        .onTapGesture {
+            viewModel.startEditing(budget: budget)
+        }
     }
     
     private func categoryIcon(category: Category?, status: BudgetStatus) -> some View {
@@ -53,16 +59,37 @@ struct BudgetCardView: View {
             .foregroundColor(.spendlystTextPrimary)
     }
     
+    private var periodInfo: some View {
+        Group {
+            if budget.period == .custom, let endDate = budget.endDate {
+                Text(formatDateRange(start: budget.startDate, end: endDate))
+            } else {
+                Text("Monthly") // TODO: Localize
+            }
+        }
+        .font(.spendlystCaption2)
+        .foregroundColor(.spendlystTextSecondary)
+    }
+    
+    private func formatDateRange(start: Date, end: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = LocaleManager.shared.preferredLocale
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return "\(formatter.string(from: start))\n\(formatter.string(from: end))"
+    }
+    
     private func amountText(spent: Money, budget: Budget, status: BudgetStatus) -> some View {
         return HStack(spacing: Constants.Spacing.xs) {
-            if status == .exceeded {
-                Text(spent.formatted())
-                    .foregroundColor(status.color)
-            }
+            Text(spent.formatted())
+                .foregroundColor(status == .exceeded ? status.color : .spendlystTextPrimary)
             Text("/")
                 .foregroundColor(.spendlystTextSecondary)
+                .minimumScaleFactor(0.8)
             Text(budget.amount.formatted())
                 .foregroundColor(.spendlystTextSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .font(.spendlystSubheadline)
     }

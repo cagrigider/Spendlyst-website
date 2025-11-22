@@ -9,6 +9,7 @@ import Foundation
 import Combine
 import SwiftData
 import UIKit
+import WidgetKit
 
 @MainActor
 class AddTransactionViewModel: ObservableObject {
@@ -23,6 +24,7 @@ class AddTransactionViewModel: ObservableObject {
     @Published var isScanning: Bool = false
     @Published var paymentMethod: String = "Card"
     @Published var errorMessage: String?
+    @Published var lastOCRResult: OCRResult?
     
     private var persistenceService: PersistenceService?
     private var categories: [CategoryData] = []
@@ -160,6 +162,12 @@ class AddTransactionViewModel: ObservableObject {
             print("Detected Amount: \(String(describing: result.detectedAmount))")
             print("Detected Date: \(String(describing: result.detectedDate))")
             print("Merchant Candidate: \(String(describing: result.merchantCandidate))")
+            print("Line Items: \(result.lineItems.count)")
+            print("Tax: \(String(describing: result.taxAmount))")
+            print("Discount: \(String(describing: result.discountAmount))")
+            print("Tip: \(String(describing: result.tipAmount))")
+            print("Payment Method: \(String(describing: result.paymentMethod))")
+            print("Suggested Category: \(String(describing: result.suggestedCategory))")
             print("--- OCR DEBUG END ---")
             
             // Update UI with detected values
@@ -174,12 +182,21 @@ class AddTransactionViewModel: ObservableObject {
             if let merchant = result.merchantCandidate {
                 // Set merchant as the Name
                 self.name = merchant
-            } else {
-                // If no merchant found, maybe clear name or leave it?
-                // Leaving it allows user to type manually without being overwritten by empty
             }
             
-            // Note is separate now
+            // Set payment method if detected
+            if let paymentMethod = result.paymentMethod {
+                self.paymentMethod = paymentMethod
+            }
+            
+            // Suggest category if detected
+            if let suggestedCategory = result.suggestedCategory,
+               let category = self.availableCategories.first(where: { $0.name == suggestedCategory }) {
+                self.selectedCategory = category
+            }
+            
+            // Store enhanced OCR result for display
+            self.lastOCRResult = result
             
         } catch {
             self.errorMessage = error.localizedDescription
@@ -189,13 +206,22 @@ class AddTransactionViewModel: ObservableObject {
     }
     
     var isFormValid: Bool {
-        parsedAmount != nil && selectedCategory != nil && (isExpense ? !paymentMethod.isEmpty : true) && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        do {
+            _ = try Validator.validateAmount(amountText)
+            _ = try Validator.validateTransactionName(name)
+            _ = try Validator.validateDate(combine(date: date, time: time))
+            _ = try Validator.validateCategory(selectedCategory?.name)
+            return true
+        } catch {
+            return false
+        }
     }
     
     var parsedAmount: Money? {
-        let cleaned = amountText.replacingOccurrences(of: ",", with: ".")
-        guard let value = Double(cleaned) else { return nil }
-        return Money(abs(value))
+        guard let amount = try? Validator.validateAmount(amountText) else {
+            return nil
+        }
+        return Money(amount)
     }
     
     var kind: TransactionKind { isExpense ? .expense : .income }
@@ -211,60 +237,69 @@ class AddTransactionViewModel: ObservableObject {
             return false
         }
         
-        guard isFormValid, let money = parsedAmount, let category = selectedCategory else {
-            errorMessage = "Please fill in all required fields"
+        // Validate all fields
+        do {
+            let validatedAmount = try Validator.validateAmount(amountText)
+            let validatedName = try Validator.validateTransactionName(name)
+            let combinedDate = combine(date: date, time: time)
+            let validatedDate = try Validator.validateDate(combinedDate)
+            let validatedCategory = try Validator.validateCategory(selectedCategory?.name)
+            
+            isSaving = true
+            errorMessage = nil
+            defer { isSaving = false }
+            
+            let money = Money(validatedAmount)
+            let amount = isExpense ? -abs(money.amount) : money.amount
+        
+            if let existingTransaction = editingTransaction {
+                // Update existing transaction
+                existingTransaction.name = validatedName
+                existingTransaction.amount = amount
+                existingTransaction.currencyCode = money.currencyCode
+                existingTransaction.date = validatedDate
+                existingTransaction.kind = kind.rawValue
+                existingTransaction.category = validatedCategory
+                existingTransaction.paymentMethod = isExpense ? paymentMethod : nil
+                existingTransaction.note = note.isEmpty ? nil : note
+                
+                do {
+                    try persistenceService.updateTransaction(existingTransaction)
+                    NotificationCenter.default.post(name: .transactionsDidChange, object: nil)
+                    WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
+                    return true
+                } catch {
+                    errorMessage = "Failed to update transaction: \(error.localizedDescription)"
+                    return false
+                }
+            } else {
+                // Create new transaction
+                let transaction = Transaction(
+                    name: validatedName,
+                    amount: amount,
+                    currencyCode: money.currencyCode,
+                    date: validatedDate,
+                    kind: kind,
+                    category: validatedCategory,
+                    paymentMethod: isExpense ? paymentMethod : nil,
+                    note: note.isEmpty ? nil : note,
+                    merchant: nil,
+                    tags: []
+                )
+                
+                do {
+                    try persistenceService.saveTransaction(transaction)
+                    NotificationCenter.default.post(name: .transactionsDidChange, object: nil)
+                    WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
+                    return true
+                } catch {
+                    errorMessage = "Failed to save transaction: \(error.localizedDescription)"
+                    return false
+                }
+            }
+        } catch let validationError {
+            errorMessage = validationError.localizedDescription
             return false
-        }
-        
-        isSaving = true
-        errorMessage = nil
-        defer { isSaving = false }
-        
-        let combinedDate = combine(date: date, time: time)
-        let amount = isExpense ? -abs(money.amount) : money.amount
-        
-        if let existingTransaction = editingTransaction {
-            // Update existing transaction
-            existingTransaction.name = name // Use the explicit name
-            existingTransaction.amount = amount
-            existingTransaction.currencyCode = money.currencyCode
-            existingTransaction.date = combinedDate
-            existingTransaction.kind = kind.rawValue
-            existingTransaction.category = category.name
-            existingTransaction.paymentMethod = isExpense ? paymentMethod : nil
-            existingTransaction.note = note.isEmpty ? nil : note
-            
-            do {
-                try persistenceService.updateTransaction(existingTransaction)
-                NotificationCenter.default.post(name: .transactionsDidChange, object: nil)
-                return true
-            } catch {
-                errorMessage = "Failed to update transaction: \(error.localizedDescription)"
-                return false
-            }
-        } else {
-            // Create new transaction
-            let transaction = Transaction(
-                name: name, // Use the explicit name
-                amount: amount,
-                currencyCode: money.currencyCode,
-                date: combinedDate,
-                kind: kind,
-                category: category.name,
-                paymentMethod: isExpense ? paymentMethod : nil,
-                note: note.isEmpty ? nil : note,
-                merchant: nil, // Could optionally save merchant separately too if model supports
-                tags: []
-            )
-            
-            do {
-                try persistenceService.saveTransaction(transaction)
-                NotificationCenter.default.post(name: .transactionsDidChange, object: nil)
-                return true
-            } catch {
-                errorMessage = "Failed to save transaction: \(error.localizedDescription)"
-                return false
-            }
         }
     }
     

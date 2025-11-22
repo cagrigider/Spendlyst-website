@@ -9,11 +9,17 @@ import SwiftUI
 
 struct SettingsView: View {
     @StateObject private var viewModel = SettingsViewModel()
+    @StateObject private var storeService = StoreKitService.shared
     @State private var showCategories: Bool = false
     @State private var showBudgets: Bool = false
     @State private var showNotifications: Bool = false
     @State private var showTutorial: Bool = false
     @State private var showLogoutAlert: Bool = false
+    @State private var showProUpgrade: Bool = false
+    @State private var showExportOptions: Bool = false
+    @State private var isExporting: Bool = false
+    @State private var exportError: String?
+    @State private var exportedFileURL: URL?
     
     var body: some View {
         NavigationStack {
@@ -44,6 +50,24 @@ struct SettingsView: View {
             .sheet(isPresented: $showTutorial) {
                 TutorialView()
             }
+            .sheet(isPresented: $showProUpgrade) {
+                ProUpgradeView()
+            }
+            .sheet(isPresented: $showExportOptions) {
+                ExportOptionsView(
+                    isPresented: $showExportOptions,
+                    isExporting: $isExporting,
+                    exportError: $exportError,
+                    exportedFileURL: $exportedFileURL
+                )
+            }
+            .alert("Export Error", isPresented: .constant(exportError != nil)) {
+                Button("OK") { exportError = nil }
+            } message: {
+                if let error = exportError {
+                    Text(error)
+                }
+            }
             .alert("settings.logout.title".localized, isPresented: $showLogoutAlert) {
                 Button("settings.logout.cancel".localized, role: .cancel) {}
                 Button("settings.logout.confirm".localized, role: .destructive) {
@@ -59,6 +83,12 @@ struct SettingsView: View {
         ScrollView {
             VStack(spacing: Constants.Spacing.l) {
                 headerSection
+                
+                // Show Pro upgrade button if not a Pro user
+                if !storeService.isProUser {
+                    proUpgradeCard
+                }
+                
                 // profileCard // Hidden for now
                 // accountSection // Hidden for now
                 appSection
@@ -77,6 +107,61 @@ struct SettingsView: View {
                 .foregroundColor(.spendlystTextSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    
+    private var proUpgradeCard: some View {
+        Button(action: { showProUpgrade = true }) {
+            HStack(spacing: Constants.Spacing.m) {
+                ZStack {
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [Color.spendlystPrimary, Color.spendlystSecondary],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 48, height: 48)
+                    
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 20))
+                        .foregroundColor(.white)
+                }
+                
+                VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
+                    Text("settings.pro.title".localized)
+                        .font(.spendlystSubheadline)
+                        .foregroundColor(.spendlystTextPrimary)
+                    Text("settings.pro.subtitle".localized)
+                        .font(.spendlystCaption)
+                        .foregroundColor(.spendlystTextSecondary)
+                        .lineLimit(2)
+                }
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+                    .font(.system(size: Constants.IconSize.s, weight: .semibold))
+                    .foregroundColor(.spendlystIconGray)
+            }
+            .padding()
+            .background(
+                LinearGradient(
+                    colors: [Color.spendlystPrimary.opacity(0.1), Color.spendlystSecondary.opacity(0.1)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .cornerRadius(Constants.CornerRadius.m)
+            .overlay(
+                RoundedRectangle(cornerRadius: Constants.CornerRadius.m)
+                    .stroke(Color.spendlystPrimary.opacity(0.3), lineWidth: 1)
+            )
+            .shadow(color: Color.spendlystPrimary.opacity(0.2),
+                    radius: Constants.Shadow.cardRadius,
+                    x: 0, y: Constants.Shadow.cardY)
+        }
+        .buttonStyle(PlainButtonStyle())
     }
     
     private var profileCard: some View {
@@ -141,6 +226,16 @@ struct SettingsView: View {
             Divider()
                 .background(Color.spendlystDivider)
             SettingsRow(
+                icon: "dollarsign.circle.fill",
+                title: "Currency", // TODO: Localize
+                action: {},
+                trailing: {
+                    currencyMenuView
+                }
+            )
+            Divider()
+                .background(Color.spendlystDivider)
+            SettingsRow(
                 icon: "lock.shield.fill",
                 title: "settings.row.appLock".localized,
                 action: {},
@@ -166,6 +261,26 @@ struct SettingsView: View {
                 title: "settings.row.budgets".localized,
                 action: { showBudgets = true },
                 isImageAsset: true
+            )
+            Divider()
+                .background(Color.spendlystDivider)
+            SettingsRow(
+                icon: "square.and.arrow.up.fill",
+                title: "settings.row.exportData".localized,
+                action: { 
+                    if storeService.canExportData() {
+                        showExportOptions = true
+                    } else {
+                        showProUpgrade = true
+                    }
+                },
+                trailing: {
+                    if !storeService.canExportData() {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 12))
+                            .foregroundColor(.spendlystIconGray)
+                    }
+                }
             )
         }
     }
@@ -215,6 +330,53 @@ struct SettingsView: View {
     
     private var themeDisplayText: String {
         viewModel.selectedTheme.displayName
+    }
+    
+    private var currencyMenuView: some View {
+        Menu {
+            ForEach(LocaleManager.commonCurrencies, id: \.code) { currency in
+                Button(action: {
+                    viewModel.setCurrency(currency.code)
+                }) {
+                    HStack {
+                        Text("\(currency.symbol) \(currency.name) (\(currency.code))")
+                            .font(.spendlystBody)
+                        if viewModel.selectedCurrencyCode == currency.code {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
+            }
+            Divider()
+            Button(action: {
+                LocaleManager.shared.resetToDeviceDefaults()
+                viewModel.selectedCurrencyCode = Locale.current.currency?.identifier ?? "USD"
+            }) {
+                HStack {
+                    Text("Use Device Default")
+                        .font(.spendlystBody)
+                    if viewModel.selectedCurrencyCode == LocaleManager.shared.preferredCurrencyCode && 
+                       UserDefaults.standard.string(forKey: "appCurrencyCode") == nil {
+                        Image(systemName: "checkmark")
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: Constants.Spacing.xs) {
+                Text(LocaleManager.shared.preferredCurrencySymbol)
+                    .font(.spendlystBody)
+                    .foregroundColor(.spendlystTextSecondary)
+                    .frame(width: 80, alignment: .trailing)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .drawingGroup()
+                Image(systemName: "chevron.down")
+                    .font(.system(size: Constants.IconSize.xs, weight: .semibold))
+                    .foregroundColor(.spendlystIconGray)
+            }
+            .contentShape(Rectangle())
+            .drawingGroup()
+        }
     }
     
     private var logoutButton: some View {

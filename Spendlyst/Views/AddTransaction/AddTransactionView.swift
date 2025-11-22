@@ -12,6 +12,7 @@ struct AddTransactionView: View {
     @Environment(\.modelContext) private var modelContext
     let editingTransaction: Transaction?
     @StateObject private var viewModel: AddTransactionViewModel
+    @StateObject private var storeService = StoreKitService.shared
     // Using Apple's default compact pickers inline (no sheets)
     @FocusState private var isAmountFocused: Bool
     
@@ -20,6 +21,8 @@ struct AddTransactionView: View {
     @State private var showActionSheet = false
     @State private var sourceType: UIImagePickerController.SourceType = .camera
     @State private var selectedImage: UIImage?
+    @State private var showOCRLimitAlert = false
+    @State private var showProUpgrade = false
     
     init(editingTransaction: Transaction? = nil) {
         self.editingTransaction = editingTransaction
@@ -34,9 +37,14 @@ struct AddTransactionView: View {
                     VStack(spacing: Constants.Spacing.m) {
                         typeToggle
                         
-                        // Only show scan button when adding new transaction
-                        if !viewModel.isEditing {
+                        // Only show scan button when adding new expense transaction (not for income)
+                        if !viewModel.isEditing && viewModel.isExpense {
                             scanButton
+                            
+                            // Show OCR results if available
+                            if let ocrResult = viewModel.lastOCRResult {
+                                OCRResultView(result: ocrResult)
+                            }
                         }
                         
                         amountInput
@@ -101,13 +109,26 @@ struct AddTransactionView: View {
                 ImagePicker(image: $selectedImage, sourceType: sourceType)
                     .ignoresSafeArea()
             }
-            .onChange(of: selectedImage) { newImage in
+            .onChange(of: selectedImage) { _, newImage in
                 if let image = newImage {
                     Task {
                         await viewModel.scanReceipt(image: image)
+                        // Increment scan count after successful scan
+                        storeService.incrementOCRScan()
                         selectedImage = nil // Reset
                     }
                 }
+            }
+            .sheet(isPresented: $showProUpgrade) {
+                ProUpgradeView()
+            }
+            .alert("OCR Limit Reached", isPresented: $showOCRLimitAlert) {
+                Button("store.title".localized, role: .none) {
+                    showProUpgrade = true
+                }
+                Button("general.cancel".localized, role: .cancel) {}
+            } message: {
+                Text(String(format: "store.limit.ocrScans".localized, 10))
             }
             .onAppear {
                 // Set the modelContext from environment
@@ -121,26 +142,45 @@ struct AddTransactionView: View {
     }
     
     private var scanButton: some View {
-        Button(action: {
-            showActionSheet = true
-        }) {
-            HStack(spacing: 8) {
-                Image(systemName: "text.viewfinder")
-                    .font(.system(size: 16, weight: .medium))
-                Text("addTransaction.button.scan".localized)
-                    .font(.spendlystSubheadline)
+        VStack(spacing: 4) {
+            Button(action: {
+                // Check if user can use OCR
+                if storeService.canUseOCRScan() {
+                    showActionSheet = true
+                } else {
+                    showOCRLimitAlert = true
+                }
+            }) {
+                HStack(spacing: 8) {
+                    Image(systemName: "text.viewfinder")
+                        .font(.system(size: 16, weight: .medium))
+                    Text("addTransaction.button.scan".localized)
+                        .font(.spendlystSubheadline)
+                    
+                    if !storeService.isProUser {
+                        Text("(\(storeService.remainingOCRScans()))")
+                            .font(.spendlystCaption)
+                            .foregroundColor(.spendlystTextSecondary)
+                    }
+                }
+                .foregroundColor(.spendlystPrimary)
+                .padding(.vertical, 8)
+                .padding(.horizontal, 16)
+                .background(Color.spendlystPrimary.opacity(0.1))
+                .cornerRadius(20)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.spendlystPrimary.opacity(0.3), lineWidth: 1)
+                )
             }
-            .foregroundColor(.spendlystPrimary)
-            .padding(.vertical, 8)
-            .padding(.horizontal, 16)
-            .background(Color.spendlystPrimary.opacity(0.1))
-            .cornerRadius(20)
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.spendlystPrimary.opacity(0.3), lineWidth: 1)
-            )
+            .padding(.top, -4)
+            
+            if !storeService.isProUser {
+                Text("Free scans reset monthly")
+                    .font(.caption2)
+                    .foregroundColor(.spendlystTextSecondary)
+            }
         }
-        .padding(.top, -4) // Pull up slightly closer to toggle
     }
     
     private var loadingOverlay: some View {
@@ -203,7 +243,7 @@ struct AddTransactionView: View {
         }
         .pickerStyle(.segmented)
         .padding(.horizontal, Constants.Padding.s)
-        .onChange(of: viewModel.isExpense) { isExpense in
+        .onChange(of: viewModel.isExpense) { _, isExpense in
             viewModel.toggleType(toExpense: isExpense)
         }
     }

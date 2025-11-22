@@ -63,7 +63,7 @@
 
 // MARK: - Dashboard Home
 "dashboard.greeting" = "Welcome, %@";
-"dashboard.greeting.guest" = "Welcome Back";
+"dashboard.greeting.guest" = "Welcome";
 "dashboard.subtitle" = "Here’s your spending overview";
 "dashboard.card.currentBalance.title" = "Current Balance";
 "dashboard.summary.thisWeek.title" = "This Week";
@@ -195,6 +195,8 @@
 // MARK: - Settings
 "settings.title" = "Settings";
 "settings.subtitle" = "Manage your account and app preferences";
+"settings.pro.title" = "Upgrade to Pro";
+"settings.pro.subtitle" = "Unlock all premium features";
 "settings.section.account" = "Account";
 "settings.section.app" = "App";
 "settings.section.support" = "Support";
@@ -219,6 +221,7 @@
 "lock.title" = "Spendlyst Locked";
 "lock.subtitle" = "Please unlock to view your finances.";
 "lock.button" = "Unlock";
+"lock.reason" = "Unlock Spendlyst to access your finances.";
 
 // MARK: - Notifications
 "notifications.title" = "Notifications";
@@ -258,3 +261,113 @@
 "tutorial.feature.budgets.description" = "Create budgets for categories and track your progress.";
 "tutorial.feature.categories.title" = "Organize Categories";
 "tutorial.feature.categories.description" = "Customize categories to match your spending habits.";
+
+// MARK: - Empty States
+"emptyState.dashboard.title" = "No Transactions Yet";
+"emptyState.dashboard.message" = "Start tracking your expenses by adding your first transaction.";
+"emptyState.dashboard.action" = "Add Transaction";
+"emptyState.transactions.title" = "No Transactions Found";
+"emptyState.transactions.message" = "You haven't added any transactions yet. Tap the + button to get started.";
+"emptyState.transactions.action" = "Add Your First Transaction";
+"emptyState.analytics.title" = "No Data to Analyze";
+"emptyState.analytics.message" = "Start adding transactions to see insights about your spending patterns.";
+"emptyState.analytics.action" = "Go to Dashboard";
+"emptyState.categories.title" = "No Categories Yet";
+"emptyState.categories.message" = "Create your first category to organize your transactions.";
+"emptyState.categories.action" = "Add Category";
+
+// MARK: - Validation Errors
+"validation.error.emptyAmount" = "Please enter an amount";
+"validation.error.invalidAmount" = "Please enter a valid amount";
+"validation.error.negativeAmount" = "Amount must be greater than zero";
+"validation.error.amountTooLarge" = "Amount is too large";
+"validation.error.emptyName" = "Please enter a name";
+"validation.error.nameTooLong" = "Name is too long (max 100 characters)";
+"validation.error.invalidDate" = "Invalid date";
+"validation.error.futureDate" = "Date cannot be in the future";
+"validation.error.dateTooOld" = "Date is too old (max 10 years ago)";
+"validation.error.emptyCategory" = "Please select a category";
+"validation.error.invalidEmail" = "Please enter a valid email address";
+"validation.error.weakPassword" = "Password must be at least 6 characters";
+"validation.error.passwordMismatch" = "Passwords do not match";
+
+// MARK: - Network Errors
+"network.error.noConnection" = "No internet connection";
+"network.error.timeout" = "Request timed out";
+"network.error.serverError" = "Server error occurred";
+"network.error.unknown" = "An unknown error occurred";
+"network.retry" = "Retry";
+
+// MARK: - Widgets
+"widget.balance.title" = "Balance";
+"widget.balance.inline" = "Balance";
+"widget.todaySpent" = "Today";
+"widget.todaySpent.full" = "Today Spent";
+"widget.config.displayName" = "Spendlyst Balance";
+"widget.config.description" = "View your current balance and today's spending at a glance.";
+
+// MARK: - Store / Pro Upgrade
+"store.title" = "Upgrade to Pro";
+"store.header.title" = "Unlock Pro Features";
+"store.header.subtitle" = "Get unlimited access to all premium features";
+"store.features.title" = "What's Included";
+"store.product.monthly.title" = "Monthly Subscription";
+"store.product.monthly.description" = "All Pro features with monthly billing";
+"store.product.lifetime.title" = "Lifetime Access";
+"store.product.lifetime.description" = "Pay once, own forever";
+"store.badge.bestValue" = "BEST VALUE";
+"store.trial.info" = "7-day free trial included";
+"store.trial.period" = "/ month after trial";
+"store.feature.unlimitedScans" = "Unlimited receipt scans";
+"store.feature.advancedAnalytics" = "Advanced analytics & insights";
+"store.feature.csvExport" = "CSV export";
+"store.feature.pdfExport" = "PDF reports";
+"store.feature.customCategories" = "Custom categories";
+"store.feature.unlimitedBudgets" = "Unlimited budgets";
+"store.feature.prioritySupport" = "Priority support";
+"store.restore" = "Restore Purchases";
+"store.legal.info" = "Auto-renewable subscription. Cancel anytime.";
+"store.legal.terms" = "Terms of Service";
+"store.legal.privacy" = "Privacy Policy";
+"store.success.title" = "Welcome to Pro!";
+"store.success.message" = "Thank you for upgrading. All Pro features are now unlocked.";
+"store.error.pending" = "Purchase is pending approval";
+"store.error.unknown" = "An unknown error occurred";
+"store.error.verificationFailed" = "Transaction verification failed";
+"store.error.purchaseFailed" = "Purchase failed";
+"store.error.restoreFailed" = "Failed to restore purchases";
+"store.limit.ocrScans" = "You've reached your monthly limit of %d free scans. Upgrade to Pro for unlimited scans.";
+"store.limit.export" = "Data export is a Pro feature. Upgrade to unlock.";
+"store.limit.analytics" = "Advanced analytics is a Pro feature. Upgrade to unlock.";
+"store.limit.customCategories" = "Custom categories are a Pro feature. Upgrade to unlock.";
+"store.product.annual.title" = "Annual Subscription";
+"store.product.annual.description" = "Best value - Save 37% compared to monthly";
+"settings.row.exportData" = "Export Data";
+
+// MARK: - Export
+"export.title" = "Export Data";
+"export.exporting" = "Exporting...";
+"export.format" = "Export Format";
+"export.dateRange" = "Date Range";
+"export.button" = "Export";
+"export.range.all" = "All Time";
+"export.range.thisMonth" = "This Month";
+"export.range.lastMonth" = "Last Month";
+"export.range.custom" = "Custom Range";
+"export.error.saveFailed" = "Failed to save file: %@";
+"export.error.serviceUnavailable" = "Data service not available";
+"export.error.exportFailed" = "Export failed: %@";
+
+// MARK: - Widget
+"widget.appName" = "Spendlyst";
+"widget.budgets" = "Budgets";
+"widget.budgets.more" = "+ %d more";
+"widget.status.onTrack" = "On Track";
+"widget.status.approachingLimit" = "Approaching";
+"widget.status.exceeded" = "Exceeded";
+"widget.today.prefix" = "Today: ";
+
+// MARK: - Analytics Pro
+"analytics.pro.title" = "Advanced Analytics";
+"analytics.pro.message" = "Upgrade to Pro to unlock advanced analytics including spending heatmap and personalized insights.";
+"analytics.pro.upgrade" = "Upgrade to Pro";

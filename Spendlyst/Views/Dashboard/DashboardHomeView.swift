@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import WidgetKit
 
 struct DashboardHomeView: View {
     @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = DashboardHomeViewModel()
     @StateObject private var budgetsViewModel = BudgetsViewModel()
     @State private var showBudgets: Bool = false
+    @State private var showAddTransaction: Bool = false
     @Binding var selectedTab: MainTab
     
     @State private var subscriptionCandidates: [SubscriptionCandidate] = []
@@ -21,22 +23,33 @@ struct DashboardHomeView: View {
         ZStack {
             Color.spendlystBackground.ignoresSafeArea()
             
-            ScrollView {
-                VStack(spacing: Constants.Spacing.l) {
-                    headerView
-                    
-                    // Subscription Alert
-                    if !subscriptionCandidates.isEmpty {
-                        subscriptionAlertCard
+            if viewModel.transactions.isEmpty {
+                // Show empty state
+                EmptyStateView(
+                    icon: "tray.fill",
+                    title: "emptyState.dashboard.title".localized,
+                    message: "emptyState.dashboard.message".localized,
+                    actionTitle: "emptyState.dashboard.action".localized,
+                    action: { showAddTransaction = true }
+                )
+            } else {
+                ScrollView {
+                    VStack(spacing: Constants.Spacing.l) {
+                        headerView
+                        
+                        // Subscription Alert
+                        if !subscriptionCandidates.isEmpty {
+                            subscriptionAlertCard
+                        }
+                        
+                        balanceCard
+                        summaryCards
+                        budgetStatusCard
+                        transactionsSection
                     }
-                    
-                    balanceCard
-                    summaryCards
-                    budgetStatusCard
-                    transactionsSection
+                    .padding(.horizontal, Constants.Padding.l)
+                    .padding(.vertical, Constants.Padding.l)
                 }
-                .padding(.horizontal, Constants.Padding.l)
-                .padding(.vertical, Constants.Padding.l)
             }
         }
         .sheet(isPresented: $showBudgets) {
@@ -49,14 +62,25 @@ struct DashboardHomeView: View {
                 ignoreSubscription(candidate)
             })
         }
+        .sheet(isPresented: $showAddTransaction) {
+            AddTransactionView()
+        }
         .onAppear {
             viewModel.setModelContext(modelContext)
+            budgetsViewModel.setModelContext(modelContext)
             checkForSubscriptions()
         }
         .onReceive(NotificationCenter.default.publisher(for: .transactionsDidChange)) { _ in
             // Refresh dashboard data when transactions change
             viewModel.loadData()
+            budgetsViewModel.loadData()
             checkForSubscriptions()
+            // Reload widget timeline
+            WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .budgetsDidChange)) { _ in
+            // Refresh budgets when they change
+            budgetsViewModel.loadData()
         }
     }
     

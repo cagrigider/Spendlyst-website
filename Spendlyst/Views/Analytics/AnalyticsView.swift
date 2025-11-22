@@ -11,23 +11,42 @@ import Charts
 struct AnalyticsView: View {
     @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel = AnalyticsViewModel()
+    @StateObject private var storeService = StoreKitService.shared
     @State private var showTrendInfo = false
+    @State private var showProUpgrade = false
+    @Binding var selectedTab: MainTab
     
     var body: some View {
         ZStack {
             Color.spendlystBackground.ignoresSafeArea()
-            ScrollView {
-                VStack(spacing: Constants.Spacing.l) {
-                    header
-                    rangeChips
-                    summaryCards
-                    heatmapCard // Added Heatmap
-                    trendCard
-                    breakdownCard
-                    tipsCard
+            
+            if viewModel.chartData.isEmpty {
+                // Show empty state when no data
+                EmptyStateView(
+                    icon: "chart.bar.fill",
+                    title: "emptyState.analytics.title".localized,
+                    message: "emptyState.analytics.message".localized,
+                    actionTitle: "emptyState.analytics.action".localized,
+                    action: { selectedTab = .dashboard }
+                )
+            } else {
+                ScrollView {
+                    VStack(spacing: Constants.Spacing.l) {
+                        header
+                        rangeChips
+                        summaryCards
+                        if storeService.canUseAdvancedAnalytics() {
+                            heatmapCard // Added Heatmap - Pro feature
+                            tipsCard // Pro feature
+                        } else {
+                            proUpgradeCard
+                        }
+                        trendCard
+                        breakdownCard
+                    }
+                    .padding(.horizontal, Constants.Padding.l)
+                    .padding(.vertical, Constants.Padding.l)
                 }
-                .padding(.horizontal, Constants.Padding.l)
-                .padding(.vertical, Constants.Padding.l)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -43,6 +62,43 @@ struct AnalyticsView: View {
         } message: {
             Text("This chart visualizes your spending pattern over time.\n\nThe large number shows your spending for the most recent period (e.g., today, this week, or this month) within your selected range.\n\nThe line helps you spot spikes or drops in your expenses.")
         }
+        .sheet(isPresented: $showProUpgrade) {
+            ProUpgradeView()
+        }
+    }
+    
+    private var proUpgradeCard: some View {
+        Button(action: { showProUpgrade = true }) {
+            VStack(spacing: Constants.Spacing.m) {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 32))
+                    .foregroundColor(.spendlystPrimary)
+                
+                Text("analytics.pro.title".localized)
+                    .font(.spendlystHeadline)
+                    .foregroundColor(.spendlystTextPrimary)
+                    .multilineTextAlignment(.center)
+                
+                Text("analytics.pro.message".localized)
+                    .font(.spendlystBody)
+                    .foregroundColor(.spendlystTextSecondary)
+                    .multilineTextAlignment(.center)
+                
+                Text("analytics.pro.upgrade".localized)
+                    .font(.spendlystSubheadline)
+                    .foregroundColor(.white)
+                    .padding(.horizontal, Constants.Padding.l)
+                    .padding(.vertical, Constants.Padding.s)
+                    .background(Color.spendlystPrimary)
+                    .cornerRadius(Constants.CornerRadius.m)
+            }
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(Color.spendlystCardBackground)
+            .cornerRadius(Constants.CornerRadius.l)
+            .shadow(color: .black.opacity(Constants.Shadow.cardOpacity), radius: Constants.Shadow.cardRadius, x: 0, y: Constants.Shadow.cardY)
+        }
+        .buttonStyle(PlainButtonStyle())
     }
     
     private var header: some View {
@@ -258,5 +314,5 @@ struct AnalyticsView: View {
 }
 
 #Preview {
-    AnalyticsView()
+    AnalyticsView(selectedTab: .constant(.dashboard))
 }

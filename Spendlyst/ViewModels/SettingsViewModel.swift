@@ -38,8 +38,10 @@ class SettingsViewModel: ObservableObject {
     @Published var notificationsEnabled: Bool = true
     @Published var selectedTheme: AppTheme = .system
     @Published var isAppLockEnabled: Bool = false
+    @Published var selectedCurrencyCode: String = LocaleManager.shared.preferredCurrencyCode
     
     private var biometricService = BiometricService.shared
+    private let localeManager = LocaleManager.shared
     
     init() {
         // Load saved theme preference
@@ -50,11 +52,44 @@ class SettingsViewModel: ObservableObject {
         
         // Load lock preference
         isAppLockEnabled = biometricService.isAppLockEnabled
+        
+        // Load currency preference
+        selectedCurrencyCode = localeManager.preferredCurrencyCode
     }
     
     func setTheme(_ theme: AppTheme) {
         selectedTheme = theme
         UserDefaults.standard.set(theme.rawValue, forKey: "appTheme")
+    }
+    
+    func setCurrency(_ currencyCode: String) {
+        selectedCurrencyCode = currencyCode
+        localeManager.setCurrencyCode(currencyCode)
+        // Also set locale based on currency (simplified - you could make this smarter)
+        let localeIdentifier = getLocaleIdentifier(for: currencyCode)
+        localeManager.setLocaleIdentifier(localeIdentifier)
+    }
+    
+    private func getLocaleIdentifier(for currencyCode: String) -> String {
+        // Map currency codes to common locale identifiers
+        switch currencyCode {
+        case "USD": return "en_US"
+        case "EUR": return "en_EU"
+        case "GBP": return "en_GB"
+        case "JPY": return "ja_JP"
+        case "TRY": return "tr_TR"
+        case "CNY": return "zh_CN"
+        case "INR": return "en_IN"
+        case "AUD": return "en_AU"
+        case "CAD": return "en_CA"
+        case "CHF": return "de_CH"
+        case "BRL": return "pt_BR"
+        case "MXN": return "es_MX"
+        case "KRW": return "ko_KR"
+        case "SGD": return "en_SG"
+        case "HKD": return "zh_HK"
+        default: return Locale.current.identifier
+        }
     }
     
     func toggleAppLock(_ enabled: Bool) {

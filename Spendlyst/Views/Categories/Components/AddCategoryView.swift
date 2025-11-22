@@ -24,6 +24,12 @@ struct AddCategoryView: View {
                 ScrollView {
                     VStack(spacing: Constants.Spacing.l) {
                         categoryNameSection
+                        
+                        // Error message
+                        if let errorMessage = viewModel.errorMessage {
+                            errorSection(errorMessage)
+                        }
+                        
                         iconSelectionSection
                         colorSelectionSection
                     }
@@ -37,7 +43,9 @@ struct AddCategoryView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("categories.save".localized) {
                         viewModel.saveCategory()
-                        dismiss()
+                        if viewModel.errorMessage == nil {
+                            dismiss()
+                        }
                     }
                     .foregroundColor(.spendlystPrimary)
                     .disabled(!viewModel.isFormValid)
@@ -132,6 +140,21 @@ struct AddCategoryView: View {
                 }
             }
         }
+    }
+    
+    private func errorSection(_ message: String) -> some View {
+        HStack {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundColor(.orange)
+            Text(message)
+                .font(.spendlystCaption)
+                .foregroundColor(.spendlystTextPrimary)
+            Spacer()
+        }
+        .padding(.horizontal, Constants.Padding.m)
+        .padding(.vertical, Constants.Padding.s)
+        .background(Color.orange.opacity(0.1))
+        .cornerRadius(Constants.CornerRadius.m)
     }
 }
 

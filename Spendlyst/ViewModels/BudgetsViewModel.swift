@@ -8,6 +8,7 @@
 import Foundation
 import Combine
 import SwiftData
+import WidgetKit
 
 @MainActor
 class BudgetsViewModel: ObservableObject {
@@ -19,12 +20,45 @@ class BudgetsViewModel: ObservableObject {
     // Editor state
     @Published var amountText: String = ""
     @Published var selectedCategory: Category?
+    @Published var selectedPeriod: BudgetPeriod = .monthly
+    @Published var startDate: Date = Date()
+    @Published var endDate: Date = Date().addingTimeInterval(86400 * 30)
     
     private var persistenceService: PersistenceService?
     private var categories: [CategoryData] = []
     
+    private let storeKitService = StoreKitService.shared
+    private let maxBudgetsForFreeUsers = 3
+    
     var availableCategories: [Category] {
-        categories.map { $0.toCategory() }
+        let allCategories = categories.map { $0.toCategory() }
+        
+        // If editing an existing budget, include its current category
+        if let editingBudget = editingBudget {
+            return allCategories.filter { category in
+                // Include categories without budgets OR the category of the budget being edited
+                let hasBudget = budgets.contains { $0.categoryName == category.name }
+                return !hasBudget || category.name == editingBudget.categoryName
+            }
+        } else {
+            // When adding a new budget, exclude categories that already have budgets
+            let categoriesWithBudgets = Set(budgets.map { $0.categoryName })
+            return allCategories.filter { !categoriesWithBudgets.contains($0.name) }
+        }
+    }
+    
+    var canAddMoreBudgets: Bool {
+        if storeKitService.isProUser {
+            return true // Unlimited for pro users
+        }
+        return budgets.count < maxBudgetsForFreeUsers
+    }
+    
+    var remainingBudgetSlots: Int {
+        if storeKitService.isProUser {
+            return Int.max
+        }
+        return max(0, maxBudgetsForFreeUsers - budgets.count)
     }
     
     init(persistenceService: PersistenceService? = nil) {
@@ -50,8 +84,30 @@ class BudgetsViewModel: ObservableObject {
         
         // Load categories
         categories = persistenceService.fetchCategories()
-        if selectedCategory == nil {
+        
+        // If no categories exist, initialize default categories
+        if categories.isEmpty {
+            initializeDefaultCategories()
+            categories = persistenceService.fetchCategories()
+        }
+        
+        // Set default category if none selected
+        if selectedCategory == nil && !availableCategories.isEmpty {
             selectedCategory = availableCategories.first
+        }
+    }
+    
+    private func initializeDefaultCategories() {
+        guard let persistenceService = persistenceService else { return }
+        let defaultCategories = CategoriesViewModel.defaultCategories
+        for category in defaultCategories {
+            let categoryData = CategoryData(
+                name: category.name,
+                iconSystemName: category.iconSystemName,
+                colorToken: category.colorToken,
+                isDefault: true
+            )
+            try? persistenceService.saveCategory(categoryData)
         }
     }
     
@@ -62,12 +118,22 @@ class BudgetsViewModel: ObservableObject {
         
         let calendar = Calendar.current
         let now = Date()
-        let startOfMonth = calendar.dateInterval(of: .month, for: now)?.start ?? now
+        let queryStartDate: Date
+        let queryEndDate: Date
+        
+        switch budget.period {
+        case .monthly:
+            queryStartDate = calendar.dateInterval(of: .month, for: now)?.start ?? now
+            queryEndDate = now
+        case .custom:
+            queryStartDate = budget.startDate
+            queryEndDate = budget.endDate ?? now
+        }
         
         let spent = persistenceService.getSpentForBudget(
             BudgetData(from: budget),
-            startDate: startOfMonth,
-            endDate: now
+            startDate: queryStartDate,
+            endDate: queryEndDate
         )
         
         return Money(spent)
@@ -160,9 +226,21 @@ class BudgetsViewModel: ObservableObject {
     }
     
     func startAdding() {
+        // Check if user can add more budgets
+        guard canAddMoreBudgets else {
+            errorMessage = "You've reached the maximum of \(maxBudgetsForFreeUsers) budgets for free users. Upgrade to Pro for unlimited budgets."
+            return
+        }
+        
+        // Ensure categories are loaded before showing editor
+        loadData()
         editingBudget = nil
         amountText = ""
         selectedCategory = availableCategories.first
+        selectedPeriod = .monthly
+        startDate = Date()
+        endDate = Date().addingTimeInterval(86400 * 30)
+        errorMessage = nil
         isPresentingEditor = true
     }
     
@@ -170,12 +248,17 @@ class BudgetsViewModel: ObservableObject {
         editingBudget = budget
         amountText = String(format: "%.2f", Double(truncating: budget.amount.amount as NSDecimalNumber))
         selectedCategory = availableCategories.first { $0.name == budget.categoryName }
+        selectedPeriod = budget.period
+        startDate = budget.startDate
+        endDate = budget.endDate ?? Date().addingTimeInterval(86400 * 30)
+        errorMessage = nil
         isPresentingEditor = true
     }
     
     func cancelEditing() {
         isPresentingEditor = false
         editingBudget = nil
+        errorMessage = nil
     }
     
     func saveBudget() {
@@ -186,15 +269,39 @@ class BudgetsViewModel: ObservableObject {
         
         guard isFormValid, let amount = parsedAmount, let category = selectedCategory else { return }
         
-        if let editingBudget = editingBudget {
+        // Check budget limit for free users when creating a new budget
+        if editingBudget == nil && !canAddMoreBudgets {
+            errorMessage = "You've reached the maximum of \(maxBudgetsForFreeUsers) budgets for free users. Upgrade to Pro for unlimited budgets."
+            return
+        }
+        
+        // Check if category already has a budget (when creating new budget)
+        if editingBudget == nil {
+            let existingBudgetForCategory = budgets.contains { $0.categoryName == category.name }
+            if existingBudgetForCategory {
+                errorMessage = "A budget for this category already exists."
+                return
+            }
+        }
+        
+        if let existingBudget = editingBudget {
             // Update existing budget
-            if let budgetData = persistenceService.fetchBudget(byId: editingBudget.id) {
+            if let budgetData = persistenceService.fetchBudget(byId: existingBudget.id) {
                 budgetData.categoryName = category.name
                 budgetData.amount = amount.amount
                 budgetData.currencyCode = amount.currencyCode
+                budgetData.period = selectedPeriod.rawValue
+                budgetData.startDate = startDate
+                budgetData.endDate = selectedPeriod == .custom ? endDate : nil
+                
                 do {
                     try persistenceService.updateBudget(budgetData)
                     loadData() // Reload to update UI
+                    NotificationCenter.default.post(name: .budgetsDidChange, object: nil)
+                    WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
+                    isPresentingEditor = false
+                    editingBudget = nil
+                    errorMessage = nil
                 } catch {
                     errorMessage = "Failed to update budget: \(error.localizedDescription)"
                 }
@@ -205,21 +312,23 @@ class BudgetsViewModel: ObservableObject {
                 categoryName: category.name,
                 amount: amount.amount,
                 currencyCode: amount.currencyCode,
-                startDate: Date(),
-                endDate: nil
+                period: selectedPeriod,
+                startDate: startDate,
+                endDate: selectedPeriod == .custom ? endDate : nil
             )
             
             do {
                 try persistenceService.saveBudget(budgetData)
                 loadData() // Reload to update UI
+                NotificationCenter.default.post(name: .budgetsDidChange, object: nil)
+                WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
+                isPresentingEditor = false
+                editingBudget = nil
+                errorMessage = nil
             } catch {
                 errorMessage = "Failed to save budget: \(error.localizedDescription)"
             }
         }
-        
-        isPresentingEditor = false
-        editingBudget = nil
-        errorMessage = nil
     }
     
     func deleteBudget(_ budget: Budget) {
@@ -229,6 +338,8 @@ class BudgetsViewModel: ObservableObject {
             do {
                 try persistenceService.deleteBudget(budgetData)
                 loadData() // Reload to update UI
+                NotificationCenter.default.post(name: .budgetsDidChange, object: nil)
+                WidgetCenter.shared.reloadTimelines(ofKind: "SpendlystWidget")
             } catch {
                 errorMessage = "Failed to delete budget: \(error.localizedDescription)"
             }
