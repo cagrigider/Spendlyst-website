@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Privacy Policy for Spendlyst - AI-Powered Expense Tracker">
+    <meta name="description" content="Privacy Policy for Spendlyst - Expense Tracker">
     <title>Privacy Policy - Spendlyst</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -23,177 +23,131 @@
 
     <main class="legal-page">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last Updated: January 2025</p>
+        <p class="last-updated">Last Updated: December 2026. Describes Spendlyst 1.4.</p>
 
-        <p>At Spendlyst, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application ("App").</p>
+        <p>This Privacy Policy explains what the Spendlyst mobile application ("App") stores on your device, what is sent to other companies, and what you can do about it.</p>
 
-        <h2>1. Information We Collect</h2>
-        
-        <h3>1.1 Financial Data</h3>
-        <p>Spendlyst collects and stores the following financial information locally on your device:</p>
+        <p><strong>In short:</strong> your expense records and receipts stay on your device and are not sent to us. The App sends usage information and error reports to Google Firebase. These do not include your amounts, transaction names, categories, notes or receipt text.</p>
+
+        <h2>1. What Stays on Your Device</h2>
+
+        <h3>1.1 Your Records</h3>
+        <p>The App stores what you enter in a database on your device:</p>
         <ul>
-            <li>Transaction amounts, dates, and descriptions</li>
-            <li>Category assignments</li>
-            <li>Budget information</li>
-            <li>Receipt images (if you choose to scan receipts)</li>
-            <li>Merchant names and notes</li>
+            <li>Income and expenses, with amount, date, name, merchant, category, payment method and note</li>
+            <li>Budgets, savings goals and spending limits</li>
+            <li>Repeating payments, subscriptions and templates</li>
+            <li>Your categories and settings</li>
         </ul>
-        <p><strong>Important:</strong> All financial data is stored locally on your device using SwiftData. We do not store, transmit, or have access to your financial information on our servers.</p>
+        <p>We have no server that receives these records, and we cannot see them. The Spendlyst widgets read them on your device. Payment reminders and the monthly summary are also created on your device.</p>
 
-        <h3>1.2 Device Information</h3>
-        <p>We may collect anonymous device information for analytics purposes, including:</p>
+        <h3>1.2 Receipts</h3>
+        <p>Receipts are read on your device with Apple's Vision framework. Receipt images and the text read from them are not sent to a server. The App does not keep the image. It saves only the details you confirm, such as the amount, date and merchant.</p>
+
+        <h3>1.3 Category Suggestions</h3>
+        <p>When you scan a receipt, the App may suggest a category. It does this on your device by comparing the receipt text with a built-in list of words. No AI service receives your data.</p>
+
+        <h3>1.4 When Records Leave Your Device</h3>
+        <p>Your records leave the App only in these cases:</p>
         <ul>
-            <li>Device type and operating system version</li>
-            <li>App version</li>
-            <li>Crash reports and error logs</li>
-            <li>Usage statistics (feature usage, session duration)</li>
-        </ul>
-
-        <h3>1.3 Account Information (Optional)</h3>
-        <p>If you choose to create an account, we may collect:</p>
-        <ul>
-            <li>Email address (if using email sign-up)</li>
-            <li>Authentication credentials managed by Apple Sign-In or Google Sign-In</li>
-        </ul>
-        <p>Note: Account creation is optional. You can use Spendlyst as a guest without creating an account.</p>
-
-        <h2>2. How We Use Your Information</h2>
-        
-        <h3>2.1 Local Data Storage</h3>
-        <p>All transaction and financial data is processed and stored exclusively on your device. This data never leaves your device unless you explicitly export it.</p>
-
-        <h3>2.2 AI Categorization</h3>
-        <p>When you add a transaction or scan a receipt, we may send transaction details (amount, merchant name, date, and OCR text) to OpenAI's API for categorization purposes. This data is:</p>
-        <ul>
-            <li>Sent securely over HTTPS</li>
-            <li>Not stored by OpenAI (as per their privacy policy)</li>
-            <li>Used solely for categorization and not for training purposes</li>
-        </ul>
-        <p>You can always manually categorize transactions without using AI features.</p>
-
-        <h3>2.3 Analytics</h3>
-        <p>We use Firebase Analytics to collect anonymous usage data to improve the App. This includes:</p>
-        <ul>
-            <li>Feature usage statistics</li>
-            <li>Crash reports and error logs</li>
-            <li>Performance metrics</li>
-        </ul>
-        <p>This data is anonymized and cannot be used to identify you personally.</p>
-
-        <h2>3. Third-Party Services</h2>
-        
-        <h3>3.1 OpenAI</h3>
-        <p>We use OpenAI's API for expense categorization. When you use AI categorization features:</p>
-        <ul>
-            <li>Transaction details are sent to OpenAI's servers</li>
-            <li>OpenAI processes the data and returns category suggestions</li>
-            <li>OpenAI does not store your data (as per their privacy policy)</li>
-        </ul>
-        <p>For more information, see <a href="https://openai.com/privacy" target="_blank" rel="noopener noreferrer">OpenAI's Privacy Policy</a>.</p>
-
-        <h3>3.2 Firebase Analytics</h3>
-        <p>We use Google Firebase Analytics for crash reporting and usage analytics. Firebase collects anonymous device and usage information. For more information, see <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy Policy</a>.</p>
-
-        <h3>3.3 Apple App Store</h3>
-        <p>In-app purchases are processed through Apple's App Store. Apple may collect payment information and purchase history. See <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a> for details.</p>
-
-        <h2>4. Permissions</h2>
-        
-        <h3>4.1 Camera Permission</h3>
-        <p>Spendlyst requests camera access to scan receipts. Important points:</p>
-        <ul>
-            <li>Receipt scanning happens entirely on your device using Apple Vision framework</li>
-            <li>No images are sent to external servers for OCR processing</li>
-            <li>You can use the App without granting camera access</li>
-            <li>You can revoke camera access at any time in iOS Settings</li>
+            <li><strong>Export:</strong> you save a CSV or PDF file and choose where it goes</li>
+            <li><strong>Device backup:</strong> if you back up your device with iCloud or a computer, the backup can include the App's data. Apple's terms and your backup settings apply</li>
         </ul>
 
-        <h3>4.2 Photo Library Permission</h3>
-        <p>If you choose to select existing photos for receipt scanning, we request photo library access. Photos are processed on-device and never uploaded to our servers.</p>
+        <h2>2. No Account</h2>
+        <p>Spendlyst has no accounts and no sign-in. The App does not ask for your name, email address or password.</p>
 
-        <h2>5. Data Security</h2>
-        <p>We implement appropriate security measures to protect your data:</p>
-        <ul>
-            <li>All data is stored locally on your device using iOS's secure storage</li>
-            <li>Data is encrypted at rest using iOS encryption</li>
-            <li>Network communications use HTTPS encryption</li>
-            <li>We do not store your financial data on our servers</li>
-        </ul>
-        <p>However, no method of transmission or storage is 100% secure. While we strive to protect your data, we cannot guarantee absolute security.</p>
+        <h2>3. What Is Sent to Google Firebase</h2>
+        <p>We use two Google services, Firebase Analytics and Firebase Crashlytics, to see which features are used and to find errors. They start when you open the App.</p>
 
-        <h2>6. Data Retention</h2>
-        <p>Since all data is stored locally on your device:</p>
+        <h3>3.1 Usage Information (Firebase Analytics)</h3>
         <ul>
-            <li>Data persists until you delete the App or manually delete transactions</li>
-            <li>We do not retain copies of your data</li>
-            <li>If you delete the App, all local data is removed</li>
+            <li>Steps in the App, for example that the introduction was finished, a transaction was added, a receipt scan worked or failed, a budget was created or exceeded, or the Pro screen was opened</li>
+            <li>Simple details of these steps, such as expense or income, typed or scanned, the number of receipts scanned, how often a payment repeats, the period of a spending limit, or the export format</li>
+            <li>Screens and sessions, such as when and how long the App is used</li>
+            <li>Device model, iOS version, App version and language</li>
+            <li>Approximate location, such as country and city, which Google derives from the IP address. The App does not use GPS</li>
+            <li>Random identifiers for this installation, and Apple's identifier for vendor (IDFV)</li>
+            <li>If you buy Pro, which plan you bought. Google can also record the product, price and currency</li>
         </ul>
 
-        <h2>7. Your Rights</h2>
-        <p>You have the following rights regarding your data:</p>
+        <h3>3.2 Error Reports (Firebase Crashlytics)</h3>
         <ul>
-            <li><strong>Access:</strong> View all your data within the App</li>
-            <li><strong>Deletion:</strong> Delete individual transactions or all data by deleting the App</li>
-            <li><strong>Export:</strong> Export your data as CSV (Pro feature)</li>
-            <li><strong>Correction:</strong> Edit any transaction or category information</li>
-            <li><strong>Opt-out:</strong> Disable analytics in iOS Settings</li>
+            <li>If the App crashes: the time, the place in the code, the device model and state, the iOS and App version, and the usage steps just before the crash</li>
+            <li>If an action fails: the type of error, its number and the action, for example "save budget"</li>
+            <li>Random identifiers for this installation</li>
         </ul>
 
-        <h2>8. GDPR Compliance</h2>
-        <p>If you are located in the European Economic Area (EEA), you have additional rights under the General Data Protection Regulation (GDPR):</p>
+        <h3>3.3 What Is Not Included</h3>
+        <p>We do not put your amounts, transaction names, merchants, categories, goal names, notes or receipt text into this information. It does not contain your name or email address. Because it is linked to random identifiers for your installation, it is not completely anonymous.</p>
+        <p>The App shows no advertising and does not ask to track you across other companies' apps and websites.</p>
+
+        <h3>3.4 Versions up to 1.3.0</h3>
+        <p>Earlier versions sent more. Up to version 1.3.0, usage information also contained the amounts of transactions, budgets, goals and spending limits, category names, goal names and internal record numbers. Error reports could contain the full error message. Version 1.4 no longer sends these. If you use an older version, please update.</p>
+
+        <h3>3.5 Switching This Off</h3>
+        <p>Version 1.4 has no switch for usage information and error reports, and there is none in the iOS Settings. To stop them, delete the App. Export your records first if you want to keep them.</p>
+
+        <p>More about how Google handles this data: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privacy and Security in Firebase</a>.</p>
+
+        <h2>4. Purchases</h2>
+        <p>Pro is bought through Apple's App Store. Apple handles the payment, and we do not receive your card details. See <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.</p>
+
+        <h2>5. Permissions</h2>
+        <p>You can use the App without giving any of these permissions, and change them at any time in the iOS Settings.</p>
         <ul>
-            <li>Right to access your personal data</li>
-            <li>Right to rectification</li>
-            <li>Right to erasure ("right to be forgotten")</li>
-            <li>Right to restrict processing</li>
-            <li>Right to data portability</li>
-            <li>Right to object to processing</li>
+            <li><strong>Camera:</strong> to take photos of receipts</li>
+            <li><strong>Notifications:</strong> for payment reminders and the monthly summary</li>
+            <li><strong>Face ID:</strong> to unlock the App if you turn on App Lock. Apple checks your face or fingerprint. The App only learns whether it worked</li>
         </ul>
-        <p>To exercise these rights, please contact us at cagri.gider.business@gmail.com.</p>
+        <p>If you choose receipts from your photo library, the App receives only the photos you select.</p>
 
-        <h2>9. Children's Privacy</h2>
-        <p>Spendlyst is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have collected information from a child under 13, please contact us immediately.</p>
-
-        <h2>10. Data Sharing</h2>
-        <p>We do not sell, trade, or rent your personal information to third parties. We only share data as necessary:</p>
+        <h2>6. Data Security</h2>
         <ul>
-            <li>With OpenAI for AI categorization (transaction details only)</li>
-            <li>With Firebase for analytics (anonymous usage data)</li>
-            <li>As required by law or legal process</li>
+            <li>Your records are in the App's own storage area, which iOS keeps separate from other apps</li>
+            <li>If your device has a passcode, iOS encrypts the data on it</li>
+            <li>You can turn on App Lock to require Face ID, Touch ID or your device passcode</li>
         </ul>
+        <p>No method of storage or transmission is 100% secure, so we cannot guarantee absolute security.</p>
 
-        <h2>11. International Data Transfers</h2>
-        <p>If you use AI categorization features, transaction data may be sent to OpenAI servers, which may be located outside your country of residence. By using these features, you consent to such transfers.</p>
-
-        <h2>12. Changes to This Privacy Policy</h2>
-        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by:</p>
+        <h2>7. How Long Data Is Kept</h2>
         <ul>
-            <li>Posting the new Privacy Policy on this page</li>
-            <li>Updating the "Last Updated" date</li>
-            <li>Notifying you through the App for significant changes</li>
+            <li><strong>Records on your device:</strong> until you delete them or delete the App. Exported files and backups are separate and stay until you delete them</li>
+            <li><strong>Usage information at Google:</strong> data about single installations is kept for up to 14 months. Summary reports can be kept longer</li>
+            <li><strong>Crash reports at Google:</strong> 90 days, after which Google starts to remove them</li>
         </ul>
-        <p>You are advised to review this Privacy Policy periodically for any changes.</p>
+        <p>Deleting the App does not delete information already sent to Google.</p>
 
-        <h2>13. California Privacy Rights</h2>
-        <p>If you are a California resident, you have the right to:</p>
+        <h2>8. Your Choices and Rights</h2>
         <ul>
-            <li>Request information about the categories of personal information we collect</li>
-            <li>Request deletion of your personal information</li>
-            <li>Opt-out of the sale of personal information (we do not sell personal information)</li>
+            <li><strong>See and correct:</strong> view and edit your transactions in the App</li>
+            <li><strong>Delete:</strong> delete single records in the App, or all of them by deleting the App</li>
+            <li><strong>Export:</strong> save your transactions as a CSV file or a PDF report</li>
         </ul>
-        <p>To exercise these rights, please contact us at cagri.gider.business@gmail.com.</p>
+        <p>If you are in the European Economic Area (EEA), the General Data Protection Regulation (GDPR) gives you the right to access, correct, delete, restrict and move your personal data, and to object to its use.</p>
+        <p>If you are a California resident, you can ask which categories of personal information we collect and ask us to delete it. We do not sell personal information.</p>
+        <p>To use these rights, write to cagri.gider.business@gmail.com. The information at Google carries no name or email address, so we may not be able to tell which of it belongs to you.</p>
 
-        <h2>14. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy or our data practices, please contact us:</p>
+        <h2>9. Who Receives Data</h2>
+        <p>We do not sell, trade or rent your personal information. It is shared only:</p>
+        <ul>
+            <li>With Google, for the usage information and error reports in section 3</li>
+            <li>If the law or a legal process requires it</li>
+        </ul>
+        <p>Google may process this information in countries other than your own.</p>
+
+        <h2>10. Children's Privacy</h2>
+        <p>Spendlyst is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has given us personal information, please contact us.</p>
+
+        <h2>11. Changes to This Privacy Policy</h2>
+        <p>If this policy changes, we publish the new version on this page and update the date at the top.</p>
+
+        <h2>12. Contact Us</h2>
+        <p>If you write to us, we receive your email address and what you send, and use it to answer you.</p>
         <p>
             Email: cagri.gider.business@gmail.com<br>
             Website: <a href="support.html">Support Page</a>
         </p>
-
-        <h2>15. Consent</h2>
-        <p>By using Spendlyst, you consent to this Privacy Policy and agree to its terms. If you do not agree with this policy, please do not use the App.</p>
-
-        <p><strong>Your privacy is important to us. We are committed to protecting your financial data and being transparent about our data practices.</strong></p>
     </main>
 
     <footer class="footer">
@@ -201,7 +155,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>Spendlyst</h3>
-                    <p>AI-Powered Expense Tracker</p>
+                    <p>Expense Tracker</p>
                 </div>
                 <div class="footer-section">
                     <h4>Legal</h4>
